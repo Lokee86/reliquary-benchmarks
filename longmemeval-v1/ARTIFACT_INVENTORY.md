@@ -45,4 +45,12 @@ Metadata copied:
 - `longmemeval-v1\metadata\ingestion-aggregate-audit.json`
 - `longmemeval-v1\metadata\ingestion-status`
 
-Deliberately not copied: the upstream dataset file, prepared history trees, and `.cva` archives.
+Additional published benchmark artifacts:
+
+- all 14 prepared corpus trees under `longmemeval-v1/corpora/prepared/`;
+- the exact 30-file benchmark adapter and harness source snapshot;
+- full-set retrieval ranking metrics and per-case ranks in `final-cap50/retrieval-ranking-metrics.json`;
+- a human-readable retrieval ranking report in `final-cap50/RETRIEVAL_RANKING.md`;
+- the reproducible metric generator at `longmemeval-v1/tools/compute_retrieval_ranking_metrics.py`.
+
+Deliberately not copied: the upstream dataset file, `.cva` archives, Continuity implementation packages, and credentials.

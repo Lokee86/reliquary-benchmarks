@@ -28,6 +28,21 @@ result_count = len(list(EFFECTIVE.glob("*.json")))
 if result_count != 500:
     errors.append(f"effective result count: expected 500, got {result_count}")
 
+ranking = json.loads((FINAL / "retrieval-ranking-metrics.json").read_text(encoding="utf-8"))
+if ranking.get("scope", {}).get("cases") != 500:
+    errors.append("retrieval ranking scope is not 500 cases")
+if ranking.get("scope", {}).get("required_evidence_sessions") != 948:
+    errors.append("retrieval ranking required-session count is not 948")
+if ranking.get("ordinary_recall_at_k", {}).get("5", {}).get("source_hits") != 925:
+    errors.append("Recall@5 source-hit count is not 925")
+if ranking.get("complete_evidence_recall_at_k", {}).get("5", {}).get("cases") != 481:
+    errors.append("complete-evidence Recall@5 case count is not 481")
+if abs(ranking.get("mean_reciprocal_rank", 0.0) - 0.9670428571428571) > 1e-12:
+    errors.append("retrieval MRR does not match the recorded full-set value")
+summary_ranking = summary.get("retrieval_ranking", {})
+if abs(summary_ranking.get("mean_reciprocal_rank", 0.0) - 0.9670428571428571) > 1e-12:
+    errors.append("final-summary.json is missing the recorded retrieval MRR")
+
 audit = json.loads((FINAL / "grading-audit.json").read_text(encoding="utf-8"))
 if audit.get("independently_double_graded") != 59:
     errors.append("double-graded count is not 59")
@@ -73,4 +88,5 @@ if errors:
     sys.exit(1)
 print("VERIFY PASSED")
 print("500 effective cases; 448 correct; 99.8% any-source retrieval; 93.22% audited grading agreement")
+print("Recall@5 97.70%; complete-evidence Recall@5 96.20%; MRR 0.967043")
 print(f"{len(prepared_dirs)} prepared corpora; {authoritative_files} files in the authoritative prepared corpus; {source_files} benchmark source files")

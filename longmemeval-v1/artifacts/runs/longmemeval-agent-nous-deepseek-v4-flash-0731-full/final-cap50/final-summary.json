@@ -438,5 +438,107 @@
         ]
       }
     ]
+  },
+  "retrieval_ranking": {
+    "definition": "Agentic best-observed rank across all recorded search and overview calls; all 500 cases included.",
+    "ordinary_recall_at_k": {
+      "1": {
+        "macro_average": 0.7598333333333334,
+        "micro_source_recall": 0.7120253164556962,
+        "source_hits": 675,
+        "required_sources": 948
+      },
+      "5": {
+        "macro_average": 0.977,
+        "micro_source_recall": 0.9757383966244726,
+        "source_hits": 925,
+        "required_sources": 948
+      },
+      "10": {
+        "macro_average": 0.9903,
+        "micro_source_recall": 0.9873417721518988,
+        "source_hits": 936,
+        "required_sources": 948
+      },
+      "25": {
+        "macro_average": 0.9903,
+        "micro_source_recall": 0.9873417721518988,
+        "source_hits": 936,
+        "required_sources": 948
+      }
+    },
+    "any_evidence_hit_at_k": {
+      "1": {
+        "cases": 474,
+        "total_cases": 500,
+        "rate": 0.948
+      },
+      "5": {
+        "cases": 494,
+        "total_cases": 500,
+        "rate": 0.988
+      },
+      "10": {
+        "cases": 499,
+        "total_cases": 500,
+        "rate": 0.998
+      },
+      "25": {
+        "cases": 499,
+        "total_cases": 500,
+        "rate": 0.998
+      }
+    },
+    "complete_evidence_recall_at_k": {
+      "1": {
+        "cases": 283,
+        "total_cases": 500,
+        "rate": 0.566
+      },
+      "5": {
+        "cases": 481,
+        "total_cases": 500,
+        "rate": 0.962
+      },
+      "10": {
+        "cases": 491,
+        "total_cases": 500,
+        "rate": 0.982
+      },
+      "25": {
+        "cases": 491,
+        "total_cases": 500,
+        "rate": 0.982
+      }
+    },
+    "mean_reciprocal_rank": 0.9670428571428571,
+    "complete_evidence_rank_distribution": {
+      "exact": {
+        "1": 283,
+        "2": 135,
+        "3": 37,
+        "4": 16,
+        "5": 10,
+        "6": 3,
+        "7": 5,
+        "8": 1,
+        "10": 1,
+        "missing": 9
+      },
+      "buckets": {
+        "1": 283,
+        "2-5": 198,
+        "6-10": 10,
+        "11-25": 0,
+        ">25": 0,
+        "missing": 9
+      },
+      "fully_ranked_cases": 491,
+      "missing_complete_evidence_cases": 9,
+      "mean_rank_when_complete": 1.7291242362525459,
+      "median_rank_when_complete": 1,
+      "maximum_rank_when_complete": 10
+    },
+    "detailed_artifact": "retrieval-ranking-metrics.json"
   }
 }

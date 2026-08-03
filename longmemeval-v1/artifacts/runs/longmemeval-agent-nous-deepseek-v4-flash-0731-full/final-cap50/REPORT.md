@@ -38,6 +38,15 @@ Subset breakdown:
 - Expected session return coverage: 98.73%
 - Expected session read coverage: 93.99%
 
+## Retrieval ranking
+- Ordinary Recall@1/5/10/25: 75.98% / 97.70% / 99.03% / 99.03%
+- Any-evidence Hit@1/5/10/25: 94.80% / 98.80% / 99.80% / 99.80%
+- Complete-evidence Recall@1/5/10/25: 56.60% / 96.20% / 98.20% / 98.20%
+- Mean reciprocal rank: 0.967043
+- Complete-evidence rank distribution: rank 1 = 283; ranks 2-5 = 198; ranks 6-10 = 10; missing = 9
+- All 500 cases and all 948 required evidence sessions are included. Mechanical failures remain in the denominator.
+- Ranks are best-observed positions across the reader's recorded search and overview calls; this is an agentic ranking diagnostic, not a single-query offline retriever metric.
+
 ## Failure classification
 - correct: 448
 - mechanical_failure: 10

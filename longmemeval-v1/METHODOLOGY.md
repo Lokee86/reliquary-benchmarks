@@ -232,6 +232,16 @@ Agent and retrieval diagnostics:
 
 Gold evidence identifiers are used only after answer generation to analyze traces. They never influence retrieval or the reader.
 
+Ranking diagnostics are computed over all 500 effective final traces, including mechanical reader failures. For each required source session, the analysis records the minimum position at which that source appeared across every `memory_search` and `memory_overview` result list issued by the reader for that case.
+
+- **Ordinary Recall@K:** for each case, divide the number of required source sessions with best rank at most K by the number of required sessions; report the macro-average across all 500 cases. A micro source-session value is also retained over all 948 required sessions.
+- **Any-evidence Hit@K:** fraction of cases with at least one required source at rank K or better.
+- **Complete-evidence Recall@K:** fraction of cases where every required source has a best rank at most K.
+- **MRR:** mean reciprocal rank of the first required source across all 500 cases; a case with no required source in any ranked result contributes zero.
+- **Complete-evidence rank:** the worst best-rank among all required sources for a case; it is missing when any required source never appears.
+
+Because the reader selected and reformulated its own queries, these are agentic best-observed ranking metrics. They must not be represented as a conventional single-query offline retriever evaluation.
+
 ## Reproducibility record
 
 Pin and publish with the result:
