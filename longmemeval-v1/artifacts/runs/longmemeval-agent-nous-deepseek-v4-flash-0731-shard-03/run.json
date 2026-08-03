@@ -1,0 +1,518 @@
+{
+  "schema_version": 1,
+  "run_id": "20260803T025955.101769300Z",
+  "dataset_revision": "98d7416c24c778c2fee6e6f3006e7a073259d48f",
+  "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "reader_sha256": "37170197d445c07b8beef4c3bcb0ccdf00bd2a90c4ae4751c8d736af97ed9599",
+  "continuity_revision": "44358797fff53d0ae56c4399e3588ffb35d33e57",
+  "reader_model": "deepseek/deepseek-v4-flash-0731",
+  "reader_base_url": "https://inference-api.nousresearch.com/v1",
+  "embedding_model": "qwen/qwen3-embedding-8b",
+  "embedding_base_url": "https://openrouter.ai/api/v1",
+  "workers": 5,
+  "max_tool_calls": 12,
+  "max_output_tokens": 2048,
+  "case_timeout": "15m0s",
+  "reader_timeout": "10m0s",
+  "reader_retries": 4,
+  "reader_retry_delay": "1s",
+  "system_prompt": "Answer the user's question. The question may depend on previous conversations stored in Continuity. Use the available Continuity tools when recall is needed. Do not invent unavailable details.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "memory_overview",
+        "description": "Return a broad list of deterministic conversation summaries and fragment handles. Use this after a host memory hint, then call memory_read for exact evidence.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "description": "RFC3339 lower time bound",
+              "type": "string"
+            },
+            "before": {
+              "description": "RFC3339 upper time bound",
+              "type": "string"
+            },
+            "conversation_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "limit": {
+              "description": "maximum results",
+              "type": "integer"
+            },
+            "metadata": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "query": {
+              "description": "query to retrieve",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "memory_search",
+        "description": "Deliberate lower-level hybrid lexical/vector retrieval with conversation, time, and metadata filters. Returns navigational summaries and fragment handles; summaries are not evidence, so call memory_read before relying on details.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "description": "RFC3339 lower time bound",
+              "type": "string"
+            },
+            "before": {
+              "description": "RFC3339 upper time bound",
+              "type": "string"
+            },
+            "conversation_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "limit": {
+              "description": "maximum results",
+              "type": "integer"
+            },
+            "metadata": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "query": {
+              "description": "query to retrieve",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "memory_read",
+        "description": "Read the exact authoritative source window around a fragment handle. Use this to verify any detail suggested by a summary or recall hint.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "type": "integer"
+            },
+            "before": {
+              "type": "integer"
+            },
+            "fragment_handle": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "fragment_handle"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  ],
+  "started_at": "2026-08-03T02:59:55.1017693Z",
+  "completed_at": "2026-08-03T03:16:44.476329Z",
+  "cases": 94,
+  "selected_cases": [
+    {
+      "ordinal": 126,
+      "question_id": "81507db6"
+    },
+    {
+      "ordinal": 130,
+      "question_id": "60bf93ed_abs"
+    },
+    {
+      "ordinal": 134,
+      "question_id": "06878be2"
+    },
+    {
+      "ordinal": 138,
+      "question_id": "32260d93"
+    },
+    {
+      "ordinal": 142,
+      "question_id": "54026fce"
+    },
+    {
+      "ordinal": 146,
+      "question_id": "09d032c9"
+    },
+    {
+      "ordinal": 150,
+      "question_id": "95228167"
+    },
+    {
+      "ordinal": 154,
+      "question_id": "1da05512"
+    },
+    {
+      "ordinal": 158,
+      "question_id": "b0479f84"
+    },
+    {
+      "ordinal": 162,
+      "question_id": "0a34ad58"
+    },
+    {
+      "ordinal": 166,
+      "question_id": "a11281a2"
+    },
+    {
+      "ordinal": 170,
+      "question_id": "1f2b8d4f"
+    },
+    {
+      "ordinal": 174,
+      "question_id": "7405e8b1"
+    },
+    {
+      "ordinal": 178,
+      "question_id": "3c1045c8"
+    },
+    {
+      "ordinal": 182,
+      "question_id": "4adc0475"
+    },
+    {
+      "ordinal": 186,
+      "question_id": "a1cc6108"
+    },
+    {
+      "ordinal": 190,
+      "question_id": "27016adc"
+    },
+    {
+      "ordinal": 194,
+      "question_id": "0100672e"
+    },
+    {
+      "ordinal": 198,
+      "question_id": "1c549ce4"
+    },
+    {
+      "ordinal": 202,
+      "question_id": "67e0d0f2"
+    },
+    {
+      "ordinal": 206,
+      "question_id": "60159905"
+    },
+    {
+      "ordinal": 210,
+      "question_id": "099778bb"
+    },
+    {
+      "ordinal": 214,
+      "question_id": "c18a7dc8"
+    },
+    {
+      "ordinal": 218,
+      "question_id": "f0e564bc"
+    },
+    {
+      "ordinal": 222,
+      "question_id": "37f165cf"
+    },
+    {
+      "ordinal": 226,
+      "question_id": "efc3f7c2"
+    },
+    {
+      "ordinal": 230,
+      "question_id": "e5ba910e_abs"
+    },
+    {
+      "ordinal": 234,
+      "question_id": "gpt4_59149c77"
+    },
+    {
+      "ordinal": 238,
+      "question_id": "gpt4_fa19884c"
+    },
+    {
+      "ordinal": 242,
+      "question_id": "gpt4_b5700ca9"
+    },
+    {
+      "ordinal": 246,
+      "question_id": "0db4c65d"
+    },
+    {
+      "ordinal": 250,
+      "question_id": "gpt4_8279ba02"
+    },
+    {
+      "ordinal": 254,
+      "question_id": "gpt4_7a0daae1"
+    },
+    {
+      "ordinal": 258,
+      "question_id": "gpt4_4fc4f797"
+    },
+    {
+      "ordinal": 262,
+      "question_id": "2ebe6c90"
+    },
+    {
+      "ordinal": 266,
+      "question_id": "gpt4_4ef30696"
+    },
+    {
+      "ordinal": 270,
+      "question_id": "gpt4_f420262c"
+    },
+    {
+      "ordinal": 274,
+      "question_id": "gpt4_21adecb5"
+    },
+    {
+      "ordinal": 278,
+      "question_id": "eac54adc"
+    },
+    {
+      "ordinal": 282,
+      "question_id": "gpt4_b0863698"
+    },
+    {
+      "ordinal": 286,
+      "question_id": "gpt4_7bc6cf22"
+    },
+    {
+      "ordinal": 290,
+      "question_id": "b46e15ee"
+    },
+    {
+      "ordinal": 294,
+      "question_id": "gpt4_59149c78"
+    },
+    {
+      "ordinal": 298,
+      "question_id": "gpt4_fa19884d"
+    },
+    {
+      "ordinal": 302,
+      "question_id": "0bc8ad93"
+    },
+    {
+      "ordinal": 306,
+      "question_id": "gpt4_68e94288"
+    },
+    {
+      "ordinal": 310,
+      "question_id": "gpt4_2312f94c"
+    },
+    {
+      "ordinal": 314,
+      "question_id": "gpt4_385a5000"
+    },
+    {
+      "ordinal": 318,
+      "question_id": "gpt4_0b2f1d21"
+    },
+    {
+      "ordinal": 322,
+      "question_id": "a3838d2b"
+    },
+    {
+      "ordinal": 326,
+      "question_id": "982b5123"
+    },
+    {
+      "ordinal": 330,
+      "question_id": "gpt4_483dd43c"
+    },
+    {
+      "ordinal": 334,
+      "question_id": "dcfa8644"
+    },
+    {
+      "ordinal": 338,
+      "question_id": "gpt4_8c8961ae"
+    },
+    {
+      "ordinal": 342,
+      "question_id": "993da5e2"
+    },
+    {
+      "ordinal": 346,
+      "question_id": "gpt4_88806d6e"
+    },
+    {
+      "ordinal": 350,
+      "question_id": "gpt4_2f56ae70"
+    },
+    {
+      "ordinal": 354,
+      "question_id": "gpt4_1a1dc16d"
+    },
+    {
+      "ordinal": 358,
+      "question_id": "gpt4_c27434e8"
+    },
+    {
+      "ordinal": 362,
+      "question_id": "gpt4_93159ced_abs"
+    },
+    {
+      "ordinal": 366,
+      "question_id": "gpt4_fe651585_abs"
+    },
+    {
+      "ordinal": 370,
+      "question_id": "852ce960"
+    },
+    {
+      "ordinal": 374,
+      "question_id": "89941a93"
+    },
+    {
+      "ordinal": 378,
+      "question_id": "a1eacc2a"
+    },
+    {
+      "ordinal": 382,
+      "question_id": "0f05491a"
+    },
+    {
+      "ordinal": 386,
+      "question_id": "2698e78f"
+    },
+    {
+      "ordinal": 390,
+      "question_id": "6071bd76"
+    },
+    {
+      "ordinal": 394,
+      "question_id": "c4ea545c"
+    },
+    {
+      "ordinal": 398,
+      "question_id": "18bc8abd"
+    },
+    {
+      "ordinal": 402,
+      "question_id": "1cea1afa"
+    },
+    {
+      "ordinal": 406,
+      "question_id": "22d2cb42"
+    },
+    {
+      "ordinal": 410,
+      "question_id": "603deb26"
+    },
+    {
+      "ordinal": 414,
+      "question_id": "affe2881"
+    },
+    {
+      "ordinal": 418,
+      "question_id": "f685340e"
+    },
+    {
+      "ordinal": 422,
+      "question_id": "7401057b"
+    },
+    {
+      "ordinal": 426,
+      "question_id": "06db6396"
+    },
+    {
+      "ordinal": 430,
+      "question_id": "dad224aa"
+    },
+    {
+      "ordinal": 434,
+      "question_id": "c6853660"
+    },
+    {
+      "ordinal": 438,
+      "question_id": "031748ae_abs"
+    },
+    {
+      "ordinal": 442,
+      "question_id": "f685340e_abs"
+    },
+    {
+      "ordinal": 446,
+      "question_id": "c4f10528"
+    },
+    {
+      "ordinal": 450,
+      "question_id": "6ae235be"
+    },
+    {
+      "ordinal": 454,
+      "question_id": "f523d9fe"
+    },
+    {
+      "ordinal": 458,
+      "question_id": "dc439ea3"
+    },
+    {
+      "ordinal": 462,
+      "question_id": "8cf51dda"
+    },
+    {
+      "ordinal": 466,
+      "question_id": "71a3fd6b"
+    },
+    {
+      "ordinal": 470,
+      "question_id": "3249768e"
+    },
+    {
+      "ordinal": 474,
+      "question_id": "e8a79c70"
+    },
+    {
+      "ordinal": 478,
+      "question_id": "3e321797"
+    },
+    {
+      "ordinal": 482,
+      "question_id": "7a8d0b71"
+    },
+    {
+      "ordinal": 486,
+      "question_id": "41275add"
+    },
+    {
+      "ordinal": 490,
+      "question_id": "b759caee"
+    },
+    {
+      "ordinal": 494,
+      "question_id": "c8f1aeed"
+    },
+    {
+      "ordinal": 498,
+      "question_id": "1de5cff2"
+    }
+  ],
+  "completed": 68,
+  "failed": 26
+}

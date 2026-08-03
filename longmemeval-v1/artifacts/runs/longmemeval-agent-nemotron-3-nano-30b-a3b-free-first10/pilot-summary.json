@@ -1,0 +1,38 @@
+{
+  "reader_model": "nvidia/nemotron-3-nano-30b-a3b:free",
+  "reader_endpoint": "https://openrouter.ai/api/v1",
+  "continuity_revision": "44358797fff53d0ae56c4399e3588ffb35d33e57",
+  "cases": 10,
+  "completed": 10,
+  "correct": 8,
+  "accuracy": 0.8,
+  "tool_calls": 22,
+  "mean_tool_calls": 2.2,
+  "cases_with_tool_calls": 8,
+  "accuracy_with_tool_calls": 1.0,
+  "cases_without_tool_calls": 2,
+  "accuracy_without_tool_calls": 0.0,
+  "expected_session_returned": 8,
+  "expected_session_read": 7,
+  "reader_tokens": 218886,
+  "mean_case_elapsed_ms": 27763.1,
+  "mechanical_retries": 1,
+  "initial_failed_cases": 4,
+  "initial_failure_reason": "OpenRouter free-tier limit of 20 free-model requests per minute",
+  "semantic_failures": [
+    {
+      "ordinal": 1,
+      "reason": "The model emitted only a proposed retrieval process, made no tool call, and never answered Business Administration."
+    },
+    {
+      "ordinal": 6,
+      "reason": "The model emitted only a proposed retrieval process, made no tool call, and never answered Johnson."
+    }
+  ],
+  "format_findings": [
+    "The model frequently emitted internal-style reasoning directly into candidate_answer.",
+    "Cases 2 and 10 contained the correct answer inside long reasoning dumps rather than clean final responses.",
+    "The two cases where the model made no Continuity call were both incorrect.",
+    "The model successfully navigated harder tail-fragment cases 7 and 9 with six and five tool calls respectively."
+  ]
+}

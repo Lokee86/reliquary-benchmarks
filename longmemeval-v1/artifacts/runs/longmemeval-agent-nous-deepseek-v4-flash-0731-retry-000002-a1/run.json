@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "run_id": "20260803T024441.389500000Z",
+  "dataset_revision": "98d7416c24c778c2fee6e6f3006e7a073259d48f",
+  "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "reader_sha256": "37170197d445c07b8beef4c3bcb0ccdf00bd2a90c4ae4751c8d736af97ed9599",
+  "continuity_revision": "44358797fff53d0ae56c4399e3588ffb35d33e57",
+  "reader_model": "deepseek/deepseek-v4-flash-0731",
+  "reader_base_url": "https://inference-api.nousresearch.com/v1",
+  "embedding_model": "qwen/qwen3-embedding-8b",
+  "embedding_base_url": "https://openrouter.ai/api/v1",
+  "workers": 1,
+  "max_tool_calls": 12,
+  "max_output_tokens": 2048,
+  "case_timeout": "15m0s",
+  "reader_timeout": "10m0s",
+  "reader_retries": 4,
+  "reader_retry_delay": "1s",
+  "system_prompt": "Answer the user's question. The question may depend on previous conversations stored in Continuity. Use the available Continuity tools when recall is needed. Do not invent unavailable details.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "memory_overview",
+        "description": "Return a broad list of deterministic conversation summaries and fragment handles. Use this after a host memory hint, then call memory_read for exact evidence.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "description": "RFC3339 lower time bound",
+              "type": "string"
+            },
+            "before": {
+              "description": "RFC3339 upper time bound",
+              "type": "string"
+            },
+            "conversation_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "limit": {
+              "description": "maximum results",
+              "type": "integer"
+            },
+            "metadata": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "query": {
+              "description": "query to retrieve",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "memory_search",
+        "description": "Deliberate lower-level hybrid lexical/vector retrieval with conversation, time, and metadata filters. Returns navigational summaries and fragment handles; summaries are not evidence, so call memory_read before relying on details.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "description": "RFC3339 lower time bound",
+              "type": "string"
+            },
+            "before": {
+              "description": "RFC3339 upper time bound",
+              "type": "string"
+            },
+            "conversation_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "limit": {
+              "description": "maximum results",
+              "type": "integer"
+            },
+            "metadata": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "query": {
+              "description": "query to retrieve",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "memory_read",
+        "description": "Read the exact authoritative source window around a fragment handle. Use this to verify any detail suggested by a summary or recall hint.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "type": "integer"
+            },
+            "before": {
+              "type": "integer"
+            },
+            "fragment_handle": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "fragment_handle"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  ],
+  "started_at": "2026-08-03T02:44:41.3895Z",
+  "completed_at": "2026-08-03T02:45:41.0146804Z",
+  "cases": 1,
+  "selected_cases": [
+    {
+      "ordinal": 2,
+      "question_id": "118b2229"
+    }
+  ],
+  "completed": 1,
+  "failed": 0
+}

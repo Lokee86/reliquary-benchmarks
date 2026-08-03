@@ -1,0 +1,104 @@
+# LongMemEval Full Run
+
+- Cases: 500
+- Completed answers: 466
+- Mechanical failures: 34
+- Semantic correct: 431
+- Semantic incorrect: 35
+- End-to-end accuracy: 86.20%
+- Answered semantic accuracy: 92.49%
+- Recovered by retry: 84
+
+## Tool execution success
+- Effective selected attempts: 99.77% (2995/3002)
+- All logged attempts: 99.81% (4825/4834)
+- memory_overview: 100.00% execution, 98.72% nonempty, 91.03% expected-source hit/call
+- memory_read: 99.44% execution, 99.44% nonempty, 92.62% expected-source hit/call
+- memory_search: 100.00% execution, 99.62% nonempty, 96.75% expected-source hit/call
+
+## Retrieval success
+- Any expected source returned, all cases: 99.80%
+- All expected sources returned, all cases: 97.80%
+- Any expected source read, all cases: 98.20%
+- All expected sources read, all cases: 89.80%
+- Expected session return coverage: 98.52%
+- Expected session read coverage: 93.04%
+
+## Failure classification
+- correct: 431
+- mechanical_failure: 34
+- reader_evidence_selection_failure: 13
+- reader_reasoning_failure: 22
+
+## Semantic misses
+- 71: reader_evidence_selection_failure — How many items of clothing do I need to pick up or return from a store?
+- 76: reader_reasoning_failure — How many plants did I acquire in the last month?
+- 84: reader_reasoning_failure — How many tanks do I currently have, including the one I set up for my friend's kid?
+- 97: reader_reasoning_failure — Which grocery store did I spend the most money at in the past month?
+- 103: reader_evidence_selection_failure — How many health-related devices do I use in a day?
+- 112: reader_reasoning_failure — How much money did I raise for charity in total?
+- 114: reader_reasoning_failure — How many kitchen items did I replace or fix?
+- 123: reader_reasoning_failure — How many music albums or EPs have I purchased or downloaded?
+- 127: reader_evidence_selection_failure — How many times did I bake egg tarts in the past two weeks?
+- 138: reader_evidence_selection_failure — Can you recommend a show or movie for me to watch tonight?
+- 146: reader_evidence_selection_failure — I've been having trouble with the battery life on my phone lately. Any tips?
+- 166: reader_evidence_selection_failure — What was the approximate increase in Instagram followers I experienced in two weeks?
+- 187: reader_reasoning_failure — How many points do I need to earn to redeem a free skincare product at Sephora?
+- 211: reader_reasoning_failure — How much will I save by taking the train from the airport to my hotel instead of a taxi?
+- 217: reader_evidence_selection_failure — How many days a week do I attend fitness classes?
+- 233: reader_reasoning_failure — How much will I save by taking the bus from the airport to my hotel instead of a taxi?
+- 243: reader_reasoning_failure — How many days ago did I attend a baking class at a local culinary school when I made my friend's birthday cake?
+- 245: reader_reasoning_failure — How many weeks ago did I start using the cashback app 'Ibotta'?
+- 264: reader_reasoning_failure — How many weeks had passed since I recovered from the flu when I went on my 10th jog outdoors?
+- 265: reader_reasoning_failure — What is the order of the concerts and musical events I attended in the past two months, starting from the earliest?
+- 269: reader_reasoning_failure — How many days ago did I attend a networking event?
+- 281: reader_reasoning_failure — How many weeks ago did I attend the 'Summer Nights' festival at Universal Studios Hollywood?
+- 293: reader_evidence_selection_failure — What was the airline that I flied with on Valentine's day?
+- 294: reader_evidence_selection_failure — I mentioned that I participated in an art-related event two weeks ago. Where was that event held at?
+- 302: reader_reasoning_failure — I mentioned visiting a museum two months ago. Did I visit with a friend or not?
+- 323: reader_evidence_selection_failure — How long have I been working before I started my current job at NovaTech?
+- 359: reader_reasoning_failure — Who became a parent first, Rachel or Alex?
+- 370: reader_reasoning_failure — What was the amount I was pre-approved for when I got my mortgage from Wells Fargo?
+- 382: reader_reasoning_failure — How many stars do I need to reach the gold level on my Starbucks Rewards app?
+- 384: reader_reasoning_failure — How many sessions of the bereavement support group did I attend?
+- 435: reader_evidence_selection_failure — How many trips have I taken my Canon EOS 80D camera on?
+- 437: reader_evidence_selection_failure — How many Italian restaurants have I tried in my city?
+- 438: reader_reasoning_failure — How many engineers do I lead when I just started my new role as Software Engineer Manager?
+- 441: reader_reasoning_failure — How many autographed football have I added to my collection in the first three months of collection?
+- 444: reader_evidence_selection_failure — Where do I currently keep my old sneakers?
+
+## Mechanical failures
+- 72: benchmarkagent: reader exceeded 12 tool calls
+- 87: benchmarkagent: reader exceeded 12 tool calls
+- 90: benchmarkagent: reader returned neither an answer nor a tool call
+- 93: benchmarkagent: reader exceeded 12 tool calls
+- 95: benchmarkagent: reader exceeded 12 tool calls
+- 116: benchmarkagent: reader exceeded 12 tool calls
+- 118: benchmarkagent: reader exceeded 12 tool calls
+- 119: benchmarkagent: reader exceeded 12 tool calls
+- 125: benchmarkagent: reader exceeded 12 tool calls
+- 128: benchmarkagent: reader exceeded 12 tool calls
+- 130: benchmarkagent: reader exceeded 12 tool calls
+- 131: benchmarkagent: reader exceeded 12 tool calls
+- 132: benchmarkagent: reader exceeded 12 tool calls
+- 135: benchmarkagent: reader exceeded 12 tool calls
+- 222: benchmarkagent: reader exceeded 12 tool calls
+- 229: benchmarkagent: reader exceeded 12 tool calls
+- 230: benchmarkagent: reader exceeded 12 tool calls
+- 237: benchmarkagent: reader exceeded 12 tool calls
+- 248: benchmarkagent: reader exceeded 12 tool calls
+- 255: benchmarkagent: reader exceeded 12 tool calls
+- 256: benchmarkagent: reader returned neither an answer nor a tool call
+- 258: benchmarkagent: reader exceeded 12 tool calls
+- 261: benchmarkagent: reader returned neither an answer nor a tool call
+- 289: benchmarkagent: reader exceeded 12 tool calls
+- 298: benchmarkagent: reader exceeded 12 tool calls
+- 336: benchmarkagent: reader exceeded 12 tool calls
+- 361: benchmarkagent: reader exceeded 12 tool calls
+- 362: benchmarkagent: reader exceeded 12 tool calls
+- 364: benchmarkagent: reader exceeded 12 tool calls
+- 365: benchmarkagent: reader exceeded 12 tool calls
+- 366: benchmarkagent: reader exceeded 12 tool calls
+- 376: benchmarkagent: reader exceeded 12 tool calls
+- 436: benchmarkagent: reader exceeded 12 tool calls
+- 443: benchmarkagent: reader exceeded 12 tool calls
