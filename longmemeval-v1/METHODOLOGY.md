@@ -544,3 +544,7 @@ ca25b00  fix: materialize final fragments after JSONL import
 
 
 The benchmark adapter remains outside Continuity's production retrieval logic and must not introduce benchmark-specific behavior into the product.
+
+## Published benchmark inputs and source
+
+For auditability, this repository includes the exact benchmark-specific adapter and runner source under `source-snapshot/`, plus every prepared corpus under `corpora/prepared/`. The source retains references to private Continuity interfaces but does not include their implementations. The prepared corpora expose the complete transformation from the pinned LongMemEval dataset into reader-safe turns, private gold/provenance records, manifests, and retry subsets before any `.cva` ingestion occurs.

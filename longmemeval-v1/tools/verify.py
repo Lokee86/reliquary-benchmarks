@@ -4,9 +4,12 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+REPO = ROOT.parent
 RUNS = ROOT / "artifacts" / "runs"
 FINAL = RUNS / "longmemeval-agent-nous-deepseek-v4-flash-0731-full" / "final-cap50"
 EFFECTIVE = RUNS / "longmemeval-agent-nous-deepseek-v4-flash-0731-effective-cap50-final" / "results"
+PREPARED = ROOT / "corpora" / "prepared"
+SOURCE = ROOT / "source-snapshot"
 
 errors = []
 summary = json.loads((FINAL / "final-summary.json").read_text(encoding="utf-8"))
@@ -31,10 +34,37 @@ if audit.get("independently_double_graded") != 59:
 if audit.get("agreements") != 55 or audit.get("disagreements") != 4:
     errors.append("grading agreement counts do not match 55/59")
 
+prepared_dirs = sorted(p.name for p in PREPARED.iterdir() if p.is_dir()) if PREPARED.exists() else []
+if len(prepared_dirs) != 14:
+    errors.append(f"prepared corpus count: expected 14, got {len(prepared_dirs)}")
+authoritative_files = sum(1 for p in (PREPARED / "s-98d7416c").rglob("*") if p.is_file())
+if authoritative_files != 2002:
+    errors.append(f"authoritative prepared file count: expected 2002, got {authoritative_files}")
+source_files = sum(1 for p in SOURCE.rglob("*.go") if p.is_file()) if SOURCE.exists() else 0
+if source_files != 30:
+    errors.append(f"benchmark Go source count: expected 30, got {source_files}")
+
 banned_extensions = {".cva", ".env", ".db", ".sqlite", ".sqlite3", ".pem", ".key", ".pfx", ".p12", ".dll", ".exe"}
-for path in ROOT.parent.rglob("*"):
-    if path.is_file() and path.suffix.lower() in banned_extensions:
-        errors.append(f"banned file present: {path.relative_to(ROOT.parent)}")
+secret_patterns = [
+    re.compile(r"sk-nous-[A-Za-z0-9_-]{20,}"),
+    re.compile(r"sk-or-v1-[A-Za-z0-9_-]{20,}"),
+    re.compile(r"sk-proj-[A-Za-z0-9_-]{20,}"),
+    re.compile(r"AIza[0-9A-Za-z_-]{30,}"),
+    re.compile(r"ghp_[A-Za-z0-9]{30,}"),
+    re.compile(r"github_pat_[A-Za-z0-9_]{30,}"),
+] 
+for path in REPO.rglob("*"):
+    if not path.is_file() or ".git" in path.parts:
+        continue
+    if path.suffix.lower() in banned_extensions:
+        errors.append(f"banned file present: {path.relative_to(REPO)}")
+    if path.suffix.lower() in {".json", ".jsonl", ".md", ".py", ".go", ".txt", ".toml", ".yaml", ".yml"}:
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        if any(pattern.search(text) for pattern in secret_patterns):
+            errors.append(f"secret-like value present: {path.relative_to(REPO)}")
 
 if errors:
     print("VERIFY FAILED")
@@ -43,3 +73,4 @@ if errors:
     sys.exit(1)
 print("VERIFY PASSED")
 print("500 effective cases; 448 correct; 99.8% any-source retrieval; 93.22% audited grading agreement")
+print(f"{len(prepared_dirs)} prepared corpora; {authoritative_files} files in the authoritative prepared corpus; {source_files} benchmark source files")

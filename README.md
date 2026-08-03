@@ -19,12 +19,14 @@ The reader model, not Continuity, was responsible for the remaining reasoning, e
 
 - `longmemeval-v1/METHODOLOGY.md` — benchmark design, execution, and limitations.
 - `longmemeval-v1/RESULTS.md` — concise final scorecard.
+- `longmemeval-v1/source-snapshot/` — exact benchmark adapter, runner, agent harness, and tests used in the Continuity worktree.
+- `longmemeval-v1/corpora/prepared/` — the full prepared benchmark corpus plus every prepared retry/subset corpus used by the runs.
 - `longmemeval-v1/artifacts/runs/` — raw pilots, shards, retries, selected effective traces, grading records, and final reports.
 - `longmemeval-v1/artifacts/analysis/` — historical analysis and grading scripts used during the run.
-- `longmemeval-v1/metadata/` — dataset/preparation/ingestion audit metadata without source histories or `.cva` files.
+- `longmemeval-v1/metadata/` — dataset, preparation, and ingestion audit metadata.
 - `longmemeval-v1/tools/` — standalone verification and summary commands.
 
-The exported agent-run record contains **3,907 files** totaling **324.53 MiB**.
+Prepared corpora contain **4,552 files** totaling **663.01 MiB**. The benchmark source snapshot contains **30 files**. The full repository contains **9,087 files** totaling **1,000.97 MiB** before Git object compression.
 
 ## Verification
 
@@ -33,6 +35,8 @@ python longmemeval-v1/tools/verify.py
 python longmemeval-v1/tools/summarize.py
 ```
 
+`MANIFEST.sha256` hashes every committed artifact outside `.git` and the manifest itself.
+
 ## Proprietary boundary
 
-This repository contains no Continuity implementation source, private package imports, credentials, `.cva` stores, or internal repository history. See `PROPRIETARY_BOUNDARY.md`.
+The benchmark-specific source is published for transparency, including references to the private product interfaces it called. The referenced Continuity implementation packages are not copied. No `.cva` archives or general Continuity product source are present. See `PROPRIETARY_BOUNDARY.md`.
