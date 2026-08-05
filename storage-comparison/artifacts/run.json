@@ -1,0 +1,42 @@
+{
+  "benchmark_id": "chatgpt-current-vectors-20260805",
+  "started_at_utc": "2026-08-05T18:49:25Z",
+  "completed_at_utc": "2026-08-05T18:53:27Z",
+  "continuity_commit": "1f9f88ae415949e1d583c6f4eeef2668a222a7f5",
+  "profile": "current_records_with_vectors",
+  "vectors_included": true,
+  "history_included": false,
+  "command": "go run ./cmd/continuity-storage-benchmark --cva <source.cva> --sqlite <output.db> --postgres <dedicated-dsn> --include-vectors",
+  "input": {
+    "filename": "chatgpt-conversations-fastpath-20260805.cva",
+    "bytes": 112359916,
+    "sha256": "f7421731126cb3787e09f2f9f3ea3cbb5604e74a93a2cc3203cc301e8e36fc42",
+    "committed": false
+  },
+  "outputs": {
+    "sqlite": {
+      "filename": "continuity-memory-chatgpt.db",
+      "bytes": 818679808,
+      "sha256": "0431464b91f13a77d4e5a37d5406c1ef5b56f788c0ffdd64f11db61d055a8807",
+      "committed": false
+    },
+    "postgres": {
+      "database": "continuity_benchmark",
+      "port": 55432,
+      "stopped_cleanly": true,
+      "committed": false
+    }
+  },
+  "environment": {
+    "os": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.15",
+    "go": "go version go1.26.5 windows/amd64",
+    "postgres": "psql (PostgreSQL) 18.4"
+  },
+  "notes": [
+    "Both relational sinks were populated from one CVA scan.",
+    "The benchmark used exact encoded vector payloads.",
+    "The PostgreSQL cluster was isolated from existing application services.",
+    "The source CVA and generated database stores are excluded from Git."
+  ]
+}

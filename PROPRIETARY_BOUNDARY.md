@@ -11,7 +11,8 @@ Included:
 - retry, shard, and pilot results;
 - grading inputs, outputs, rationales, and adjudications;
 - aggregate preparation and ingestion audit metadata;
-- standalone reporting and verification scripts.
+- standalone reporting and verification scripts;
+- storage-comparison reports, schemas, benchmark-specific source snapshots, and reproducibility metadata.
 
 The source snapshot retains its original imports of private Continuity interfaces so the integration boundary is visible. Those imports do not make the snapshot independently buildable, because their implementation packages are intentionally absent.
 
@@ -19,6 +20,7 @@ Excluded:
 
 - Continuity product implementation packages outside the benchmark-specific directories;
 - `.cva` archives and other product-specific binary stores;
+- generated SQLite databases and PostgreSQL data directories, which are reproducible outputs rather than source artifacts;
 - API keys, `.env` files, credentials, and local user paths;
 - Continuity Git history;
 - the original downloaded LongMemEval dataset file, which remains available from the upstream project and is identified by revision and SHA-256 in the records.

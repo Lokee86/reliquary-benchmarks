@@ -15,6 +15,17 @@ Independent benchmark records for Continuity, separated from the proprietary Con
 
 The reader model, not Continuity, was responsible for the remaining reasoning, evidence-selection, empty-response, and runaway-loop failures. The benchmark records preserve that distinction.
 
+
+## Storage comparison headline
+
+A 107.15 MiB CVA containing 63,935 turns and 12,073 float16 embeddings occupied **780.75 MiB in SQLite** and **406.79 MiB in PostgreSQL**. SQLite was 7.29x the CVA size; PostgreSQL was 3.80x.
+
+- `storage-comparison/METHODOLOGY.md` — comparison contract and boundaries.
+- `storage-comparison/RESULTS.md` — final size and amplification table.
+- `storage-comparison/source-snapshot/` — exact benchmark harness, SQL schemas, CVA extraction code, and tests.
+- `storage-comparison/artifacts/` — raw report, run metadata, and hashes for excluded generated artifacts.
+- `storage-comparison/tools/` — standalone verification and summary commands.
+
 ## Repository contents
 
 - `longmemeval-v1/METHODOLOGY.md` — benchmark design, execution, and limitations.

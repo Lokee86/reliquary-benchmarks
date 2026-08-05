@@ -12,3 +12,7 @@ Recorded source:
 - SHA-256: `d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442`
 
 Raw result traces can contain synthetic text originating from the benchmark histories. Users redistributing this repository should review the upstream benchmark's licensing and attribution requirements.
+
+## Storage comparison engines
+
+The storage benchmark measures PostgreSQL 18 and SQLite as external database engines. No PostgreSQL or SQLite binaries or source code are redistributed in this repository. Their names and measured outputs are included for comparative reporting.
