@@ -8,6 +8,7 @@ REPO = ROOT.parent
 RUNS = ROOT / "artifacts" / "runs"
 FINAL = RUNS / "longmemeval-agent-nous-deepseek-v4-flash-0731-full" / "final-cap50"
 EFFECTIVE = RUNS / "longmemeval-agent-nous-deepseek-v4-flash-0731-effective-cap50-final" / "results"
+PUBLISHED = RUNS / "lme-sol-ds4-full500-20260808-consensus"
 PREPARED = ROOT / "corpora" / "prepared"
 SOURCE = ROOT / "source-snapshot"
 
@@ -49,6 +50,24 @@ if audit.get("independently_double_graded") != 59:
 if audit.get("agreements") != 55 or audit.get("disagreements") != 4:
     errors.append("grading agreement counts do not match 55/59")
 
+published_consensus = json.loads((PUBLISHED / "judges" / "consensus.json").read_text(encoding="utf-8"))
+published_summary = published_consensus.get("summary", {})
+if published_summary.get("cases") != 500:
+    errors.append("published DS4+Sol consensus is not 500 cases")
+if published_summary.get("majority_correct") != 460 or abs(published_summary.get("majority_accuracy", 0.0) - 0.92) > 1e-12:
+    errors.append("published DS4+Sol majority result is not 460/500 (92.0%)")
+if published_summary.get("unanimous_cases") != 490 or published_summary.get("disagreement_cases") != 10:
+    errors.append("published DS4+Sol judge agreement does not match 490 unanimous / 10 disagreements")
+published_judges = published_summary.get("judges", {})
+expected_published_judges = {
+    "aster_manual": 460,
+    "grok_4_5": 460,
+    "qwen3_8_max": 458,
+}
+for judge, correct in expected_published_judges.items():
+    if published_judges.get(judge, {}).get("correct") != correct:
+        errors.append(f"published DS4+Sol {judge} correct count is not {correct}")
+
 prepared_dirs = sorted(p.name for p in PREPARED.iterdir() if p.is_dir()) if PREPARED.exists() else []
 if len(prepared_dirs) != 14:
     errors.append(f"prepared corpus count: expected 14, got {len(prepared_dirs)}")
@@ -87,6 +106,7 @@ if errors:
         print(f"- {error}")
     sys.exit(1)
 print("VERIFY PASSED")
-print("500 effective cases; 448 correct; 99.8% any-source retrieval; 93.22% audited grading agreement")
+print("published DS4+Sol: 460/500 (92.0%) majority; 490/500 unanimous")
+print("direct-reader baseline: 448/500 correct; 99.8% any-source retrieval; 93.22% audited grading agreement")
 print("Recall@5 97.70%; complete-evidence Recall@5 96.20%; MRR 0.967043")
 print(f"{len(prepared_dirs)} prepared corpora; {authoritative_files} files in the authoritative prepared corpus; {source_files} benchmark source files")

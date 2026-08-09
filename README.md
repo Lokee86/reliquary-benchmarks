@@ -4,17 +4,15 @@ Independent benchmark records for Continuity, separated from the proprietary Con
 
 ## LongMemEval V1 headline
 
-**Continuity retrieved at least one correct source memory in 499 of 500 cases: 99.8%.**
+**Continuity scored 460/500 — 92.0% end-to-end by 2-of-3 majority judgment** in the published GPT-5.6 Sol + DeepSeek V4 Flash retrieval-controller condition.
 
-- All required source memories retrieved: **491/500 — 98.2%**
-- Tool execution success on selected attempts: **3,397/3,405 — 99.77%**
-- Semantic answers correct: **448/500 — 89.6% end-to-end**
-- Answered semantic accuracy: **448/490 — 91.43%**
-- Independently double-graded: **59/490 completed answers — 12.04%**
-- Agreement on the audited subset: **55/59 — 93.22%**
+- Aster / manual review: **460/500 — 92.0%**
+- Grok 4.5: **460/500 — 92.0%**
+- Qwen3.8-Max: **458/500 — 91.6%**
+- Unanimous judge agreement: **490/500 — 98.0%**
+- The complete promoted run, source-run provenance, frozen answers, traces, judgments, and hashes are under `longmemeval-v1/artifacts/runs/lme-sol-ds4-full500-20260808-consensus/`.
 
-The reader model, not Continuity, was responsible for the remaining reasoning, evidence-selection, empty-response, and runaway-loop failures. The benchmark records preserve that distinction.
-
+The earlier direct-reader condition remains preserved separately. It retrieved at least one correct source memory in **499/500 — 99.8%** of cases and scored **448/500 — 89.6%** end-to-end. Its retrieval diagnostics must not be attributed to the later 92.0% condition.
 
 ## Storage comparison headline
 
@@ -37,7 +35,7 @@ A 107.15 MiB CVA containing 63,935 turns and 12,073 float16 embeddings occupied 
 - `longmemeval-v1/metadata/` — dataset, preparation, and ingestion audit metadata.
 - `longmemeval-v1/tools/` — standalone verification and summary commands.
 
-Prepared corpora contain **4,552 files** totaling **663.01 MiB**. The benchmark source snapshot contains **30 files**. The full repository contains **9,087 files** totaling **1,000.97 MiB** before Git object compression.
+Prepared corpora contain **4,552 files** totaling **663.01 MiB**. The benchmark source snapshot contains **31 files**. The full repository contains **10,627 files** totaling **1,067.35 MiB** before Git object compression.
 
 ## Verification
 
