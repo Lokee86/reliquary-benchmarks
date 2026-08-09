@@ -1,8 +1,8 @@
 ## LongMemEval V1 agent-tool benchmark
 
-Status date: 2026-08-02
+Status date: 2026-08-09
 
-This document defines and records the first LongMemEval evaluation of standalone Continuity. It is not a claim that Continuity conforms to the paper's RAG experiments.
+This document defines the LongMemEval evaluation boundary for standalone Continuity and preserves both the original direct-reader evaluation and the later published DS4+GPT-5.6 Sol result. It is not a claim that Continuity conforms to the paper's RAG experiments. The implementation-phase history below is retained because it documents how the original corpus and harness were established; later run-specific configuration is preserved in each promoted run artifact.
 
 ## Current status
 
@@ -17,18 +17,42 @@ Implemented and verified:
 - reader reasoning-state preservation across OpenRouter tool turns;
 - complete final-fragment materialization for bounded JSONL imports;
 - a corrected ten-case Qwen3.5-9B pilot with frozen answers and judgments;
-- a corrected, fully embedded, independently audited 500-CVA corpus with 42,274 fragments and embeddings.
+- a corrected, fully embedded, independently audited 500-CVA corpus with 42,274 fragments and embeddings;
+- a promoted effective 500-case GPT-5.6 Sol + DeepSeek V4 Flash retrieval-controller run with three-judge consensus and a 92.0% majority score.
 
 Superseded artifact:
 
 - the original 500-CVA corpus omitted each conversation's incomplete final fragment because bulk JSONL import called ordinary materialization instead of completed-import materialization;
 - those 500 CVAs and their 21,690 embeddings are retained only for diagnosis and must not be used for answer generation or scoring.
 
-Final full-run result:
+Current published full-run result:
+
+```text
+reader model:                   gpt-5.6-sol (high reasoning)
+reader endpoint:                Codex endpoint
+retrieval controller:           deepseek/deepseek-v4-flash-0731
+retrieval endpoint:             OpenRouter
+embedding model:                qwen/qwen3-embedding-8b
+cases:                          500
+Aster/manual correct:           460  (92.0%)
+Grok 4.5 correct:               460  (92.0%)
+Qwen3.8-Max correct:            458  (91.6%)
+2-of-3 majority correct:        460  (92.0%)
+unanimous judge agreement:      490  (98.0%)
+```
+
+The promoted record is `artifacts/runs/lme-sol-ds4-full500-20260808-consensus/`. It preserves the effective 500-case answer set, source-run mapping, constituent run manifests, per-case traces, frozen answers, external judgments, consensus labels, hashes, and provenance limitations. The effective set is composite rather than one uninterrupted invocation.
+
+Two historical provenance limitations are retained explicitly: the source manifests record Continuity revision `aa2d35b18692d739a643fbd8d7ff7601b5621afb+dirty` without a separately archived dirty diff, and the original Aster/manual per-case judgment file was not saved. The reconstructed manual labels reproduce the recorded 460/500 manual total and 460/500 majority result exactly.
+
+Earlier direct-reader full-run result:
 
 ```text
 reader model:                   deepseek/deepseek-v4-flash-0731
 reader endpoint:                https://inference-api.nousresearch.com/v1
+embedding model:                qwen/qwen3-embedding-8b (4,096 dimensions)
+model reranker:                 disabled
+model classifier:               disabled
 cases:                          500
 completed answers:              490
 semantic correct:               448
@@ -41,9 +65,9 @@ all expected sources returned: 98.20%
 effective tool execution:      99.77%
 ```
 
-Continuity returned at least one expected source memory in 499 of 500 cases. No completed semantic miss was classified as a retrieval-coverage failure; the remaining completed-answer errors were attributed to reader reasoning or evidence selection.
+These retrieval diagnostics belong to the earlier direct-reader condition and must not be attributed to the later 92.0% DS4+Sol condition. In the direct-reader baseline, Continuity returned at least one expected source memory in 499 of 500 cases. No completed semantic miss was classified as a retrieval-coverage failure; the remaining completed-answer errors were attributed to reader reasoning or evidence selection.
 
-The corrected ten-case Qwen3.5-9B pilot scored 8/10 and remains a diagnostic pilot separate from the final DeepSeek run.
+The corrected ten-case Qwen3.5-9B pilot scored 8/10 and remains a diagnostic pilot separate from both full-run conditions.
 
 ## Purpose
 
@@ -110,9 +134,13 @@ The 500 CVAs are retained as the immutable benchmark input corpus so answer gene
 
 ## Reader condition
 
-The final run pinned `deepseek/deepseek-v4-flash-0731` through the Nous OpenAI-compatible endpoint. The harness accepts an explicit model identifier and endpoint, and the recorded run kept the reader model, provider, client behavior, system prompt, and tool schemas fixed across cases.
+The current published 92.0% condition used `gpt-5.6-sol` at high reasoning effort through the Codex endpoint as the answer reader. The reader saw one `memory_recall` tool; `deepseek/deepseek-v4-flash-0731` through OpenRouter acted as the delegated retrieval controller behind that tool. The exact reader prompt, tool schema, retrieval-controller safeguards, worker/time-out configuration, and constituent source-run manifests are preserved under `artifacts/runs/lme-sol-ds4-full500-20260808-consensus/`.
+
+The earlier direct-reader baseline pinned `deepseek/deepseek-v4-flash-0731` through the Nous OpenAI-compatible endpoint. That harness accepted an explicit model identifier and endpoint, and the recorded run kept the reader model, provider, client behavior, system prompt, and tool schemas fixed across cases.
 
 The final report must record the exact model identifier, reasoning setting or documented provider default, reader endpoint, retry and timeout policy, system prompt, tool schemas, Continuity commit, and Continuity configuration actually used.
+
+For the earlier direct-reader retrieval diagnostics, the Continuity runtime explicitly disabled its optional model reranker and classifier for both corpus ingestion and agent execution. Retrieval used the stored Qwen3 Embedding 8B vectors together with Continuity's lexical/vector ranking path; no model reranking or query classification contributed to those reported retrieval metrics.
 
 The reader receives a minimal instruction equivalent to:
 
@@ -178,7 +206,9 @@ This allows later re-judging without rerunning ingestion, retrieval, or answer g
 
 Do not call a Codex judge during the benchmark run. Generate and freeze every candidate answer before grading begins.
 
-The frozen candidate answers were graded in separate Hermes grading sessions using only the question, question date where required, expected answer, candidate answer, and question-type rubric. Tool traces, tool-call counts, latency, and retrieval diagnostics were excluded from the grading input.
+For the current published 92.0% result, the effective 500-answer set was frozen before judging. The same frozen answers were graded independently by Grok 4.5 and Qwen3.8-Max, while an Aster/manual label set supplied the third vote. The primary published aggregation is a 2-of-3 majority: 460/500 correct, with 490/500 unanimous cases. Tool traces, tool-call counts, latency, and retrieval diagnostics were not used to determine semantic correctness. The promoted run artifact preserves the external judgments, reconstructed manual labels, consensus, answer hash, and the manual-provenance limitation.
+
+For the earlier direct-reader baseline, frozen candidate answers were graded in separate Hermes grading sessions using only the question, question date where required, expected answer, candidate answer, and question-type rubric. Tool traces, tool-call counts, latency, and retrieval diagnostics were excluded from the grading input.
 
 Record for every answer:
 
