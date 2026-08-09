@@ -1,0 +1,782 @@
+{
+  "schema_version": 1,
+  "run_id": "20260808T191801.467381300Z",
+  "ordinal": 7,
+  "question_id": "6ade9755",
+  "question_type": "single-session-user",
+  "question_date": "2023/05/30 (Tue) 21:04",
+  "candidate_answer": "You take yoga classes at **Serenity Yoga**. You also practice at home using the **Down Dog** app. I don’t have the studio’s specific address or city.",
+  "reader_model": "gpt-5.6-sol",
+  "continuity_revision": "aa2d35b18692d739a643fbd8d7ff7601b5621afb+dirty",
+  "archive": "archives/000007.cva",
+  "tool_calls": [
+    {
+      "index": 1,
+      "id": "call_CYj5p8WhkLzz81B9VGdfYm2K",
+      "name": "memory_recall",
+      "arguments": {
+        "query": "Where does the user take yoga classes? Retrieve prior conversation details about the yoga studio, gym, location, or class venue."
+      },
+      "result": {
+        "evidence": "Retrieval complete. Here is the evidence packet.\n\n## Evidence Packet: Where the user takes yoga classes\n\n**Primary finding:** The user takes yoga classes at **Serenity Yoga** (a yoga studio), and supplements studio practice with home practice via the **Down Dog** app.\n\n### Relevant fragment handles \u0026 sources\n\n1. **`fragment-da2e11d4bb7c78a5b50b87e1`** — `session-000051`, sequences 0–7 (2023-05-30T15:30:00Z)\n   - User turn (seq 0): \"I'm trying to plan a self-care day and was thinking of doing a morning yoga practice at home, then meeting a friend for brunch. Do you have any recommendations for healthy brunch spots near **Serenity Yoga**?\"\n   - Assistant (seq 1): \"I don't know which **Serenity Yoga** you're referring to... how to find healthy brunch spots near your local **Serenity Yoga studio**...\" — no specific address/location given anywhere.\n   - User turn (seq 4): \"I've actually been using **Down Dog** for my home practice and I really like it. It's been super helpful for me, especially on days when I can't make it to **Serenity Yoga**.\"\n   - Assistant (seq 5): \"...you're able to supplement your **studio practice** with home practice using Down Dog.\"\n\n2. **`fragment-785249892433d65416a0489a`** — `session-000051`, sequences 4–11 (2023-05-30T15:30:00Z)\n   - User turn (seq 10): \"...my yoga practice has influenced my relationships, especially with my best friend **Sarah**, who I convinced to start practicing with me... We've even started a **Sunday morning yoga and brunch routine**...\"\n   - Assistant (seq 11) references the shared \"Sunday morning yoga and brunch routine\" with Sarah.\n\n### Pertinent source details / excerpts\n- **Venue name:** \"Serenity Yoga\" (referred to as the user's yoga studio; the assistant treated it as \"your yoga studio\"/\"studio practice\").\n- **Location/address:** No specific address, city, or gym name is recorded anywhere in the retrieved memories. The assistant explicitly stated it does not know the address of Serenity Yoga, and no other conversation provides geographic details.\n- **Home practice:** The user uses the **Down Dog** app (favorites: **vinyasa flow** classes) for home practice, \"especially on days when I can't make it to Serenity Yoga.\"\n- **Related detail:** The user has a weekly **Sunday morning yoga-and-brunch** routine with her best friend Sarah.\n\n**Note:** No evidence was found for any yoga class venue other than Serenity Yoga (and the home setting with the Down Dog app). If the question requires a street address or city, that specific information was not found in memory."
+      },
+      "nested_tool_calls": [
+        {
+          "index": 1,
+          "id": "call_a67980feb5f84a64a5184ea3",
+          "name": "memory_search",
+          "arguments": {
+            "query": "yoga classes studio gym location venue",
+            "limit": 10
+          },
+          "result": {
+            "results": [
+              {
+                "fragment_handle": "fragment-da2e11d4bb7c78a5b50b87e1",
+                "conversation_id": "session-000051",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ely, I'm a large language model, I don't have access to specific locations or addresses, so I don't know which Serenity Yoga you're referring to. However, I can offer some general suggestions on how to find healthy brunch spots near your local Serenity Yoga studio: 1. **Google Search**: Simply type \"healthy brunch near me\" or \"healthy brunch near [Serenity Y …",
+                "summary_available": true,
+                "lexical_score": 0.575,
+                "semantic_score": 0.4880593175806257,
+                "combined_score": 0.5271826246693441
+              },
+              {
+                "fragment_handle": "fragment-ca80b75b03952bc9012aaae4",
+                "conversation_id": "session-000040",
+                "start_sequence": 0,
+                "end_sequence": 1,
+                "summary": "user: hi assistant: Hello! How can I help you today?",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.5096679210327543,
+                "combined_score": 0.5096679210327543
+              },
+              {
+                "fragment_handle": "fragment-a21bc3b9dedbf0406cd5d242",
+                "conversation_id": "session-000046",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… **Visit the glassblowing studio**: If you're interested in glassblowing, check the schedule for live demonstrations or classes. As you're planning to visit with Emily, you might want to consider the **Family Package**, which includes admission, a family-friendly activity, and a discount on a glassblowing experience. Have a wonderful time at Chihuly Garden a …",
+                "summary_available": true,
+                "lexical_score": 0.5,
+                "semantic_score": 0.324603445787997,
+                "combined_score": 0.4035318951833984
+              },
+              {
+                "fragment_handle": "fragment-e1eae767c0eb1210c944d64e",
+                "conversation_id": "session-000039",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "user: I'll make sure to update my account information and double-check my booking form. I got married last July, so it's still a bit of a process to get everything updated. assistant: Congratulations on your recent marriage! It's exciting, but indeed, updating everything can be a process. It's great that you're being proactive about it. Remember to also upda …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.35659469093526586,
+                "combined_score": 0.35659469093526586
+              },
+              {
+                "fragment_handle": "fragment-5a5a97f70be3e76d602946d6",
+                "conversation_id": "session-000036",
+                "start_sequence": 0,
+                "end_sequence": 5,
+                "summary": "user: Act as the prompt generator and I will give you the main keywords by: Product, Features, Benefits, Purpose , Target Audience, Differences , Unique, Memorable , Brand, Company, Guideline, Logo Design, Style and detail. I want you generate the automate formular prompts+keywords+keyword seeds (give me examples as much as you can) in each steps for whole p …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.3536660885468954,
+                "combined_score": 0.3536660885468954
+              },
+              {
+                "fragment_handle": "fragment-d8fe76544751c4c2792d1fba",
+                "conversation_id": "session-000041",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "user: I'm trying to get more organized with my daily tasks. Can you recommend any apps or tools that can help me prioritize my to-do lists and stay on top of my work emails? By the way, I usually spend around 30 minutes responding to work emails or making a to-do list after getting home from work. assistant: I'm happy to help! Congratulations on taking the f …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.3476351595050053,
+                "combined_score": 0.3476351595050053
+              },
+              {
+                "fragment_handle": "fragment-63b068d0c1450773faef0899",
+                "conversation_id": "session-000032",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… for your guests. Here are some pros and cons to consider: Pros: * **Convenience**: Guests won't need to travel between locations, which can be a big plus, especially if you're planning a morning or brunch-time ceremony. * **Simplified logistics**: You'll only need to worry about one venue, one catering team, and one set of decorations. * **Cost-effective**: …",
+                "summary_available": true,
+                "lexical_score": 0.3833333333333333,
+                "semantic_score": 0.3182606779433109,
+                "combined_score": 0.347543372868821
+              },
+              {
+                "fragment_handle": "fragment-3d5c8064257603986fecc2e9",
+                "conversation_id": "session-000012",
+                "start_sequence": 0,
+                "end_sequence": 2,
+                "summary": "assistant: surrounded by red and black décor. The models should be dressed in elegant and alluring attire, conveying a sense of intense passion and desire. * \"The Allure\": Create a shoot featuring a model in a dimly-lit room, dressed in a sleek and form-fitting outfit. The set could feature shadows and reflections, conveying a sense of mystery and intrigue. …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.30858048354009215,
+                "combined_score": 0.30858048354009215
+              },
+              {
+                "fragment_handle": "fragment-785249892433d65416a0489a",
+                "conversation_id": "session-000051",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… you've found it helpful for your home practice. It's always wonderful to have a reliable and convenient way to practice yoga, especially on days when you can't make it to a studio. Down Dog's customization options, variety of classes, and calming atmosphere make it a popular choice among yogis. The fact that you can practice at your own pace, in the comfort …",
+                "summary_available": true,
+                "lexical_score": 0.5625,
+                "semantic_score": 0.36546542852087965,
+                "combined_score": 0.4541309856864838
+              },
+              {
+                "fragment_handle": "fragment-74541fe4cd52b248b2224a85",
+                "conversation_id": "session-000032",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… for your guests. Here are some pros and cons to consider: Pros: * **Convenience**: Guests won't need to travel between locations, which can be a big plus, especially if you're planning a morning or brunch-time ceremony. * **Simplified logistics**: You'll only need to worry about one venue, one catering team, and one set of decorations. * **Cost-effective**: …",
+                "summary_available": true,
+                "lexical_score": 0.3833333333333333,
+                "semantic_score": 0.31350612780718384,
+                "combined_score": 0.3449283702939511
+              }
+            ],
+            "source_required": true,
+            "note": "Summaries and scores are navigational only; call memory_read for authoritative source turns before relying on details."
+          },
+          "elapsed_ms": 11052
+        },
+        {
+          "index": 2,
+          "id": "call_5b4153ca0a5c48c29f47daf1",
+          "name": "memory_search",
+          "arguments": {
+            "query": "where does the user take yoga classes",
+            "limit": 10
+          },
+          "result": {
+            "results": [
+              {
+                "fragment_handle": "fragment-efadccae3431720759cd7ee9",
+                "conversation_id": "session-000028",
+                "start_sequence": 0,
+                "end_sequence": 5,
+                "summary": "… ons quickly while also prioritizing the safety and well-being of their troops. user: Have you ever heard of a situation where a Lieutenant Colonel had to sacrifice the safety of their troops to achieve a military objective? It seems like a difficult decision to make. assistant: As an AI language model, I don't have personal experiences or opinions, but I can …",
+                "summary_available": true,
+                "lexical_score": 0.7571428571428571,
+                "semantic_score": 0,
+                "combined_score": 0.7571428571428571
+              },
+              {
+                "fragment_handle": "fragment-168c6f7a0904b1052ae2f770",
+                "conversation_id": "session-000038",
+                "start_sequence": 0,
+                "end_sequence": 4,
+                "summary": "… ou and changing you, in ways that you can't even imagine. Damian: (nodding slowly) I know, John. And I'm excited to see where this journey takes me. But I still don't know how to pray. Jonathan: (encouraging) That's okay, Damian. Prayer doesn't have to be fancy or eloquent. It's just talking to God, from the heart. And I believe that God loves it when we're …",
+                "summary_available": true,
+                "lexical_score": 0.6357142857142857,
+                "semantic_score": 0,
+                "combined_score": 0.6357142857142857
+              },
+              {
+                "fragment_handle": "fragment-8a79aedbc6a20df4a49f86df",
+                "conversation_id": "session-000011",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… ng the one where attackers exploited vulnerabilities to steal access tokens and gain unauthorized access to millions of users' accounts. These incidents raised significant concerns about Facebook's commitment to safeguarding user data. However, Facebook has since taken numerous steps to address these issues, including investing heavily in security and privac …",
+                "summary_available": true,
+                "lexical_score": 0.6357142857142857,
+                "semantic_score": 0,
+                "combined_score": 0.6357142857142857
+              },
+              {
+                "fragment_handle": "fragment-476ba6a031140be2812898f4",
+                "conversation_id": "session-000035",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ional Security\" initiative demonstrates the importance of actively seeking out diverse perspectives and demographics in the idea generation process and incorporating them into all stages of a project. By doing so, projects can better reflect the needs and perspectives of all stakeholders and create more inclusive and equitable outcomes. user: I see. But why …",
+                "summary_available": true,
+                "lexical_score": 0.625,
+                "semantic_score": 0,
+                "combined_score": 0.625
+              },
+              {
+                "fragment_handle": "fragment-7c187a4d01e592794e811dc2",
+                "conversation_id": "session-000037",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ed for crowds and long lines at popular attractions, and consider purchasing skip-the-line tickets or guided tours. How does this itinerary sound? Would you like me to make any changes or suggestions? user: That sounds like a great itinerary, but I was thinking of visiting some cities in Eastern Europe as well. Would it be possible to add a city like Prague …",
+                "summary_available": true,
+                "lexical_score": 0.625,
+                "semantic_score": 0,
+                "combined_score": 0.625
+              },
+              {
+                "fragment_handle": "fragment-a21bc3b9dedbf0406cd5d242",
+                "conversation_id": "session-000046",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… glasshouse. 2. **Dress for the weather**: The gardens are partially outdoors, so dress accordingly. 3. **Take photos**: The exhibit is incredibly photogenic, so don't forget your camera or phone! 4. **Visit the glassblowing studio**: If you're interested in glassblowing, check the schedule for live demonstrations or classes. As you're planning to visit with …",
+                "summary_available": true,
+                "lexical_score": 0.625,
+                "semantic_score": 0,
+                "combined_score": 0.625
+              },
+              {
+                "fragment_handle": "fragment-beee98d283b0fcf0bfbd2f43",
+                "conversation_id": "session-000043",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… nce programs, to help employees to manage their mental health challenges. The above tips can help create an environment where employees can feel comfortable seeking help for mental health challenges without fear of discrimination or negative consequences. user: Have you seen any positive outcomes in workplaces that have implemented these strategies to suppor …",
+                "summary_available": true,
+                "lexical_score": 0.625,
+                "semantic_score": 0,
+                "combined_score": 0.625
+              },
+              {
+                "fragment_handle": "fragment-da2e11d4bb7c78a5b50b87e1",
+                "conversation_id": "session-000051",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ow do you like to use Down Dog? Do you have a favorite type of class or instructor on the app? user: I usually stick to the vinyasa flow classes, they're my favorite. I like how they challenge me and help me build strength and flexibility. assistant: Vinyasa flow classes are a great way to challenge yourself and improve your overall yoga practice. The dynami …",
+                "summary_available": true,
+                "lexical_score": 0.6357142857142857,
+                "semantic_score": 0.49627085374875507,
+                "combined_score": 0.5590203981332439
+              },
+              {
+                "fragment_handle": "fragment-ca80b75b03952bc9012aaae4",
+                "conversation_id": "session-000040",
+                "start_sequence": 0,
+                "end_sequence": 1,
+                "summary": "user: hi assistant: Hello! How can I help you today?",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.523773599383034,
+                "combined_score": 0.523773599383034
+              },
+              {
+                "fragment_handle": "fragment-d8fe76544751c4c2792d1fba",
+                "conversation_id": "session-000041",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… modoro Technique: work for 25 minutes, take a 5-minute break, and repeat to stay focused and refreshed. Experiment with these apps and tools to find the perfect fit for your workflow. Remember to adjust your routine as needed to ensure you're staying productive and comfortable. user: Can you recommend any apps or tools that can help me organize my daily task …",
+                "summary_available": true,
+                "lexical_score": 0.625,
+                "semantic_score": 0.3598300643858535,
+                "combined_score": 0.4791565354122195
+              }
+            ],
+            "source_required": true,
+            "note": "Summaries and scores are navigational only; call memory_read for authoritative source turns before relying on details."
+          },
+          "elapsed_ms": 2228
+        },
+        {
+          "index": 3,
+          "id": "call_42edc67178eb42c5b48dc454",
+          "name": "memory_read",
+          "arguments": {
+            "fragment_handle": "fragment-da2e11d4bb7c78a5b50b87e1"
+          },
+          "result": {
+            "fragment": {
+              "id": "fragment-da2e11d4bb7c78a5b50b87e1",
+              "conversation_id": "session-000051",
+              "start_sequence": 0,
+              "end_sequence": 7,
+              "text": "user: I'm trying to plan a self-care day and was thinking of doing a morning yoga practice at home, then meeting a friend for brunch. Do you have any recommendations for healthy brunch spots near Serenity Yoga?\nassistant: What a lovely idea! Unfortunately, I'm a large language model, I don't have access to specific locations or addresses, so I don't know which Serenity Yoga you're referring to. However, I can offer some general suggestions on how to find healthy brunch spots near your local Serenity Yoga studio:\n\n1. **Google Search**: Simply type \"healthy brunch near me\" or \"healthy brunch near [Serenity Yoga studio address]\" and Google will provide you with a list of nearby options.\n2. **Online Review Sites**: Check out review sites like Yelp, TripAdvisor, or Zomato to search for healthy brunch spots near your yoga studio. You can filter your search by rating, distance, and cuisine.\n3. **Ask Your Yoga Community**: Reach out to your yoga instructor or fellow yogis at Serenity Yoga and ask for recommendations. They might have some great suggestions for healthy brunch spots in the area.\n4. **Check Social Media**: Follow local health food bloggers, influencers, or wellness enthusiasts on social media platforms like Instagram or Facebook. They often share recommendations for healthy eating spots in their area.\n\nWhen searching for healthy brunch spots, look for keywords like \"plant-based,\" \"organic,\" \"vegan,\" \"gluten-free,\" or \"whole foods\" to ensure you're getting a nutritious meal.\n\nRemember to also prioritize self-care during your brunch outing by choosing a spot with a relaxing atmosphere, and don't hesitate to ask your server about any dietary restrictions or modifications you may need.\n\nEnjoy your yoga practice and healthy brunch outing!\nuser: I'll try searching online for healthy brunch spots near my place. By the way, do you know any good yoga apps that can help me with my home practice?\nassistant: There are many excellent yoga apps that can guide you through a home practice. Here are some popular ones:\n\n1. **Down Dog**: Offers a wide range of classes, customizable practices, and meditation sessions. (Free trial, then subscription-based)\n2. **YogaGlo**: Features classes for all levels, with a focus on vinyasa flow, hatha, and restorative yoga. (Free trial, then subscription-based)\n3. **Peloton Digital**: While known for their cycling classes, Peloton also offers a vast yoga library with classes ranging from beginner to advanced. (Free trial, then subscription-based)\n4. **Yoga Studio**: A comprehensive app with classes, tutorials, and customizable practices. It also allows you to create your own sequences. (One-time purchase, no subscription)\n5. **Asana Rebel**: Focuses on vinyasa flow and hatha yoga, with classes ranging from 10 to 60 minutes. (Free, with in-app purchases)\n6. **Pocket Yoga**: A simple, easy-to-use app with a focus on hatha and vinyasa yoga. It also includes a pose dictionary and customizable practices. (One-time purchase, no subscription)\n7. **Alo Moves**: Offers a variety of yoga styles, including vinyasa flow, hatha, and restorative yoga. (Free trial, then subscription-based)\n8. **Calm**: While primarily a meditation app, Calm also features yoga classes and sleep stories. (Free trial, then subscription-based)\n9. **Dylan Werner Yoga**: A unique app that focuses on dynamic, challenging flows and offers a variety of classes. (Free trial, then subscription-based)\n10. **Yoga With Adriene**: A free app with a variety of classes, including vinyasa flow, hatha, and restorative yoga. (Free, with optional in-app purchases)\n\nThese apps are all available for both iOS and Android devices. You can try out a few to see which one resonates with you the most.\n\nRemember, the most important thing is to find an app that motivates you to practice regularly and makes you feel comfortable and inspired in your home practice.\nuser: I've actually been using Down Dog for my home practice and I really like it. It's been super helpful for me, especially on days when I can't make it to Serenity Yoga.\nassistant: That's great to hear! Down Dog is an excellent app, and it's awesome that you've found it helpful for your home practice. It's always wonderful to have a reliable and convenient way to practice yoga, especially on days when you can't make it to a studio.\n\nDown Dog's customization options, variety of classes, and calming atmosphere make it a popular choice among yogis. The fact that you can practice at your own pace, in the comfort of your own home, is a huge bonus.\n\nIt's also fantastic that you have a connection to Serenity Yoga, and that you're able to supplement your studio practice with home practice using Down Dog. Having a consistent practice, whether at home or in a studio, can make a huge difference in your overall well-being.\n\nHow do you like to use Down Dog? Do you have a favorite type of class or instructor on the app?\nuser: I usually stick to the vinyasa flow classes, they're my favorite. I like how they challenge me and help me build strength and flexibility.\nassistant: Vinyasa flow classes are a great way to challenge yourself and improve your overall yoga practice. The dynamic movement and flowing sequences can help increase your strength, flexibility, and cardiovascular endurance. It's wonderful that you've found a style that resonates with you and keeps you motivated.\n\nVinyasa flow classes can also be very meditative, as you focus on linking your breath with movement and letting go of distractions. It's a great way to cultivate mindfulness and presence on your mat.\n\nDo you have a favorite aspect of vinyasa flow classes? Is it the challenging sequences, the opportunity to build internal heat, or something else entirely?\n\nAlso, have you noticed any improvements in your practice or overall well-being since starting your home practice with Down Dog?",
+              "created_at": "2023-05-30T15:30:00Z",
+              "summary_state": "pending",
+              "embedding_state": "complete"
+            },
+            "turns": [
+              {
+                "id": "turn-000051-000001",
+                "conversation_id": "session-000051",
+                "sequence": 0,
+                "role": "user",
+                "content": "I'm trying to plan a self-care day and was thinking of doing a morning yoga practice at home, then meeting a friend for brunch. Do you have any recommendations for healthy brunch spots near Serenity Yoga?",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              },
+              {
+                "id": "turn-000051-000002",
+                "conversation_id": "session-000051",
+                "sequence": 1,
+                "role": "assistant",
+                "content": "What a lovely idea! Unfortunately, I'm a large language model, I don't have access to specific locations or addresses, so I don't know which Serenity Yoga you're referring to. However, I can offer some general suggestions on how to find healthy brunch spots near your local Serenity Yoga studio:\n\n1. **Google Search**: Simply type \"healthy brunch near me\" or \"healthy brunch near [Serenity Yoga studio address]\" and Google will provide you with a list of nearby options.\n2. **Online Review Sites**: Check out review sites like Yelp, TripAdvisor, or Zomato to search for healthy brunch spots near your yoga studio. You can filter your search by rating, distance, and cuisine.\n3. **Ask Your Yoga Community**: Reach out to your yoga instructor or fellow yogis at Serenity Yoga and ask for recommendations. They might have some great suggestions for healthy brunch spots in the area.\n4. **Check Social Media**: Follow local health food bloggers, influencers, or wellness enthusiasts on social media platforms like Instagram or Facebook. They often share recommendations for healthy eating spots in their area.\n\nWhen searching for healthy brunch spots, look for keywords like \"plant-based,\" \"organic,\" \"vegan,\" \"gluten-free,\" or \"whole foods\" to ensure you're getting a nutritious meal.\n\nRemember to also prioritize self-care during your brunch outing by choosing a spot with a relaxing atmosphere, and don't hesitate to ask your server about any dietary restrictions or modifications you may need.\n\nEnjoy your yoga practice and healthy brunch outing!",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              },
+              {
+                "id": "turn-000051-000003",
+                "conversation_id": "session-000051",
+                "sequence": 2,
+                "role": "user",
+                "content": "I'll try searching online for healthy brunch spots near my place. By the way, do you know any good yoga apps that can help me with my home practice?",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              },
+              {
+                "id": "turn-000051-000004",
+                "conversation_id": "session-000051",
+                "sequence": 3,
+                "role": "assistant",
+                "content": "There are many excellent yoga apps that can guide you through a home practice. Here are some popular ones:\n\n1. **Down Dog**: Offers a wide range of classes, customizable practices, and meditation sessions. (Free trial, then subscription-based)\n2. **YogaGlo**: Features classes for all levels, with a focus on vinyasa flow, hatha, and restorative yoga. (Free trial, then subscription-based)\n3. **Peloton Digital**: While known for their cycling classes, Peloton also offers a vast yoga library with classes ranging from beginner to advanced. (Free trial, then subscription-based)\n4. **Yoga Studio**: A comprehensive app with classes, tutorials, and customizable practices. It also allows you to create your own sequences. (One-time purchase, no subscription)\n5. **Asana Rebel**: Focuses on vinyasa flow and hatha yoga, with classes ranging from 10 to 60 minutes. (Free, with in-app purchases)\n6. **Pocket Yoga**: A simple, easy-to-use app with a focus on hatha and vinyasa yoga. It also includes a pose dictionary and customizable practices. (One-time purchase, no subscription)\n7. **Alo Moves**: Offers a variety of yoga styles, including vinyasa flow, hatha, and restorative yoga. (Free trial, then subscription-based)\n8. **Calm**: While primarily a meditation app, Calm also features yoga classes and sleep stories. (Free trial, then subscription-based)\n9. **Dylan Werner Yoga**: A unique app that focuses on dynamic, challenging flows and offers a variety of classes. (Free trial, then subscription-based)\n10. **Yoga With Adriene**: A free app with a variety of classes, including vinyasa flow, hatha, and restorative yoga. (Free, with optional in-app purchases)\n\nThese apps are all available for both iOS and Android devices. You can try out a few to see which one resonates with you the most.\n\nRemember, the most important thing is to find an app that motivates you to practice regularly and makes you feel comfortable and inspired in your home practice.",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              },
+              {
+                "id": "turn-000051-000005",
+                "conversation_id": "session-000051",
+                "sequence": 4,
+                "role": "user",
+                "content": "I've actually been using Down Dog for my home practice and I really like it. It's been super helpful for me, especially on days when I can't make it to Serenity Yoga.",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              },
+              {
+                "id": "turn-000051-000006",
+                "conversation_id": "session-000051",
+                "sequence": 5,
+                "role": "assistant",
+                "content": "That's great to hear! Down Dog is an excellent app, and it's awesome that you've found it helpful for your home practice. It's always wonderful to have a reliable and convenient way to practice yoga, especially on days when you can't make it to a studio.\n\nDown Dog's customization options, variety of classes, and calming atmosphere make it a popular choice among yogis. The fact that you can practice at your own pace, in the comfort of your own home, is a huge bonus.\n\nIt's also fantastic that you have a connection to Serenity Yoga, and that you're able to supplement your studio practice with home practice using Down Dog. Having a consistent practice, whether at home or in a studio, can make a huge difference in your overall well-being.\n\nHow do you like to use Down Dog? Do you have a favorite type of class or instructor on the app?",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              },
+              {
+                "id": "turn-000051-000007",
+                "conversation_id": "session-000051",
+                "sequence": 6,
+                "role": "user",
+                "content": "I usually stick to the vinyasa flow classes, they're my favorite. I like how they challenge me and help me build strength and flexibility.",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              },
+              {
+                "id": "turn-000051-000008",
+                "conversation_id": "session-000051",
+                "sequence": 7,
+                "role": "assistant",
+                "content": "Vinyasa flow classes are a great way to challenge yourself and improve your overall yoga practice. The dynamic movement and flowing sequences can help increase your strength, flexibility, and cardiovascular endurance. It's wonderful that you've found a style that resonates with you and keeps you motivated.\n\nVinyasa flow classes can also be very meditative, as you focus on linking your breath with movement and letting go of distractions. It's a great way to cultivate mindfulness and presence on your mat.\n\nDo you have a favorite aspect of vinyasa flow classes? Is it the challenging sequences, the opportunity to build internal heat, or something else entirely?\n\nAlso, have you noticed any improvements in your practice or overall well-being since starting your home practice with Down Dog?",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              }
+            ],
+            "note": "These turns are the authoritative source for the fragment."
+          },
+          "elapsed_ms": 1
+        },
+        {
+          "index": 4,
+          "id": "call_2192837f97ba4d42abdfbfdc",
+          "name": "memory_read",
+          "arguments": {
+            "fragment_handle": "fragment-785249892433d65416a0489a"
+          },
+          "result": {
+            "fragment": {
+              "id": "fragment-785249892433d65416a0489a",
+              "conversation_id": "session-000051",
+              "start_sequence": 4,
+              "end_sequence": 11,
+              "text": "user: I've actually been using Down Dog for my home practice and I really like it. It's been super helpful for me, especially on days when I can't make it to Serenity Yoga.\nassistant: That's great to hear! Down Dog is an excellent app, and it's awesome that you've found it helpful for your home practice. It's always wonderful to have a reliable and convenient way to practice yoga, especially on days when you can't make it to a studio.\n\nDown Dog's customization options, variety of classes, and calming atmosphere make it a popular choice among yogis. The fact that you can practice at your own pace, in the comfort of your own home, is a huge bonus.\n\nIt's also fantastic that you have a connection to Serenity Yoga, and that you're able to supplement your studio practice with home practice using Down Dog. Having a consistent practice, whether at home or in a studio, can make a huge difference in your overall well-being.\n\nHow do you like to use Down Dog? Do you have a favorite type of class or instructor on the app?\nuser: I usually stick to the vinyasa flow classes, they're my favorite. I like how they challenge me and help me build strength and flexibility.\nassistant: Vinyasa flow classes are a great way to challenge yourself and improve your overall yoga practice. The dynamic movement and flowing sequences can help increase your strength, flexibility, and cardiovascular endurance. It's wonderful that you've found a style that resonates with you and keeps you motivated.\n\nVinyasa flow classes can also be very meditative, as you focus on linking your breath with movement and letting go of distractions. It's a great way to cultivate mindfulness and presence on your mat.\n\nDo you have a favorite aspect of vinyasa flow classes? Is it the challenging sequences, the opportunity to build internal heat, or something else entirely?\n\nAlso, have you noticed any improvements in your practice or overall well-being since starting your home practice with Down Dog?\nuser: Yeah, I love the challenging sequences and the feeling of building internal heat. It's amazing how it can get my heart rate up and make me sweat, but still leave me feeling centered and calm afterwards.\n\nAnd yeah, I've definitely noticed improvements in my practice and overall well-being. My flexibility has increased, and I've become more aware of my breath and body alignment. I also feel more energized and focused throughout the day, even on days when I don't get to practice.\nassistant: That's wonderful to hear! It's great that you've found a style of yoga that challenges you physically and provides a sense of calm and centeredness. The internal heat and cardiovascular benefits of vinyasa flow are definitely addictive, aren't they?\n\nIt's also fantastic that you've noticed improvements in your flexibility, breath awareness, and body alignment. These are all key aspects of a strong yoga practice, and it's amazing that you've been able to cultivate them through your home practice with Down Dog.\n\nThe increased energy and focus you've experienced are also common benefits of regular yoga practice. Yoga can help improve your overall physical and mental well-being, leading to a greater sense of vitality and clarity.\n\nIt's also worth noting that the benefits of yoga can extend beyond the physical practice itself. Many yogis find that the principles and mindfulness they cultivate on their mat translate to other areas of their lives, such as relationships, work, and daily activities.\n\nHave you found that your yoga practice has influenced other areas of your life, or is there a particular way you'd like to see it impact your daily life in the future?\nuser: I've definitely noticed that my yoga practice has influenced my relationships, especially with my best friend Sarah, who I convinced to start practicing with me. It's been great to share the experience with her and have someone to hold me accountable. We've even started a Sunday morning yoga and brunch routine, which has become a lovely way to connect and start the day.\n\nI'd love to see my yoga practice continue to influence my daily life by helping me become more patient and present in my interactions with others. I sometimes find myself getting caught up in stress and anxiety, and I think yoga can help me cultivate a greater sense of calm and compassion in those moments.\nassistant: That's beautiful! It's wonderful that you've been able to share your yoga practice with your best friend Sarah and create a special bonding experience. Having a yoga buddy can be so motivating and help you stay committed to your practice. And what a lovely tradition you've started with your Sunday morning yoga and brunch routine!\n\nIt's also great that you're aware of how you'd like your yoga practice to influence your daily life. Cultivating patience and presence in the face of stress and anxiety is a wonderful goal. Yoga can indeed help you develop a greater sense of calm and compassion, both on and off the mat.\n\nRemember that it's all about progress, not perfection. It's okay to still feel stressed and anxious at times, but with regular yoga practice and mindfulness, you can learn to respond to those feelings in a more thoughtful and compassionate way.\n\nAs you continue on this journey, remember to be kind to yourself and celebrate your small victories. And don't hesitate to reach out to Sarah or other yoga friends when you need support or motivation.\n\nNow, I'm curious - what's your favorite brunch spot for your Sunday morning routine with Sarah?",
+              "created_at": "2023-05-30T15:30:00Z",
+              "summary_state": "pending",
+              "embedding_state": "complete"
+            },
+            "turns": [
+              {
+                "id": "turn-000051-000005",
+                "conversation_id": "session-000051",
+                "sequence": 4,
+                "role": "user",
+                "content": "I've actually been using Down Dog for my home practice and I really like it. It's been super helpful for me, especially on days when I can't make it to Serenity Yoga.",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              },
+              {
+                "id": "turn-000051-000006",
+                "conversation_id": "session-000051",
+                "sequence": 5,
+                "role": "assistant",
+                "content": "That's great to hear! Down Dog is an excellent app, and it's awesome that you've found it helpful for your home practice. It's always wonderful to have a reliable and convenient way to practice yoga, especially on days when you can't make it to a studio.\n\nDown Dog's customization options, variety of classes, and calming atmosphere make it a popular choice among yogis. The fact that you can practice at your own pace, in the comfort of your own home, is a huge bonus.\n\nIt's also fantastic that you have a connection to Serenity Yoga, and that you're able to supplement your studio practice with home practice using Down Dog. Having a consistent practice, whether at home or in a studio, can make a huge difference in your overall well-being.\n\nHow do you like to use Down Dog? Do you have a favorite type of class or instructor on the app?",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              },
+              {
+                "id": "turn-000051-000007",
+                "conversation_id": "session-000051",
+                "sequence": 6,
+                "role": "user",
+                "content": "I usually stick to the vinyasa flow classes, they're my favorite. I like how they challenge me and help me build strength and flexibility.",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              },
+              {
+                "id": "turn-000051-000008",
+                "conversation_id": "session-000051",
+                "sequence": 7,
+                "role": "assistant",
+                "content": "Vinyasa flow classes are a great way to challenge yourself and improve your overall yoga practice. The dynamic movement and flowing sequences can help increase your strength, flexibility, and cardiovascular endurance. It's wonderful that you've found a style that resonates with you and keeps you motivated.\n\nVinyasa flow classes can also be very meditative, as you focus on linking your breath with movement and letting go of distractions. It's a great way to cultivate mindfulness and presence on your mat.\n\nDo you have a favorite aspect of vinyasa flow classes? Is it the challenging sequences, the opportunity to build internal heat, or something else entirely?\n\nAlso, have you noticed any improvements in your practice or overall well-being since starting your home practice with Down Dog?",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              },
+              {
+                "id": "turn-000051-000009",
+                "conversation_id": "session-000051",
+                "sequence": 8,
+                "role": "user",
+                "content": "Yeah, I love the challenging sequences and the feeling of building internal heat. It's amazing how it can get my heart rate up and make me sweat, but still leave me feeling centered and calm afterwards.\n\nAnd yeah, I've definitely noticed improvements in my practice and overall well-being. My flexibility has increased, and I've become more aware of my breath and body alignment. I also feel more energized and focused throughout the day, even on days when I don't get to practice.",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              },
+              {
+                "id": "turn-000051-000010",
+                "conversation_id": "session-000051",
+                "sequence": 9,
+                "role": "assistant",
+                "content": "That's wonderful to hear! It's great that you've found a style of yoga that challenges you physically and provides a sense of calm and centeredness. The internal heat and cardiovascular benefits of vinyasa flow are definitely addictive, aren't they?\n\nIt's also fantastic that you've noticed improvements in your flexibility, breath awareness, and body alignment. These are all key aspects of a strong yoga practice, and it's amazing that you've been able to cultivate them through your home practice with Down Dog.\n\nThe increased energy and focus you've experienced are also common benefits of regular yoga practice. Yoga can help improve your overall physical and mental well-being, leading to a greater sense of vitality and clarity.\n\nIt's also worth noting that the benefits of yoga can extend beyond the physical practice itself. Many yogis find that the principles and mindfulness they cultivate on their mat translate to other areas of their lives, such as relationships, work, and daily activities.\n\nHave you found that your yoga practice has influenced other areas of your life, or is there a particular way you'd like to see it impact your daily life in the future?",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              },
+              {
+                "id": "turn-000051-000011",
+                "conversation_id": "session-000051",
+                "sequence": 10,
+                "role": "user",
+                "content": "I've definitely noticed that my yoga practice has influenced my relationships, especially with my best friend Sarah, who I convinced to start practicing with me. It's been great to share the experience with her and have someone to hold me accountable. We've even started a Sunday morning yoga and brunch routine, which has become a lovely way to connect and start the day.\n\nI'd love to see my yoga practice continue to influence my daily life by helping me become more patient and present in my interactions with others. I sometimes find myself getting caught up in stress and anxiety, and I think yoga can help me cultivate a greater sense of calm and compassion in those moments.",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              },
+              {
+                "id": "turn-000051-000012",
+                "conversation_id": "session-000051",
+                "sequence": 11,
+                "role": "assistant",
+                "content": "That's beautiful! It's wonderful that you've been able to share your yoga practice with your best friend Sarah and create a special bonding experience. Having a yoga buddy can be so motivating and help you stay committed to your practice. And what a lovely tradition you've started with your Sunday morning yoga and brunch routine!\n\nIt's also great that you're aware of how you'd like your yoga practice to influence your daily life. Cultivating patience and presence in the face of stress and anxiety is a wonderful goal. Yoga can indeed help you develop a greater sense of calm and compassion, both on and off the mat.\n\nRemember that it's all about progress, not perfection. It's okay to still feel stressed and anxious at times, but with regular yoga practice and mindfulness, you can learn to respond to those feelings in a more thoughtful and compassionate way.\n\nAs you continue on this journey, remember to be kind to yourself and celebrate your small victories. And don't hesitate to reach out to Sarah or other yoga friends when you need support or motivation.\n\nNow, I'm curious - what's your favorite brunch spot for your Sunday morning routine with Sarah?",
+                "created_at": "2023-05-30T15:30:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/30 (Tue) 15:30"
+                }
+              }
+            ],
+            "note": "These turns are the authoritative source for the fragment."
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "index": 5,
+          "id": "call_91214ed335e34c0fac694148",
+          "name": "memory_search",
+          "arguments": {
+            "limit": 10,
+            "query": "Serenity Yoga studio address location city"
+          },
+          "result": {
+            "results": [
+              {
+                "fragment_handle": "fragment-da2e11d4bb7c78a5b50b87e1",
+                "conversation_id": "session-000051",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… nfortunately, I'm a large language model, I don't have access to specific locations or addresses, so I don't know which Serenity Yoga you're referring to. However, I can offer some general suggestions on how to find healthy brunch spots near your local Serenity Yoga studio: 1. **Google Search**: Simply type \"healthy brunch near me\" or \"healthy brunch near [S …",
+                "summary_available": true,
+                "lexical_score": 0.7166666666666667,
+                "semantic_score": 0.552862902751865,
+                "combined_score": 0.6265745965135258
+              },
+              {
+                "fragment_handle": "fragment-ca80b75b03952bc9012aaae4",
+                "conversation_id": "session-000040",
+                "start_sequence": 0,
+                "end_sequence": 1,
+                "summary": "user: hi assistant: Hello! How can I help you today?",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.45392459471315605,
+                "combined_score": 0.45392459471315605
+              },
+              {
+                "fragment_handle": "fragment-a21bc3b9dedbf0406cd5d242",
+                "conversation_id": "session-000046",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… ps on what to see and do there? By the way, I'm really glad I chose the Westin in Seattle for two nights last time, the location was perfect for exploring the city. assistant: The Seattle Aquarium is a great choice! It's a fantastic attraction for both kids and adults, and I'm happy to share some insider tips with you. **Must-see exhibits:** 1. **Window on W …",
+                "summary_available": true,
+                "lexical_score": 0.525,
+                "semantic_score": 0.34829995787309825,
+                "combined_score": 0.4278149768302041
+              },
+              {
+                "fragment_handle": "fragment-55f17298dc7434f87a94e345",
+                "conversation_id": "session-000017",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… on display. 3. **Water Feature:** The museum's atrium features a large, rectangular water feature that adds a sense of serenity and calm to the space. The water's gentle flow also creates a soothing background noise that complements the art viewing experience. 4. **Sustainable Design:** The building was designed with sustainability in mind, featuring a gree …",
+                "summary_available": true,
+                "lexical_score": 0.5,
+                "semantic_score": 0.2787505002620036,
+                "combined_score": 0.378312775144102
+              },
+              {
+                "fragment_handle": "fragment-7c187a4d01e592794e811dc2",
+                "conversation_id": "session-000037",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ween cities, depending on your preference. Keep in mind that adding another city will reduce the time you spend in each location, so prioritize the activities and sights that are most important to you. As for your concern about the timeline, don't worry! It's normal to take some time to adjust to the new month. Just remember that last month refers to Februar …",
+                "summary_available": true,
+                "lexical_score": 0.35833333333333334,
+                "semantic_score": 0,
+                "combined_score": 0.35833333333333334
+              },
+              {
+                "fragment_handle": "fragment-8a79aedbc6a20df4a49f86df",
+                "conversation_id": "session-000011",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… ent. In fact, many online services and apps collect a significant amount of user data like search and browsing history, location data, and more. This data is used to provide personalized services and to target ads to users. While data collection is essential for many online services to function, it's essential to be aware of the information being collected a …",
+                "summary_available": true,
+                "lexical_score": 0.3458333333333333,
+                "semantic_score": 0,
+                "combined_score": 0.3458333333333333
+              },
+              {
+                "fragment_handle": "fragment-e1eae767c0eb1210c944d64e",
+                "conversation_id": "session-000039",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "user: I'll make sure to update my account information and double-check my booking form. I got married last July, so it's still a bit of a process to get everything updated. assistant: Congratulations on your recent marriage! It's exciting, but indeed, updating everything can be a process. It's great that you're being proactive about it. Remember to also upda …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.3346569856516094,
+                "combined_score": 0.3346569856516094
+              },
+              {
+                "fragment_handle": "fragment-a14298c55db7b980930d9d86",
+                "conversation_id": "session-000013",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… tone and atmosphere to \"Evelyn Hugo\" and is a great choice if you enjoy stories about strong, ambitious women. 3. **The Address** by Fiona Davis: This novel is set in the iconic Dakota apartment building in New York City and weaves together the stories of several characters across multiple timelines. Like \"Evelyn Hugo,\" it's a sweeping, emotional tale of lov …",
+                "summary_available": true,
+                "lexical_score": 0.3333333333333333,
+                "semantic_score": 0,
+                "combined_score": 0.3333333333333333
+              },
+              {
+                "fragment_handle": "fragment-d8fe76544751c4c2792d1fba",
+                "conversation_id": "session-000041",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… .habitica.com](http://www.habitica.com)) or download the mobile app (iOS or Android). Create an account with your email address, username, and password. 2. **Create your avatar**: Choose your avatar's appearance, name, and background. This is your virtual representation in the Habitica world. 3. **Complete the tutorial**: Habitica offers a brief tutorial to …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.32579989891607697,
+                "combined_score": 0.32579989891607697
+              },
+              {
+                "fragment_handle": "fragment-19a673c3be7739ae148ef2d8",
+                "conversation_id": "session-000020",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "user: I'm interested in exploring more eco-friendly brands for my kitchen. Are there any brands that make reusable stainless steel or bamboo straws that you would recommend? assistant: Switching to reusable straws is a fantastic way to reduce single-use plastic waste. Here are some excellent eco-friendly brands that offer high-quality reusable stainless stee …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.2833850986298639,
+                "combined_score": 0.2833850986298639
+              }
+            ],
+            "source_required": true,
+            "note": "Summaries and scores are navigational only; call memory_read for authoritative source turns before relying on details."
+          },
+          "elapsed_ms": 3234
+        },
+        {
+          "index": 6,
+          "id": "call_e254d65b979a4174938879e4",
+          "name": "memory_search",
+          "arguments": {
+            "limit": 10,
+            "query": "yoga with Sarah Sunday morning practice"
+          },
+          "result": {
+            "results": [
+              {
+                "fragment_handle": "fragment-785249892433d65416a0489a",
+                "conversation_id": "session-000051",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… f calm and compassion in those moments. assistant: That's beautiful! It's wonderful that you've been able to share your yoga practice with your best friend Sarah and create a special bonding experience. Having a yoga buddy can be so motivating and help you stay committed to your practice. And what a lovely tradition you've started with your Sunday morning yo …",
+                "summary_available": true,
+                "lexical_score": 1,
+                "semantic_score": 0.4640402952304651,
+                "combined_score": 0.7052221623767558
+              },
+              {
+                "fragment_handle": "fragment-55f17298dc7434f87a94e345",
+                "conversation_id": "session-000017",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… 4. **Guided Tours:** Saturday, March 14, and Sunday, March 15, 11:00 am - 5:00 pm Take a guided tour of the exhibition with knowledgeable museum docents, who will provide in-depth insights into the designs, themes, and curatorial vision. 5. **Family Day:** Sunday, March 15, 12:00 pm - 4:00 pm Bring the whole family to enjoy interactive design activities, wo …",
+                "summary_available": true,
+                "lexical_score": 0.5375,
+                "semantic_score": 0,
+                "combined_score": 0.5375
+              },
+              {
+                "fragment_handle": "fragment-34e5b5e8e624175ff451d1e3",
+                "conversation_id": "session-000016",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ou have any other vegan breakfast recipes that you'd recommend? assistant: I'm thrilled to hear that you're loving your Sunday pancakes! I've got some fantastic vegan breakfast ideas to shake up your morning routine. Here are some delicious and innovative options to try: 1. **Chia Seed Pudding Bowls**: Mix chia seeds with almond milk, let it sit overnight, a …",
+                "summary_available": true,
+                "lexical_score": 0.525,
+                "semantic_score": 0,
+                "combined_score": 0.525
+              },
+              {
+                "fragment_handle": "fragment-36307dea41b9ab5597b4c1a6",
+                "conversation_id": "session-000041",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… o ensure they remain relevant and achievable. **Examples of Dailies You Can Track:** 1. Exercise (e.g., 30-minute walk, yoga practice) 2. Meditation or mindfulness practice 3. Journaling or reflection 4. Reading or learning a new skill 5. Gratitude practice 6. Creative activities (e.g., drawing, writing, photography) 7. Self-care routines (e.g., skincare, ha …",
+                "summary_available": true,
+                "lexical_score": 0.525,
+                "semantic_score": 0,
+                "combined_score": 0.525
+              },
+              {
+                "fragment_handle": "fragment-ca80b75b03952bc9012aaae4",
+                "conversation_id": "session-000040",
+                "start_sequence": 0,
+                "end_sequence": 1,
+                "summary": "user: hi assistant: Hello! How can I help you today?",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.4615130691861299,
+                "combined_score": 0.4615130691861299
+              },
+              {
+                "fragment_handle": "fragment-74541fe4cd52b248b2224a85",
+                "conversation_id": "session-000032",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ed, prioritize what's important to you and your partner, and don't hesitate to ask for help when you need it. Good luck with your wedding planning, and I hope this helps you get started on creating a timeline that works for you! user: I'm thinking of having a morning ceremony, and I want to make sure we have enough time for photos. At my cousin's wedding, we …",
+                "summary_available": true,
+                "lexical_score": 0.3833333333333333,
+                "semantic_score": 0,
+                "combined_score": 0.3833333333333333
+              },
+              {
+                "fragment_handle": "fragment-7a764b74e58a503eea65f774",
+                "conversation_id": "session-000006",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… r own compositions. 3. Practice regularly: Set aside time each day to practice creating and playing rhythms. Experiment with different time signatures, grooves, and rhythms to find new and interesting rhythms. 4. Experiment with different instruments and sounds: Experiment with different instruments and sounds to find new inspiration for your rhythms. This c …",
+                "summary_available": true,
+                "lexical_score": 0.3833333333333333,
+                "semantic_score": 0,
+                "combined_score": 0.3833333333333333
+              },
+              {
+                "fragment_handle": "fragment-d95c8f69e33f29bc71cfc03c",
+                "conversation_id": "session-000013",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… 7. **The Miracle Morning** by Hal Elrod: A practical guide to creating a morning routine that sets you up for success, with habits like meditation, journaling, and exercise. 8. **The Art of Possibility** by Rosamund Stone Zander and Benjamin Zander: A unique approach to personal growth, using principles from music and performance to help readers overcome ob …",
+                "summary_available": true,
+                "lexical_score": 0.3833333333333333,
+                "semantic_score": 0,
+                "combined_score": 0.3833333333333333
+              },
+              {
+                "fragment_handle": "fragment-72c701ebb8ded0eb71181758",
+                "conversation_id": "session-000042",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… oa, black beans, diced tomatoes, and shredded cheese. Bake until the peppers are tender. **Saturday** Lemon Herb Quinoa with Shrimp: Cook quinoa and mix it with sautéed shrimp, lemon juice, olive oil, and chopped fresh herbs like parsley and dill. **Sunday** Quinoa and Mushroom Risotto: Cook quinoa and mix it with sautéed mushrooms, white wine, and vegetable …",
+                "summary_available": true,
+                "lexical_score": 0.35833333333333334,
+                "semantic_score": 0,
+                "combined_score": 0.35833333333333334
+              },
+              {
+                "fragment_handle": "fragment-e1eae767c0eb1210c944d64e",
+                "conversation_id": "session-000039",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… ard**: Soft-top surfboards are made of foam and are perfect for beginners, as they're soft and easy to balance on. 2. **Practice your pop-up**: The pop-up is the motion of quickly getting to your feet from a lying-down position on the board. Practice this on the beach before getting in the water. 3. **Focus on your positioning**: Pay attention to your positi …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.3282087019882176,
+                "combined_score": 0.3282087019882176
+              }
+            ],
+            "source_required": true,
+            "note": "Summaries and scores are navigational only; call memory_read for authoritative source turns before relying on details."
+          },
+          "elapsed_ms": 3195
+        }
+      ],
+      "elapsed_ms": 38015
+    }
+  ],
+  "tool_call_count": 1,
+  "usage": {
+    "prompt_tokens": 1005,
+    "completion_tokens": 94,
+    "total_tokens": 1099
+  },
+  "started_at": "2026-08-08T19:18:01.4721654Z",
+  "completed_at": "2026-08-08T19:18:45.708223Z",
+  "elapsed_ms": 44236,
+  "status": "completed"
+}

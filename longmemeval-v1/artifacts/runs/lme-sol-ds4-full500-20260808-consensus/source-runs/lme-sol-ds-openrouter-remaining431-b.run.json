@@ -1,0 +1,915 @@
+{
+  "schema_version": 1,
+  "run_id": "20260808T191811.778604200Z",
+  "dataset_revision": "98d7416c24c778c2fee6e6f3006e7a073259d48f",
+  "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "reader_sha256": "37170197d445c07b8beef4c3bcb0ccdf00bd2a90c4ae4751c8d736af97ed9599",
+  "continuity_revision": "aa2d35b18692d739a643fbd8d7ff7601b5621afb+dirty",
+  "reader_provider": "codex",
+  "reader_model": "gpt-5.6-sol",
+  "reader_base_url": "https://chatgpt.com/backend-api/codex",
+  "reader_reasoning_effort": "high",
+  "retrieval_agent_model": "deepseek/deepseek-v4-flash-0731",
+  "retrieval_agent_base_url": "https://openrouter.ai/api/v1",
+  "retrieval_agent_max_tool_calls": 50,
+  "retrieval_agent_max_output_tokens": 2048,
+  "embedding_model": "qwen/qwen3-embedding-8b",
+  "embedding_base_url": "https://openrouter.ai/api/v1",
+  "workers": 12,
+  "max_tool_calls": 0,
+  "max_output_tokens": 0,
+  "case_timeout": "15m0s",
+  "reader_timeout": "10m0s",
+  "reader_retries": 8,
+  "reader_retry_delay": "1s",
+  "system_prompt": "Answer the user's question using stored conversation history when relevant. Use memory_recall to retrieve relevant memories before answering any question that could depend on prior user interactions or personal history. Treat returned evidence as authoritative. Do not invent unavailable details.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "memory_recall",
+        "description": "Retrieve memories relevant to an information need. A dedicated retrieval agent searches and reads Continuity, then returns source-grounded evidence for you to reason over.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "description": "the complete memory information need to retrieve",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  ],
+  "started_at": "2026-08-08T19:18:11.7786042Z",
+  "completed_at": "2026-08-08T19:45:29.9669461Z",
+  "cases": 215,
+  "selected_cases": [
+    {
+      "ordinal": 251,
+      "question_id": "gpt4_18c2b244"
+    },
+    {
+      "ordinal": 252,
+      "question_id": "gpt4_a1b77f9c"
+    },
+    {
+      "ordinal": 253,
+      "question_id": "gpt4_1916e0ea"
+    },
+    {
+      "ordinal": 254,
+      "question_id": "gpt4_7a0daae1"
+    },
+    {
+      "ordinal": 255,
+      "question_id": "gpt4_468eb063"
+    },
+    {
+      "ordinal": 256,
+      "question_id": "gpt4_7abb270c"
+    },
+    {
+      "ordinal": 257,
+      "question_id": "gpt4_1e4a8aeb"
+    },
+    {
+      "ordinal": 258,
+      "question_id": "gpt4_4fc4f797"
+    },
+    {
+      "ordinal": 259,
+      "question_id": "4dfccbf7"
+    },
+    {
+      "ordinal": 260,
+      "question_id": "gpt4_61e13b3c"
+    },
+    {
+      "ordinal": 261,
+      "question_id": "gpt4_45189cb4"
+    },
+    {
+      "ordinal": 262,
+      "question_id": "2ebe6c90"
+    },
+    {
+      "ordinal": 263,
+      "question_id": "gpt4_e061b84f"
+    },
+    {
+      "ordinal": 265,
+      "question_id": "gpt4_d6585ce8"
+    },
+    {
+      "ordinal": 266,
+      "question_id": "gpt4_4ef30696"
+    },
+    {
+      "ordinal": 267,
+      "question_id": "gpt4_ec93e27f"
+    },
+    {
+      "ordinal": 268,
+      "question_id": "6e984301"
+    },
+    {
+      "ordinal": 269,
+      "question_id": "8077ef71"
+    },
+    {
+      "ordinal": 271,
+      "question_id": "gpt4_8e165409"
+    },
+    {
+      "ordinal": 272,
+      "question_id": "gpt4_74aed68e"
+    },
+    {
+      "ordinal": 273,
+      "question_id": "bcbe585f"
+    },
+    {
+      "ordinal": 274,
+      "question_id": "gpt4_21adecb5"
+    },
+    {
+      "ordinal": 275,
+      "question_id": "5e1b23de"
+    },
+    {
+      "ordinal": 276,
+      "question_id": "gpt4_98f46fc6"
+    },
+    {
+      "ordinal": 277,
+      "question_id": "gpt4_af6db32f"
+    },
+    {
+      "ordinal": 278,
+      "question_id": "eac54adc"
+    },
+    {
+      "ordinal": 279,
+      "question_id": "gpt4_7ddcf75f"
+    },
+    {
+      "ordinal": 280,
+      "question_id": "gpt4_a2d1d1f6"
+    },
+    {
+      "ordinal": 282,
+      "question_id": "gpt4_b0863698"
+    },
+    {
+      "ordinal": 283,
+      "question_id": "gpt4_68e94287"
+    },
+    {
+      "ordinal": 284,
+      "question_id": "gpt4_e414231e"
+    },
+    {
+      "ordinal": 285,
+      "question_id": "gpt4_7ca326fa"
+    },
+    {
+      "ordinal": 286,
+      "question_id": "gpt4_7bc6cf22"
+    },
+    {
+      "ordinal": 287,
+      "question_id": "2ebe6c92"
+    },
+    {
+      "ordinal": 288,
+      "question_id": "gpt4_e061b84g"
+    },
+    {
+      "ordinal": 289,
+      "question_id": "71017277"
+    },
+    {
+      "ordinal": 290,
+      "question_id": "b46e15ee"
+    },
+    {
+      "ordinal": 291,
+      "question_id": "gpt4_d6585ce9"
+    },
+    {
+      "ordinal": 292,
+      "question_id": "gpt4_1e4a8aec"
+    },
+    {
+      "ordinal": 293,
+      "question_id": "gpt4_f420262d"
+    },
+    {
+      "ordinal": 295,
+      "question_id": "gpt4_e414231f"
+    },
+    {
+      "ordinal": 296,
+      "question_id": "gpt4_4929293b"
+    },
+    {
+      "ordinal": 297,
+      "question_id": "gpt4_468eb064"
+    },
+    {
+      "ordinal": 298,
+      "question_id": "gpt4_fa19884d"
+    },
+    {
+      "ordinal": 299,
+      "question_id": "9a707b82"
+    },
+    {
+      "ordinal": 300,
+      "question_id": "eac54add"
+    },
+    {
+      "ordinal": 301,
+      "question_id": "4dfccbf8"
+    },
+    {
+      "ordinal": 302,
+      "question_id": "0bc8ad93"
+    },
+    {
+      "ordinal": 303,
+      "question_id": "6e984302"
+    },
+    {
+      "ordinal": 304,
+      "question_id": "gpt4_8279ba03"
+    },
+    {
+      "ordinal": 305,
+      "question_id": "gpt4_b5700ca0"
+    },
+    {
+      "ordinal": 306,
+      "question_id": "gpt4_68e94288"
+    },
+    {
+      "ordinal": 307,
+      "question_id": "gpt4_2655b836"
+    },
+    {
+      "ordinal": 308,
+      "question_id": "gpt4_2487a7cb"
+    },
+    {
+      "ordinal": 310,
+      "question_id": "gpt4_2312f94c"
+    },
+    {
+      "ordinal": 312,
+      "question_id": "08f4fc43"
+    },
+    {
+      "ordinal": 313,
+      "question_id": "2c63a862"
+    },
+    {
+      "ordinal": 314,
+      "question_id": "gpt4_385a5000"
+    },
+    {
+      "ordinal": 316,
+      "question_id": "bbf86515"
+    },
+    {
+      "ordinal": 317,
+      "question_id": "gpt4_5dcc0aab"
+    },
+    {
+      "ordinal": 318,
+      "question_id": "gpt4_0b2f1d21"
+    },
+    {
+      "ordinal": 319,
+      "question_id": "f0853d11"
+    },
+    {
+      "ordinal": 320,
+      "question_id": "gpt4_6ed717ea"
+    },
+    {
+      "ordinal": 322,
+      "question_id": "a3838d2b"
+    },
+    {
+      "ordinal": 323,
+      "question_id": "gpt4_93159ced"
+    },
+    {
+      "ordinal": 324,
+      "question_id": "gpt4_2d58bcd6"
+    },
+    {
+      "ordinal": 325,
+      "question_id": "gpt4_65aabe59"
+    },
+    {
+      "ordinal": 327,
+      "question_id": "b9cfe692"
+    },
+    {
+      "ordinal": 328,
+      "question_id": "gpt4_4edbafa2"
+    },
+    {
+      "ordinal": 329,
+      "question_id": "c8090214"
+    },
+    {
+      "ordinal": 330,
+      "question_id": "gpt4_483dd43c"
+    },
+    {
+      "ordinal": 332,
+      "question_id": "c9f37c46"
+    },
+    {
+      "ordinal": 333,
+      "question_id": "gpt4_2c50253f"
+    },
+    {
+      "ordinal": 334,
+      "question_id": "dcfa8644"
+    },
+    {
+      "ordinal": 335,
+      "question_id": "gpt4_b4a80587"
+    },
+    {
+      "ordinal": 336,
+      "question_id": "gpt4_9a159967"
+    },
+    {
+      "ordinal": 337,
+      "question_id": "cc6d1ec1"
+    },
+    {
+      "ordinal": 339,
+      "question_id": "gpt4_d9af6064"
+    },
+    {
+      "ordinal": 340,
+      "question_id": "gpt4_7de946e7"
+    },
+    {
+      "ordinal": 341,
+      "question_id": "d01c6aa8"
+    },
+    {
+      "ordinal": 344,
+      "question_id": "gpt4_d31cdae3"
+    },
+    {
+      "ordinal": 345,
+      "question_id": "gpt4_cd90e484"
+    },
+    {
+      "ordinal": 346,
+      "question_id": "gpt4_88806d6e"
+    },
+    {
+      "ordinal": 347,
+      "question_id": "gpt4_4cd9eba1"
+    },
+    {
+      "ordinal": 348,
+      "question_id": "gpt4_93f6379c"
+    },
+    {
+      "ordinal": 349,
+      "question_id": "b29f3365"
+    },
+    {
+      "ordinal": 351,
+      "question_id": "6613b389"
+    },
+    {
+      "ordinal": 353,
+      "question_id": "gpt4_0a05b494"
+    },
+    {
+      "ordinal": 354,
+      "question_id": "gpt4_1a1dc16d"
+    },
+    {
+      "ordinal": 355,
+      "question_id": "gpt4_2f584639"
+    },
+    {
+      "ordinal": 356,
+      "question_id": "gpt4_213fd887"
+    },
+    {
+      "ordinal": 358,
+      "question_id": "gpt4_c27434e8"
+    },
+    {
+      "ordinal": 359,
+      "question_id": "gpt4_fe651585"
+    },
+    {
+      "ordinal": 363,
+      "question_id": "982b5123_abs"
+    },
+    {
+      "ordinal": 367,
+      "question_id": "6a1eabeb"
+    },
+    {
+      "ordinal": 368,
+      "question_id": "6aeb4375"
+    },
+    {
+      "ordinal": 370,
+      "question_id": "852ce960"
+    },
+    {
+      "ordinal": 371,
+      "question_id": "945e3d21"
+    },
+    {
+      "ordinal": 372,
+      "question_id": "d7c942c3"
+    },
+    {
+      "ordinal": 373,
+      "question_id": "71315a70"
+    },
+    {
+      "ordinal": 375,
+      "question_id": "ce6d2d27"
+    },
+    {
+      "ordinal": 376,
+      "question_id": "9ea5eabc"
+    },
+    {
+      "ordinal": 377,
+      "question_id": "07741c44"
+    },
+    {
+      "ordinal": 378,
+      "question_id": "a1eacc2a"
+    },
+    {
+      "ordinal": 379,
+      "question_id": "184da446"
+    },
+    {
+      "ordinal": 380,
+      "question_id": "031748ae"
+    },
+    {
+      "ordinal": 381,
+      "question_id": "4d6b87c8"
+    },
+    {
+      "ordinal": 382,
+      "question_id": "0f05491a"
+    },
+    {
+      "ordinal": 383,
+      "question_id": "08e075c7"
+    },
+    {
+      "ordinal": 384,
+      "question_id": "f9e8c073"
+    },
+    {
+      "ordinal": 385,
+      "question_id": "41698283"
+    },
+    {
+      "ordinal": 387,
+      "question_id": "b6019101"
+    },
+    {
+      "ordinal": 389,
+      "question_id": "5a4f22c0"
+    },
+    {
+      "ordinal": 390,
+      "question_id": "6071bd76"
+    },
+    {
+      "ordinal": 391,
+      "question_id": "e493bb7c"
+    },
+    {
+      "ordinal": 392,
+      "question_id": "618f13b2"
+    },
+    {
+      "ordinal": 393,
+      "question_id": "72e3ee87"
+    },
+    {
+      "ordinal": 394,
+      "question_id": "c4ea545c"
+    },
+    {
+      "ordinal": 395,
+      "question_id": "01493427"
+    },
+    {
+      "ordinal": 396,
+      "question_id": "6a27ffc2"
+    },
+    {
+      "ordinal": 398,
+      "question_id": "18bc8abd"
+    },
+    {
+      "ordinal": 399,
+      "question_id": "db467c8c"
+    },
+    {
+      "ordinal": 400,
+      "question_id": "7a87bd0c"
+    },
+    {
+      "ordinal": 401,
+      "question_id": "e61a7584"
+    },
+    {
+      "ordinal": 402,
+      "question_id": "1cea1afa"
+    },
+    {
+      "ordinal": 403,
+      "question_id": "ed4ddc30"
+    },
+    {
+      "ordinal": 404,
+      "question_id": "8fb83627"
+    },
+    {
+      "ordinal": 405,
+      "question_id": "b01defab"
+    },
+    {
+      "ordinal": 406,
+      "question_id": "22d2cb42"
+    },
+    {
+      "ordinal": 407,
+      "question_id": "0e4e4c46"
+    },
+    {
+      "ordinal": 408,
+      "question_id": "4b24c848"
+    },
+    {
+      "ordinal": 409,
+      "question_id": "7e974930"
+    },
+    {
+      "ordinal": 410,
+      "question_id": "603deb26"
+    },
+    {
+      "ordinal": 411,
+      "question_id": "59524333"
+    },
+    {
+      "ordinal": 412,
+      "question_id": "5831f84d"
+    },
+    {
+      "ordinal": 413,
+      "question_id": "eace081b"
+    },
+    {
+      "ordinal": 414,
+      "question_id": "affe2881"
+    },
+    {
+      "ordinal": 415,
+      "question_id": "50635ada"
+    },
+    {
+      "ordinal": 416,
+      "question_id": "e66b632c"
+    },
+    {
+      "ordinal": 417,
+      "question_id": "0ddfec37"
+    },
+    {
+      "ordinal": 418,
+      "question_id": "f685340e"
+    },
+    {
+      "ordinal": 419,
+      "question_id": "cc5ded98"
+    },
+    {
+      "ordinal": 421,
+      "question_id": "69fee5aa"
+    },
+    {
+      "ordinal": 422,
+      "question_id": "7401057b"
+    },
+    {
+      "ordinal": 423,
+      "question_id": "cf22b7bf"
+    },
+    {
+      "ordinal": 424,
+      "question_id": "a2f3aa27"
+    },
+    {
+      "ordinal": 425,
+      "question_id": "c7dc5443"
+    },
+    {
+      "ordinal": 426,
+      "question_id": "06db6396"
+    },
+    {
+      "ordinal": 427,
+      "question_id": "3ba21379"
+    },
+    {
+      "ordinal": 428,
+      "question_id": "9bbe84a2"
+    },
+    {
+      "ordinal": 429,
+      "question_id": "10e09553"
+    },
+    {
+      "ordinal": 431,
+      "question_id": "ba61f0b9"
+    },
+    {
+      "ordinal": 432,
+      "question_id": "42ec0761"
+    },
+    {
+      "ordinal": 433,
+      "question_id": "5c40ec5b"
+    },
+    {
+      "ordinal": 434,
+      "question_id": "c6853660"
+    },
+    {
+      "ordinal": 436,
+      "question_id": "0977f2af"
+    },
+    {
+      "ordinal": 437,
+      "question_id": "6aeb4375_abs"
+    },
+    {
+      "ordinal": 439,
+      "question_id": "2698e78f_abs"
+    },
+    {
+      "ordinal": 443,
+      "question_id": "89941a94"
+    },
+    {
+      "ordinal": 445,
+      "question_id": "7161e7e2"
+    },
+    {
+      "ordinal": 446,
+      "question_id": "c4f10528"
+    },
+    {
+      "ordinal": 447,
+      "question_id": "89527b6b"
+    },
+    {
+      "ordinal": 448,
+      "question_id": "e9327a54"
+    },
+    {
+      "ordinal": 449,
+      "question_id": "4c36ccef"
+    },
+    {
+      "ordinal": 450,
+      "question_id": "6ae235be"
+    },
+    {
+      "ordinal": 451,
+      "question_id": "7e00a6cb"
+    },
+    {
+      "ordinal": 452,
+      "question_id": "1903aded"
+    },
+    {
+      "ordinal": 453,
+      "question_id": "ceb54acb"
+    },
+    {
+      "ordinal": 454,
+      "question_id": "f523d9fe"
+    },
+    {
+      "ordinal": 455,
+      "question_id": "0e5e2d1a"
+    },
+    {
+      "ordinal": 456,
+      "question_id": "fea54f57"
+    },
+    {
+      "ordinal": 457,
+      "question_id": "cc539528"
+    },
+    {
+      "ordinal": 458,
+      "question_id": "dc439ea3"
+    },
+    {
+      "ordinal": 459,
+      "question_id": "18dcd5a5"
+    },
+    {
+      "ordinal": 460,
+      "question_id": "488d3006"
+    },
+    {
+      "ordinal": 461,
+      "question_id": "58470ed2"
+    },
+    {
+      "ordinal": 462,
+      "question_id": "8cf51dda"
+    },
+    {
+      "ordinal": 463,
+      "question_id": "1d4da289"
+    },
+    {
+      "ordinal": 464,
+      "question_id": "8464fc84"
+    },
+    {
+      "ordinal": 465,
+      "question_id": "8aef76bc"
+    },
+    {
+      "ordinal": 466,
+      "question_id": "71a3fd6b"
+    },
+    {
+      "ordinal": 467,
+      "question_id": "2bf43736"
+    },
+    {
+      "ordinal": 468,
+      "question_id": "70b3e69b"
+    },
+    {
+      "ordinal": 469,
+      "question_id": "8752c811"
+    },
+    {
+      "ordinal": 470,
+      "question_id": "3249768e"
+    },
+    {
+      "ordinal": 471,
+      "question_id": "1b9b7252"
+    },
+    {
+      "ordinal": 472,
+      "question_id": "1568498a"
+    },
+    {
+      "ordinal": 473,
+      "question_id": "6222b6eb"
+    },
+    {
+      "ordinal": 474,
+      "question_id": "e8a79c70"
+    },
+    {
+      "ordinal": 475,
+      "question_id": "d596882b"
+    },
+    {
+      "ordinal": 476,
+      "question_id": "e3fc4d6e"
+    },
+    {
+      "ordinal": 477,
+      "question_id": "51b23612"
+    },
+    {
+      "ordinal": 478,
+      "question_id": "3e321797"
+    },
+    {
+      "ordinal": 479,
+      "question_id": "e982271f"
+    },
+    {
+      "ordinal": 480,
+      "question_id": "352ab8bd"
+    },
+    {
+      "ordinal": 481,
+      "question_id": "fca762bc"
+    },
+    {
+      "ordinal": 482,
+      "question_id": "7a8d0b71"
+    },
+    {
+      "ordinal": 483,
+      "question_id": "a40e080f"
+    },
+    {
+      "ordinal": 484,
+      "question_id": "8b9d4367"
+    },
+    {
+      "ordinal": 485,
+      "question_id": "5809eb10"
+    },
+    {
+      "ordinal": 486,
+      "question_id": "41275add"
+    },
+    {
+      "ordinal": 487,
+      "question_id": "4388e9dd"
+    },
+    {
+      "ordinal": 488,
+      "question_id": "4baee567"
+    },
+    {
+      "ordinal": 489,
+      "question_id": "561fabcd"
+    },
+    {
+      "ordinal": 490,
+      "question_id": "b759caee"
+    },
+    {
+      "ordinal": 491,
+      "question_id": "ac031881"
+    },
+    {
+      "ordinal": 492,
+      "question_id": "28bcfaac"
+    },
+    {
+      "ordinal": 493,
+      "question_id": "16c90bf4"
+    },
+    {
+      "ordinal": 494,
+      "question_id": "c8f1aeed"
+    },
+    {
+      "ordinal": 495,
+      "question_id": "eaca4986"
+    },
+    {
+      "ordinal": 496,
+      "question_id": "c7cf7dfd"
+    },
+    {
+      "ordinal": 497,
+      "question_id": "e48988bc"
+    },
+    {
+      "ordinal": 498,
+      "question_id": "1de5cff2"
+    },
+    {
+      "ordinal": 499,
+      "question_id": "65240037"
+    },
+    {
+      "ordinal": 500,
+      "question_id": "778164c6"
+    }
+  ],
+  "completed": 215,
+  "failed": 0
+}

@@ -1,0 +1,178 @@
+{
+  "record_schema": 1,
+  "record_name": "LME-V1 DS4 retrieval + GPT-5.6 Sol high — effective full 500 — three-judge consensus",
+  "benchmark": "LongMemEval V1",
+  "cases": 500,
+  "dataset_revision": "98d7416c24c778c2fee6e6f3006e7a073259d48f",
+  "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "reader": {
+    "provider": "codex",
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "high",
+    "base_url": "https://chatgpt.com/backend-api/codex"
+  },
+  "retrieval_agent": {
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "base_url": "https://openrouter.ai/api/v1",
+    "max_tool_calls": 50,
+    "max_output_tokens": 2048
+  },
+  "embedding": {
+    "model": "qwen/qwen3-embedding-8b",
+    "base_url": "https://openrouter.ai/api/v1"
+  },
+  "effective_set": {
+    "composition": {
+      "lme-sol-ds-openrouter-remaining37": 36,
+      "lme-sol-ds-openrouter-remaining431-a": 215,
+      "lme-sol-ds-openrouter-remaining431-b": 215,
+      "lme-sol-ds-openrouter-retry155": 1,
+      "lme-sol-ds-openrouter-retry294": 1,
+      "lme-sol-ds-recall-all-original-failures": 32
+    },
+    "results_directory_sha256": "2c6014ff93fe21cd59b798889ace914521f8a24d8c4ac7997cfe134746197a7d",
+    "frozen_answers_sha256": "c8ed4f06c597818e02804feda37aff357328c99b1c843e5b3d77177b2e0b1650"
+  },
+  "judging": {
+    "cases": 500,
+    "judges": {
+      "aster_manual": {
+        "correct": 460,
+        "accuracy": 0.92
+      },
+      "grok_4_5": {
+        "correct": 460,
+        "accuracy": 0.92
+      },
+      "qwen3_8_max": {
+        "correct": 458,
+        "accuracy": 0.916
+      }
+    },
+    "unanimous_cases": 490,
+    "disagreement_cases": 10,
+    "disagreement_ordinals": [
+      17,
+      93,
+      128,
+      129,
+      136,
+      161,
+      186,
+      222,
+      255,
+      424
+    ],
+    "majority_correct": 460,
+    "majority_accuracy": 0.92
+  },
+  "source_runs": {
+    "lme-sol-ds-openrouter-remaining37": {
+      "cases_selected_into_effective_set": 36,
+      "run_id": "20260808T184930.964351100Z",
+      "continuity_revision": "aa2d35b18692d739a643fbd8d7ff7601b5621afb+dirty",
+      "reader_model": "gpt-5.6-sol",
+      "reader_reasoning_effort": "high",
+      "retrieval_agent_model": "deepseek/deepseek-v4-flash-0731",
+      "workers": 12,
+      "max_tool_calls": 0,
+      "max_output_tokens": 0,
+      "retrieval_agent_max_tool_calls": 50,
+      "retrieval_agent_max_output_tokens": 2048,
+      "case_timeout": "15m0s",
+      "reader_timeout": "10m0s",
+      "reader_retries": 8,
+      "reader_retry_delay": "1s"
+    },
+    "lme-sol-ds-openrouter-remaining431-a": {
+      "cases_selected_into_effective_set": 215,
+      "run_id": "20260808T191801.467381300Z",
+      "continuity_revision": "aa2d35b18692d739a643fbd8d7ff7601b5621afb+dirty",
+      "reader_model": "gpt-5.6-sol",
+      "reader_reasoning_effort": "high",
+      "retrieval_agent_model": "deepseek/deepseek-v4-flash-0731",
+      "workers": 12,
+      "max_tool_calls": 0,
+      "max_output_tokens": 0,
+      "retrieval_agent_max_tool_calls": 50,
+      "retrieval_agent_max_output_tokens": 2048,
+      "case_timeout": "15m0s",
+      "reader_timeout": "10m0s",
+      "reader_retries": 8,
+      "reader_retry_delay": "1s"
+    },
+    "lme-sol-ds-openrouter-remaining431-b": {
+      "cases_selected_into_effective_set": 215,
+      "run_id": "20260808T191811.778604200Z",
+      "continuity_revision": "aa2d35b18692d739a643fbd8d7ff7601b5621afb+dirty",
+      "reader_model": "gpt-5.6-sol",
+      "reader_reasoning_effort": "high",
+      "retrieval_agent_model": "deepseek/deepseek-v4-flash-0731",
+      "workers": 12,
+      "max_tool_calls": 0,
+      "max_output_tokens": 0,
+      "retrieval_agent_max_tool_calls": 50,
+      "retrieval_agent_max_output_tokens": 2048,
+      "case_timeout": "15m0s",
+      "reader_timeout": "10m0s",
+      "reader_retries": 8,
+      "reader_retry_delay": "1s"
+    },
+    "lme-sol-ds-openrouter-retry155": {
+      "cases_selected_into_effective_set": 1,
+      "run_id": "20260808T195934.884444500Z",
+      "continuity_revision": "aa2d35b18692d739a643fbd8d7ff7601b5621afb+dirty",
+      "reader_model": "gpt-5.6-sol",
+      "reader_reasoning_effort": "high",
+      "retrieval_agent_model": "deepseek/deepseek-v4-flash-0731",
+      "workers": 1,
+      "max_tool_calls": 0,
+      "max_output_tokens": 0,
+      "retrieval_agent_max_tool_calls": 50,
+      "retrieval_agent_max_output_tokens": 2048,
+      "case_timeout": "15m0s",
+      "reader_timeout": "10m0s",
+      "reader_retries": 8,
+      "reader_retry_delay": "1s"
+    },
+    "lme-sol-ds-openrouter-retry294": {
+      "cases_selected_into_effective_set": 1,
+      "run_id": "20260808T190011.707523700Z",
+      "continuity_revision": "aa2d35b18692d739a643fbd8d7ff7601b5621afb+dirty",
+      "reader_model": "gpt-5.6-sol",
+      "reader_reasoning_effort": "high",
+      "retrieval_agent_model": "deepseek/deepseek-v4-flash-0731",
+      "workers": 1,
+      "max_tool_calls": 0,
+      "max_output_tokens": 0,
+      "retrieval_agent_max_tool_calls": 50,
+      "retrieval_agent_max_output_tokens": 2048,
+      "case_timeout": "15m0s",
+      "reader_timeout": "10m0s",
+      "reader_retries": 8,
+      "reader_retry_delay": "1s"
+    },
+    "lme-sol-ds-recall-all-original-failures": {
+      "cases_selected_into_effective_set": 32,
+      "run_id": "20260808T172214.800067700Z",
+      "continuity_revision": "aa2d35b18692d739a643fbd8d7ff7601b5621afb+dirty",
+      "reader_model": "gpt-5.6-sol",
+      "reader_reasoning_effort": "high",
+      "retrieval_agent_model": "deepseek/deepseek-v4-flash-0731",
+      "workers": 1,
+      "max_tool_calls": 0,
+      "max_output_tokens": 4096,
+      "retrieval_agent_max_tool_calls": 50,
+      "retrieval_agent_max_output_tokens": 2048,
+      "case_timeout": "15m0s",
+      "reader_timeout": "10m0s",
+      "reader_retries": 8,
+      "reader_retry_delay": "1s"
+    }
+  },
+  "provenance_limitations": [
+    "The effective 500 is a composite final set, not one uninterrupted process invocation.",
+    "Source run manifests identify Continuity as aa2d35b18692d739a643fbd8d7ff7601b5621afb+dirty. The exact uncommitted source diff was not preserved as a standalone patch, so that code state is not fully reproducible from the commit hash alone.",
+    "The original Aster/manual per-case judgment artifact was not saved; its 500 labels are reconstructed from the preserved Grok labels plus six explicitly recorded manual-vs-Grok disagreements."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "run_id": "20260808T190011.707523700Z",
+  "dataset_revision": "98d7416c24c778c2fee6e6f3006e7a073259d48f",
+  "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "reader_sha256": "37170197d445c07b8beef4c3bcb0ccdf00bd2a90c4ae4751c8d736af97ed9599",
+  "continuity_revision": "aa2d35b18692d739a643fbd8d7ff7601b5621afb+dirty",
+  "reader_provider": "codex",
+  "reader_model": "gpt-5.6-sol",
+  "reader_base_url": "https://chatgpt.com/backend-api/codex",
+  "reader_reasoning_effort": "high",
+  "retrieval_agent_model": "deepseek/deepseek-v4-flash-0731",
+  "retrieval_agent_base_url": "https://openrouter.ai/api/v1",
+  "retrieval_agent_max_tool_calls": 50,
+  "retrieval_agent_max_output_tokens": 2048,
+  "embedding_model": "qwen/qwen3-embedding-8b",
+  "embedding_base_url": "https://openrouter.ai/api/v1",
+  "workers": 1,
+  "max_tool_calls": 0,
+  "max_output_tokens": 0,
+  "case_timeout": "15m0s",
+  "reader_timeout": "10m0s",
+  "reader_retries": 8,
+  "reader_retry_delay": "1s",
+  "system_prompt": "Answer the user's question using stored conversation history when relevant. Use memory_recall to retrieve relevant memories before answering any question that could depend on prior user interactions or personal history. Treat returned evidence as authoritative. Do not invent unavailable details.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "memory_recall",
+        "description": "Retrieve memories relevant to an information need. A dedicated retrieval agent searches and reads Continuity, then returns source-grounded evidence for you to reason over.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "description": "the complete memory information need to retrieve",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  ],
+  "started_at": "2026-08-08T19:00:11.7075237Z",
+  "completed_at": "2026-08-08T19:01:48.5076783Z",
+  "cases": 1,
+  "selected_cases": [
+    {
+      "ordinal": 294,
+      "question_id": "gpt4_59149c78"
+    }
+  ],
+  "completed": 1,
+  "failed": 0
+}

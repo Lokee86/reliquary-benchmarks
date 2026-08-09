@@ -1,0 +1,1523 @@
+{
+  "schema_version": 1,
+  "run_id": "20260808T184930.964351100Z",
+  "ordinal": 326,
+  "question_id": "982b5123",
+  "question_type": "temporal-reasoning",
+  "question_date": "2023/05/21 (Sun) 10:30",
+  "candidate_answer": "You booked the Airbnb in San Francisco **about five months ago**—approximately **December 2022**.",
+  "reader_model": "gpt-5.6-sol",
+  "continuity_revision": "aa2d35b18692d739a643fbd8d7ff7601b5621afb+dirty",
+  "archive": "archives/000326.cva",
+  "tool_calls": [
+    {
+      "index": 1,
+      "id": "call_fuA005z1ETQSB548qneWZa1G",
+      "name": "memory_recall",
+      "arguments": {
+        "query": "Find when the user booked the Airbnb in San Francisco. Need the booking date or evidence sufficient to calculate how many months before 2023/05/21 (Sun) 10:30 it was booked."
+      },
+      "result": {
+        "evidence": "I have located the relevant evidence. Here is my evidence packet.\n\n## Evidence Packet: Airbnb in San Francisco — Booking Date\n\n### Key Finding\nNo explicit calendar date for the Airbnb booking was stated in memory. However, two authoritative source turns together provide sufficient evidence to derive the booking window: the user **booked the San Francisco (Haight-Ashbury) Airbnb ~3 months in advance** of the best friend's wedding trip, and that trip occurred **exactly 2 months before** the May 21, 2023 reference date. This puts the booking at roughly **5 months before 2023/05/21** (i.e., approximately **December 21, 2022**).\n\n### Supporting Evidence\n\n**1. Fragment `fragment-4a5fa18899f795fcc397b6d0`** — session-000026, turn-000026-000001 (user)\n- Created: 2023-05-21T18:59:00Z (metadata `source_session_date`: 2023/05/21 (Sun) 18:59)\n- Exact quote: *\"I've had a great experience with Airbnb in the past, like when I stayed in Haight-Ashbury for my best friend's wedding and had to book three months in advance.\"*\n- Relevance: User booked the SF Airbnb 3 months in advance of the wedding stay.\n\n**2. Fragment `fragment-476ba6a031140be2812898f4`** — session-000035, turn-000035-000001 (user)\n- Created: 2023-05-21T17:13:00Z (metadata `source_session_date`: 2023/05/21 (Sun) 17:13)\n- Exact quote: *\"By the way, I've been to SF before, exactly two months ago, for my best friend's wedding - it was a 5-day trip and I had an amazing time.\"*\n- Relevance: The SF wedding trip (for which the Haight-Ashbury Airbnb was booked) took place ~2 months before 2023-05-21, i.e., around 2023-03-21.\n\n### Corroborating Context (same threads)\n- `fragment-bb8fe22b2feb7de36dfe663e` (session-000026, seq 4–6): user confirms staying at the Airbnb in Haight-Ashbury and attending the wedding during that SF trip — same stay referenced above.\n\n### Calculation\n- Trip date ≈ 2023/05/21 − 2 months = **2023/03/21**\n- Booking date ≈ trip date − 3 months = **2022/12/21** (≈ 5 months before 2023/05/21)\n\nNo other memory was found that states an explicit booking date or contradicts these facts."
+      },
+      "nested_tool_calls": [
+        {
+          "index": 1,
+          "id": "call_17c031a4b4e5400da164126e",
+          "name": "memory_search",
+          "arguments": {
+            "query": "Airbnb San Francisco booking"
+          },
+          "result": {
+            "results": [
+              {
+                "fragment_handle": "fragment-4a5fa18899f795fcc397b6d0",
+                "conversation_id": "session-000026",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… d was wondering if you could recommend some good neighborhoods to stay in. By the way, I've had a great experience with Airbnb in the past, like when I stayed in Haight-Ashbury for my best friend's wedding and had to book three months in advance. assistant: San Francisco is an amazing city! I'd be happy to help you find a great neighborhood to stay in. First …",
+                "summary_available": true,
+                "lexical_score": 1,
+                "semantic_score": 0.5930367541446846,
+                "combined_score": 0.7761702147795766
+              },
+              {
+                "fragment_handle": "fragment-5c42dccf5a834ea19089e57e",
+                "conversation_id": "session-000038",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… its, and maybe some energy bars as well. I've also been doing a good job of packing snacks lately, like on my flight to San Francisco two weeks ago when I got stuck with a delayed flight and was stuck in the airport for hours. Having those snacks on hand was a lifesaver! What about packing clothes? Do you have any tips on how to pack light and efficiently fo …",
+                "summary_available": true,
+                "lexical_score": 0.5375,
+                "semantic_score": 0,
+                "combined_score": 0.5375
+              },
+              {
+                "fragment_handle": "fragment-fb0589b7b1f8340f4979a354",
+                "conversation_id": "session-000035",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… d bought specifically for the occasion from a local tailor in my hometown. Do you think I could find a similar style in San Francisco, maybe in the Haight-Ashbury area or nearby? assistant: Your new navy blue suit sounds sharp! I'm happy to help you with your question, but I have to clarify that I'm a large language model, I don't have real-time access to sp …",
+                "summary_available": true,
+                "lexical_score": 0.575,
+                "semantic_score": 0.48752020065717105,
+                "combined_score": 0.5268861103614441
+              },
+              {
+                "fragment_handle": "fragment-7c649f0783c402ad89e35822",
+                "conversation_id": "session-000029",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… ** (Miami, USA): A annual festival featuring exhibitions, workshops, and lectures on street photography. * **StreetFoto San Francisco** (San Francisco, USA): A annual festival that showcases street photography with exhibitions, talks, and workshops. * **Paris Street Photography Festival** (Paris, France): A biennial festival that celebrates street photograph …",
+                "summary_available": true,
+                "lexical_score": 0.5,
+                "semantic_score": 0,
+                "combined_score": 0.5
+              },
+              {
+                "fragment_handle": "fragment-c60272e316b8eed666218391",
+                "conversation_id": "session-000011",
+                "start_sequence": 0,
+                "end_sequence": 2,
+                "summary": "assistant: *This chat conversation is shared from [**TypingMind.com**](https://typingmind.com)* user: Hello assistant: Hello! How can I assist you today?",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.47520737171011546,
+                "combined_score": 0.47520737171011546
+              },
+              {
+                "fragment_handle": "fragment-7d1cee25278fc8aaa941c8e9",
+                "conversation_id": "session-000010",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ion Rentals by Owner)**: One of the most popular vacation rental websites, with over 2 million listings worldwide. 2. **Airbnb**: While not exclusively focused on beach houses, Airbnb has a vast selection of beachfront properties and apartments. 3. **HomeAway**: Similar to VRBO, HomeAway offers a wide range of vacation rentals, including beach houses, condos …",
+                "summary_available": true,
+                "lexical_score": 0.25,
+                "semantic_score": 0.46805123965245987,
+                "combined_score": 0.36992818180885295
+              },
+              {
+                "fragment_handle": "fragment-9297220a912e0579065cc4f5",
+                "conversation_id": "session-000046",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… t deals? By the way, I recently got back from a solo trip to New York City in early March, and I had a great experience booking a hotel in Midtown, so I'm hoping to find something similar in Waikiki. assistant: Aloha! I'd be happy to help you find the best deals on accommodations in Waikiki! Firstly, congratulations on your recent solo trip to New York City! …",
+                "summary_available": true,
+                "lexical_score": 0.2875,
+                "semantic_score": 0.41345407507042525,
+                "combined_score": 0.3567747412887339
+              },
+              {
+                "fragment_handle": "fragment-bb8fe22b2feb7de36dfe663e",
+                "conversation_id": "session-000026",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "user: I'll definitely check out those options. Can you also help me with transportation from the airport to my Airbnb in the city? I don't plan on renting a car. assistant: San Francisco has a well-connected airport and a comprehensive public transportation system, making it easy to get to your Airbnb without a car. Here are some options to consider: 1. **BA …",
+                "summary_available": true,
+                "lexical_score": 0.7875,
+                "semantic_score": 0.6290083532087443,
+                "combined_score": 0.7003295942648093
+              },
+              {
+                "fragment_handle": "fragment-476ba6a031140be2812898f4",
+                "conversation_id": "session-000035",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "user: I'm planning a trip to San Francisco for next month and I was wondering if you could recommend some good restaurants in the Haight-Ashbury neighborhood. By the way, I've been to SF before, exactly two months ago, for my best friend's wedding - it was a 5-day trip and I had an amazing time. assistant: San Francisco is an amazing city! I'm happy to help …",
+                "summary_available": true,
+                "lexical_score": 0.575,
+                "semantic_score": 0.4805809657695592,
+                "combined_score": 0.5230695311732576
+              },
+              {
+                "fragment_handle": "fragment-d2dcc05f520c40aa37a40047",
+                "conversation_id": "session-000038",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… s that I shouldn't forget? By the way, speaking of packing smart, having snacks on hand was a lifesaver on my flight to San Francisco today - I got stuck with a delayed flight and was stuck in the airport for hours. assistant: Seattle is a great destination! I'm happy to help you pack smart for your trip. Firstly, congratulations on thinking ahead and packin …",
+                "summary_available": true,
+                "lexical_score": 0.5,
+                "semantic_score": 0,
+                "combined_score": 0.5
+              }
+            ],
+            "source_required": true,
+            "note": "Summaries and scores are navigational only; call memory_read for authoritative source turns before relying on details."
+          },
+          "elapsed_ms": 6557
+        },
+        {
+          "index": 2,
+          "id": "call_f397ab9325a84dc89c8db829",
+          "name": "memory_search",
+          "arguments": {
+            "query": "booked Airbnb San Francisco when"
+          },
+          "result": {
+            "results": [
+              {
+                "fragment_handle": "fragment-bb8fe22b2feb7de36dfe663e",
+                "conversation_id": "session-000026",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "user: I'll definitely check out those options. Can you also help me with transportation from the airport to my Airbnb in the city? I don't plan on renting a car. assistant: San Francisco has a well-connected airport and a comprehensive public transportation system, making it easy to get to your Airbnb without a car. Here are some options to consider: 1. **BA …",
+                "summary_available": true,
+                "lexical_score": 0.8300000000000001,
+                "semantic_score": 0.6343918203543624,
+                "combined_score": 0.7224155011948994
+              },
+              {
+                "fragment_handle": "fragment-5c42dccf5a834ea19089e57e",
+                "conversation_id": "session-000038",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… its, and maybe some energy bars as well. I've also been doing a good job of packing snacks lately, like on my flight to San Francisco two weeks ago when I got stuck with a delayed flight and was stuck in the airport for hours. Having those snacks on hand was a lifesaver! What about packing clothes? Do you have any tips on how to pack light and efficiently fo …",
+                "summary_available": true,
+                "lexical_score": 0.63,
+                "semantic_score": 0,
+                "combined_score": 0.63
+              },
+              {
+                "fragment_handle": "fragment-fb0589b7b1f8340f4979a354",
+                "conversation_id": "session-000035",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… d bought specifically for the occasion from a local tailor in my hometown. Do you think I could find a similar style in San Francisco, maybe in the Haight-Ashbury area or nearby? assistant: Your new navy blue suit sounds sharp! I'm happy to help you with your question, but I have to clarify that I'm a large language model, I don't have real-time access to sp …",
+                "summary_available": true,
+                "lexical_score": 0.46,
+                "semantic_score": 0.5189779665904092,
+                "combined_score": 0.49243788162472507
+              },
+              {
+                "fragment_handle": "fragment-c60272e316b8eed666218391",
+                "conversation_id": "session-000011",
+                "start_sequence": 0,
+                "end_sequence": 2,
+                "summary": "assistant: *This chat conversation is shared from [**TypingMind.com**](https://typingmind.com)* user: Hello assistant: Hello! How can I assist you today?",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.483335148029678,
+                "combined_score": 0.483335148029678
+              },
+              {
+                "fragment_handle": "fragment-7d1cee25278fc8aaa941c8e9",
+                "conversation_id": "session-000010",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ion Rentals by Owner)**: One of the most popular vacation rental websites, with over 2 million listings worldwide. 2. **Airbnb**: While not exclusively focused on beach houses, Airbnb has a vast selection of beachfront properties and apartments. 3. **HomeAway**: Similar to VRBO, HomeAway offers a wide range of vacation rentals, including beach houses, condos …",
+                "summary_available": true,
+                "lexical_score": 0.385,
+                "semantic_score": 0.46942297161422647,
+                "combined_score": 0.4314326343878246
+              },
+              {
+                "fragment_handle": "fragment-7c649f0783c402ad89e35822",
+                "conversation_id": "session-000029",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… ** (Miami, USA): A annual festival featuring exhibitions, workshops, and lectures on street photography. * **StreetFoto San Francisco** (San Francisco, USA): A annual festival that showcases street photography with exhibitions, talks, and workshops. * **Paris Street Photography Festival** (Paris, France): A biennial festival that celebrates street photograph …",
+                "summary_available": true,
+                "lexical_score": 0.4,
+                "semantic_score": 0,
+                "combined_score": 0.4
+              },
+              {
+                "fragment_handle": "fragment-9297220a912e0579065cc4f5",
+                "conversation_id": "session-000046",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… 'll be traveling with kids? assistant: Booking a hotel that offers a free breakfast can be a fantastic idea, especially when traveling with kids. Here are some benefits to consider: 1. **Convenience**: Having breakfast available at the hotel can be a huge time-saver, especially when traveling with kids. You won't need to worry about finding a restaurant or c …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.3890450601605365,
+                "combined_score": 0.3890450601605365
+              },
+              {
+                "fragment_handle": "fragment-4a5fa18899f795fcc397b6d0",
+                "conversation_id": "session-000026",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… d was wondering if you could recommend some good neighborhoods to stay in. By the way, I've had a great experience with Airbnb in the past, like when I stayed in Haight-Ashbury for my best friend's wedding and had to book three months in advance. assistant: San Francisco is an amazing city! I'd be happy to help you find a great neighborhood to stay in. First …",
+                "summary_available": true,
+                "lexical_score": 0.8300000000000001,
+                "semantic_score": 0.6062775624909923,
+                "combined_score": 0.7069526593700459
+              },
+              {
+                "fragment_handle": "fragment-d2dcc05f520c40aa37a40047",
+                "conversation_id": "session-000038",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… s that I shouldn't forget? By the way, speaking of packing smart, having snacks on hand was a lifesaver on my flight to San Francisco today - I got stuck with a delayed flight and was stuck in the airport for hours. assistant: Seattle is a great destination! I'm happy to help you pack smart for your trip. Firstly, congratulations on thinking ahead and packin …",
+                "summary_available": true,
+                "lexical_score": 0.585,
+                "semantic_score": 0,
+                "combined_score": 0.585
+              },
+              {
+                "fragment_handle": "fragment-476ba6a031140be2812898f4",
+                "conversation_id": "session-000035",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "user: I'm planning a trip to San Francisco for next month and I was wondering if you could recommend some good restaurants in the Haight-Ashbury neighborhood. By the way, I've been to SF before, exactly two months ago, for my best friend's wedding - it was a 5-day trip and I had an amazing time. assistant: San Francisco is an amazing city! I'm happy to help …",
+                "summary_available": true,
+                "lexical_score": 0.46,
+                "semantic_score": 0.4772221648517493,
+                "combined_score": 0.46947219066846213
+              }
+            ],
+            "source_required": true,
+            "note": "Summaries and scores are navigational only; call memory_read for authoritative source turns before relying on details."
+          },
+          "elapsed_ms": 2554
+        },
+        {
+          "index": 3,
+          "id": "call_429cadab69544926b55158eb",
+          "name": "memory_read",
+          "arguments": {
+            "fragment_handle": "fragment-4a5fa18899f795fcc397b6d0"
+          },
+          "result": {
+            "fragment": {
+              "id": "fragment-4a5fa18899f795fcc397b6d0",
+              "conversation_id": "session-000026",
+              "start_sequence": 0,
+              "end_sequence": 7,
+              "text": "user: I'm planning a trip to San Francisco and was wondering if you could recommend some good neighborhoods to stay in. By the way, I've had a great experience with Airbnb in the past, like when I stayed in Haight-Ashbury for my best friend's wedding and had to book three months in advance.\nassistant: San Francisco is an amazing city! I'd be happy to help you find a great neighborhood to stay in.\n\nFirst, I have to say that Haight-Ashbury is a fantastic choice, especially if you're looking for a vibrant and eclectic atmosphere. However, there are many other neighborhoods in San Francisco that might suit your taste and preferences. Since you've had a good experience with Airbnb, I'll suggest some popular neighborhoods to consider:\n\n1. **Fisherman's Wharf**: If you want to be close to the waterfront, Alcatraz, and the famous Pier 39, Fisherman's Wharf is a great option. It's a bit touristy, but you'll find plenty of restaurants, shops, and street performers.\n2. **North Beach**: This charming neighborhood is known for its Italian-American culture, delicious food, and lively atmosphere. It's within walking distance to Fisherman's Wharf and has plenty of Airbnb options.\n3. **The Mission District**: A popular area among young professionals and artists, the Mission is famous for its vibrant street art, trendy bars, and amazing Mexican food. It's a bit farther from the main tourist attractions, but still accessible by public transportation.\n4. **Pacific Heights**: If you're looking for a more upscale experience, Pacific Heights offers beautiful Victorian homes, stunning views of the Bay, and a more laid-back atmosphere. It's a bit pricier than other neighborhoods, but worth it for the luxury and tranquility.\n5. **Hayes Valley**: This trendy neighborhood is known for its boutique shopping, art galleries, and hip restaurants. It's within walking distance to City Hall and the Civic Center, and has a more relaxed vibe than other areas.\n6. **The Castro**: Another iconic neighborhood, the Castro is famous for its LGBTQ+ community, colorful Victorian homes, and lively nightlife. It's a bit farther from the main tourist attractions, but has plenty of character and charm.\n7. **Russian Hill**: This upscale neighborhood offers stunning views of the Bay Bridge, Alcatraz, and the city skyline. It's a bit quieter than other areas, but still has plenty of amenities and is within walking distance to Fisherman's Wharf.\n\nWhen booking your Airbnb, be sure to check the neighborhood, proximity to public transportation, and reviews from previous guests to ensure you find the perfect spot for your stay.\n\nRemember to book in advance, especially during peak season (June to August), as San Francisco can get quite busy!\nuser: Can you recommend any good tailors in the city area where I can get a suit made for the occasion?\nassistant: Getting a custom-made suit for the occasion is a great idea. San Francisco has a rich history of tailoring, and you'll find many excellent tailors in the city. Here are a few recommendations:\n\n1. **Bespoke by Curtis Eliot**: Located in the Financial District, Curtis Eliot offers bespoke suits with a modern twist. They use high-quality fabrics and have a team of experienced tailors to ensure a perfect fit.\n2. **Martin Greenfield**: With over 60 years of experience, Martin Greenfield is a San Francisco institution. They offer bespoke and made-to-measure suits, and their tailors have dressed many notable figures, including President Barack Obama.\n3. **Suitsupply**: This European-inspired tailor has a location in San Francisco's SoMa neighborhood. They offer made-to-measure suits at an affordable price point, with a wide range of fabrics to choose from.\n4. **The Tailor's Keep**: In the heart of the Mission District, The Tailor's Keep offers bespoke and custom alterations. They work with a variety of fabrics and have a team of skilled tailors to ensure a perfect fit.\n5. **Al's Attire**: Located in the Haight-Ashbury neighborhood, Al's Attire offers bespoke and custom-made suits with a focus on sustainable and eco-friendly practices. They use high-quality, locally sourced materials and offer a unique, personalized experience.\n\nIt's essential to book an appointment well in advance, especially during peak season, to ensure that your suit is ready in time for the wedding. Be prepared to spend around 2-3 fittings to get the perfect fit.\n\nAdditionally, you might want to consider renting a suit instead of buying one. San Francisco has several great options for suit rentals, such as **The Black Tux** or **Menguin**, which offer a wide range of styles and sizes.\n\nRemember to plan ahead, and don't hesitate to ask for recommendations or advice from the tailors themselves. They'll be able to guide you through the process and help you look your best for the wedding!\nuser: I'll definitely check out those options. Can you also help me with transportation from the airport to my Airbnb in the city? I don't plan on renting a car.\nassistant: San Francisco has a well-connected airport and a comprehensive public transportation system, making it easy to get to your Airbnb without a car. Here are some options to consider:\n\n1. **BART (Bay Area Rapid Transit)**: This is a convenient and affordable way to get to the city from SFO Airport. Take the BART train from the airport to the Civic Center Station, which is in the heart of San Francisco. From there, you can take a short taxi or ride-hail ride (Uber/Lyft) to your Airbnb. The trip takes around 30-40 minutes, and the fare is approximately $9.65.\n2. **SuperShuttle**: This is a shared-ride van service that can take you from the airport to your Airbnb. You can book online in advance, and the fare is around $17-20 per person, depending on the location. The trip takes around 30-40 minutes, depending on traffic.\n3. **Taxis**: You can find taxi stands at the airport, and the fare to the city is around $40-50, depending on traffic. This option is more expensive than BART or SuperShuttle, but can be convenient if you have a lot of luggage.\n4. **Ride-hailing (Uber/Lyft)**: You can use ride-hailing services to get from the airport to your Airbnb. The fare will depend on the time of day, traffic, and the type of vehicle you choose. Expect to pay around $30-40, depending on the circumstances.\n5. **Private car services**: If you prefer a more luxurious and hassle-free experience, you can book a private car service to take you from the airport to your Airbnb. This option is more expensive, with fares starting at around $60-70.\n\nOnce you arrive at your Airbnb, you can use public transportation, walk, or take ride-hailing services to get around the city. San Francisco has a comprehensive network of buses, trains, and cable cars, making it easy to navigate without a car.\n\nRemember to check with your Airbnb host for any specific transportation recommendations or tips for getting to their location. They might have some insider knowledge to make your trip smoother!\nuser: I'll definitely look into those options. Since I'm staying in Haight-Ashbury, I'll probably take BART and then a short taxi ride to my Airbnb. Do you know if there are any good restaurants or cafes in Haight-Ashbury that I should check out during my stay?\nassistant: Haight-Ashbury is a fantastic neighborhood with a rich history and a vibrant atmosphere. You'll find plenty of great restaurants, cafes, and shops to explore. Here are some recommendations:\n\n**Breakfast and Brunch Spots:**\n\n1. **Zoe's Cafe**: A Haight-Ashbury institution, Zoe's serves delicious breakfast and brunch dishes with a focus on organic and locally sourced ingredients.\n2. **Foreign Cinema**: This iconic spot is a must-visit for breakfast or brunch. They screen classic films while you dine on their patio or inside.\n3. **Pork Store Cafe**: A casual, no-frills spot serving up tasty breakfast and lunch dishes, including their famous pork sandwiches.\n\n**Lunch and Dinner:**\n\n1. **The Pork Store**: Yes, another mention for this spot! They have a separate dinner menu featuring creative, farm-to-table dishes.\n2. **Nopalito**: Delicious, organic Mexican cuisine with a focus on sustainable and locally sourced ingredients.\n3. **The Alembic**: A gastropub serving up creative, farm-to-table dishes and an impressive selection of craft beers.\n\n**Cafes:**\n\n1. **Coffee to the People**: A popular spot for coffee and pastries, with a cozy atmosphere and outdoor seating.\n2. **The Haight Street Coffee Shop**: A local favorite, this cafe serves up great coffee and has a relaxed, neighborhood vibe.\n3. **Ritual Coffee Roasters**: A well-known coffee roaster with a cafe in Haight-Ashbury, offering expertly crafted coffee drinks.\n\n**Other Recommendations:**\n\n1. **Amoeba Music**: A legendary record store with an enormous selection of new and used vinyl, CDs, and DVDs.\n2. **The Red Victorian Bed \u0026 Breakfast**: Even if you're not staying here, it's worth stopping by to admire the beautiful Victorian architecture and explore the surrounding gardens.\n3. **Golden Gate Park**: Just a few blocks from Haight-Ashbury, this massive urban park offers plenty of walking trails, gardens, and attractions like the de Young Museum and the California Academy of Sciences.\n\nThese are just a few of the many great spots in Haight-Ashbury. Take some time to explore the neighborhood, and you'll discover even more hidden gems!",
+              "created_at": "2023-05-21T18:59:00Z",
+              "summary_state": "pending",
+              "embedding_state": "complete"
+            },
+            "turns": [
+              {
+                "id": "turn-000026-000001",
+                "conversation_id": "session-000026",
+                "sequence": 0,
+                "role": "user",
+                "content": "I'm planning a trip to San Francisco and was wondering if you could recommend some good neighborhoods to stay in. By the way, I've had a great experience with Airbnb in the past, like when I stayed in Haight-Ashbury for my best friend's wedding and had to book three months in advance.",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              },
+              {
+                "id": "turn-000026-000002",
+                "conversation_id": "session-000026",
+                "sequence": 1,
+                "role": "assistant",
+                "content": "San Francisco is an amazing city! I'd be happy to help you find a great neighborhood to stay in.\n\nFirst, I have to say that Haight-Ashbury is a fantastic choice, especially if you're looking for a vibrant and eclectic atmosphere. However, there are many other neighborhoods in San Francisco that might suit your taste and preferences. Since you've had a good experience with Airbnb, I'll suggest some popular neighborhoods to consider:\n\n1. **Fisherman's Wharf**: If you want to be close to the waterfront, Alcatraz, and the famous Pier 39, Fisherman's Wharf is a great option. It's a bit touristy, but you'll find plenty of restaurants, shops, and street performers.\n2. **North Beach**: This charming neighborhood is known for its Italian-American culture, delicious food, and lively atmosphere. It's within walking distance to Fisherman's Wharf and has plenty of Airbnb options.\n3. **The Mission District**: A popular area among young professionals and artists, the Mission is famous for its vibrant street art, trendy bars, and amazing Mexican food. It's a bit farther from the main tourist attractions, but still accessible by public transportation.\n4. **Pacific Heights**: If you're looking for a more upscale experience, Pacific Heights offers beautiful Victorian homes, stunning views of the Bay, and a more laid-back atmosphere. It's a bit pricier than other neighborhoods, but worth it for the luxury and tranquility.\n5. **Hayes Valley**: This trendy neighborhood is known for its boutique shopping, art galleries, and hip restaurants. It's within walking distance to City Hall and the Civic Center, and has a more relaxed vibe than other areas.\n6. **The Castro**: Another iconic neighborhood, the Castro is famous for its LGBTQ+ community, colorful Victorian homes, and lively nightlife. It's a bit farther from the main tourist attractions, but has plenty of character and charm.\n7. **Russian Hill**: This upscale neighborhood offers stunning views of the Bay Bridge, Alcatraz, and the city skyline. It's a bit quieter than other areas, but still has plenty of amenities and is within walking distance to Fisherman's Wharf.\n\nWhen booking your Airbnb, be sure to check the neighborhood, proximity to public transportation, and reviews from previous guests to ensure you find the perfect spot for your stay.\n\nRemember to book in advance, especially during peak season (June to August), as San Francisco can get quite busy!",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              },
+              {
+                "id": "turn-000026-000003",
+                "conversation_id": "session-000026",
+                "sequence": 2,
+                "role": "user",
+                "content": "Can you recommend any good tailors in the city area where I can get a suit made for the occasion?",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              },
+              {
+                "id": "turn-000026-000004",
+                "conversation_id": "session-000026",
+                "sequence": 3,
+                "role": "assistant",
+                "content": "Getting a custom-made suit for the occasion is a great idea. San Francisco has a rich history of tailoring, and you'll find many excellent tailors in the city. Here are a few recommendations:\n\n1. **Bespoke by Curtis Eliot**: Located in the Financial District, Curtis Eliot offers bespoke suits with a modern twist. They use high-quality fabrics and have a team of experienced tailors to ensure a perfect fit.\n2. **Martin Greenfield**: With over 60 years of experience, Martin Greenfield is a San Francisco institution. They offer bespoke and made-to-measure suits, and their tailors have dressed many notable figures, including President Barack Obama.\n3. **Suitsupply**: This European-inspired tailor has a location in San Francisco's SoMa neighborhood. They offer made-to-measure suits at an affordable price point, with a wide range of fabrics to choose from.\n4. **The Tailor's Keep**: In the heart of the Mission District, The Tailor's Keep offers bespoke and custom alterations. They work with a variety of fabrics and have a team of skilled tailors to ensure a perfect fit.\n5. **Al's Attire**: Located in the Haight-Ashbury neighborhood, Al's Attire offers bespoke and custom-made suits with a focus on sustainable and eco-friendly practices. They use high-quality, locally sourced materials and offer a unique, personalized experience.\n\nIt's essential to book an appointment well in advance, especially during peak season, to ensure that your suit is ready in time for the wedding. Be prepared to spend around 2-3 fittings to get the perfect fit.\n\nAdditionally, you might want to consider renting a suit instead of buying one. San Francisco has several great options for suit rentals, such as **The Black Tux** or **Menguin**, which offer a wide range of styles and sizes.\n\nRemember to plan ahead, and don't hesitate to ask for recommendations or advice from the tailors themselves. They'll be able to guide you through the process and help you look your best for the wedding!",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              },
+              {
+                "id": "turn-000026-000005",
+                "conversation_id": "session-000026",
+                "sequence": 4,
+                "role": "user",
+                "content": "I'll definitely check out those options. Can you also help me with transportation from the airport to my Airbnb in the city? I don't plan on renting a car.",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              },
+              {
+                "id": "turn-000026-000006",
+                "conversation_id": "session-000026",
+                "sequence": 5,
+                "role": "assistant",
+                "content": "San Francisco has a well-connected airport and a comprehensive public transportation system, making it easy to get to your Airbnb without a car. Here are some options to consider:\n\n1. **BART (Bay Area Rapid Transit)**: This is a convenient and affordable way to get to the city from SFO Airport. Take the BART train from the airport to the Civic Center Station, which is in the heart of San Francisco. From there, you can take a short taxi or ride-hail ride (Uber/Lyft) to your Airbnb. The trip takes around 30-40 minutes, and the fare is approximately $9.65.\n2. **SuperShuttle**: This is a shared-ride van service that can take you from the airport to your Airbnb. You can book online in advance, and the fare is around $17-20 per person, depending on the location. The trip takes around 30-40 minutes, depending on traffic.\n3. **Taxis**: You can find taxi stands at the airport, and the fare to the city is around $40-50, depending on traffic. This option is more expensive than BART or SuperShuttle, but can be convenient if you have a lot of luggage.\n4. **Ride-hailing (Uber/Lyft)**: You can use ride-hailing services to get from the airport to your Airbnb. The fare will depend on the time of day, traffic, and the type of vehicle you choose. Expect to pay around $30-40, depending on the circumstances.\n5. **Private car services**: If you prefer a more luxurious and hassle-free experience, you can book a private car service to take you from the airport to your Airbnb. This option is more expensive, with fares starting at around $60-70.\n\nOnce you arrive at your Airbnb, you can use public transportation, walk, or take ride-hailing services to get around the city. San Francisco has a comprehensive network of buses, trains, and cable cars, making it easy to navigate without a car.\n\nRemember to check with your Airbnb host for any specific transportation recommendations or tips for getting to their location. They might have some insider knowledge to make your trip smoother!",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              },
+              {
+                "id": "turn-000026-000007",
+                "conversation_id": "session-000026",
+                "sequence": 6,
+                "role": "user",
+                "content": "I'll definitely look into those options. Since I'm staying in Haight-Ashbury, I'll probably take BART and then a short taxi ride to my Airbnb. Do you know if there are any good restaurants or cafes in Haight-Ashbury that I should check out during my stay?",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              },
+              {
+                "id": "turn-000026-000008",
+                "conversation_id": "session-000026",
+                "sequence": 7,
+                "role": "assistant",
+                "content": "Haight-Ashbury is a fantastic neighborhood with a rich history and a vibrant atmosphere. You'll find plenty of great restaurants, cafes, and shops to explore. Here are some recommendations:\n\n**Breakfast and Brunch Spots:**\n\n1. **Zoe's Cafe**: A Haight-Ashbury institution, Zoe's serves delicious breakfast and brunch dishes with a focus on organic and locally sourced ingredients.\n2. **Foreign Cinema**: This iconic spot is a must-visit for breakfast or brunch. They screen classic films while you dine on their patio or inside.\n3. **Pork Store Cafe**: A casual, no-frills spot serving up tasty breakfast and lunch dishes, including their famous pork sandwiches.\n\n**Lunch and Dinner:**\n\n1. **The Pork Store**: Yes, another mention for this spot! They have a separate dinner menu featuring creative, farm-to-table dishes.\n2. **Nopalito**: Delicious, organic Mexican cuisine with a focus on sustainable and locally sourced ingredients.\n3. **The Alembic**: A gastropub serving up creative, farm-to-table dishes and an impressive selection of craft beers.\n\n**Cafes:**\n\n1. **Coffee to the People**: A popular spot for coffee and pastries, with a cozy atmosphere and outdoor seating.\n2. **The Haight Street Coffee Shop**: A local favorite, this cafe serves up great coffee and has a relaxed, neighborhood vibe.\n3. **Ritual Coffee Roasters**: A well-known coffee roaster with a cafe in Haight-Ashbury, offering expertly crafted coffee drinks.\n\n**Other Recommendations:**\n\n1. **Amoeba Music**: A legendary record store with an enormous selection of new and used vinyl, CDs, and DVDs.\n2. **The Red Victorian Bed \u0026 Breakfast**: Even if you're not staying here, it's worth stopping by to admire the beautiful Victorian architecture and explore the surrounding gardens.\n3. **Golden Gate Park**: Just a few blocks from Haight-Ashbury, this massive urban park offers plenty of walking trails, gardens, and attractions like the de Young Museum and the California Academy of Sciences.\n\nThese are just a few of the many great spots in Haight-Ashbury. Take some time to explore the neighborhood, and you'll discover even more hidden gems!",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              }
+            ],
+            "note": "These turns are the authoritative source for the fragment."
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "index": 4,
+          "id": "call_6e8c9d0d32c642e7ba45e792",
+          "name": "memory_read",
+          "arguments": {
+            "fragment_handle": "fragment-bb8fe22b2feb7de36dfe663e"
+          },
+          "result": {
+            "fragment": {
+              "id": "fragment-bb8fe22b2feb7de36dfe663e",
+              "conversation_id": "session-000026",
+              "start_sequence": 4,
+              "end_sequence": 11,
+              "text": "user: I'll definitely check out those options. Can you also help me with transportation from the airport to my Airbnb in the city? I don't plan on renting a car.\nassistant: San Francisco has a well-connected airport and a comprehensive public transportation system, making it easy to get to your Airbnb without a car. Here are some options to consider:\n\n1. **BART (Bay Area Rapid Transit)**: This is a convenient and affordable way to get to the city from SFO Airport. Take the BART train from the airport to the Civic Center Station, which is in the heart of San Francisco. From there, you can take a short taxi or ride-hail ride (Uber/Lyft) to your Airbnb. The trip takes around 30-40 minutes, and the fare is approximately $9.65.\n2. **SuperShuttle**: This is a shared-ride van service that can take you from the airport to your Airbnb. You can book online in advance, and the fare is around $17-20 per person, depending on the location. The trip takes around 30-40 minutes, depending on traffic.\n3. **Taxis**: You can find taxi stands at the airport, and the fare to the city is around $40-50, depending on traffic. This option is more expensive than BART or SuperShuttle, but can be convenient if you have a lot of luggage.\n4. **Ride-hailing (Uber/Lyft)**: You can use ride-hailing services to get from the airport to your Airbnb. The fare will depend on the time of day, traffic, and the type of vehicle you choose. Expect to pay around $30-40, depending on the circumstances.\n5. **Private car services**: If you prefer a more luxurious and hassle-free experience, you can book a private car service to take you from the airport to your Airbnb. This option is more expensive, with fares starting at around $60-70.\n\nOnce you arrive at your Airbnb, you can use public transportation, walk, or take ride-hailing services to get around the city. San Francisco has a comprehensive network of buses, trains, and cable cars, making it easy to navigate without a car.\n\nRemember to check with your Airbnb host for any specific transportation recommendations or tips for getting to their location. They might have some insider knowledge to make your trip smoother!\nuser: I'll definitely look into those options. Since I'm staying in Haight-Ashbury, I'll probably take BART and then a short taxi ride to my Airbnb. Do you know if there are any good restaurants or cafes in Haight-Ashbury that I should check out during my stay?\nassistant: Haight-Ashbury is a fantastic neighborhood with a rich history and a vibrant atmosphere. You'll find plenty of great restaurants, cafes, and shops to explore. Here are some recommendations:\n\n**Breakfast and Brunch Spots:**\n\n1. **Zoe's Cafe**: A Haight-Ashbury institution, Zoe's serves delicious breakfast and brunch dishes with a focus on organic and locally sourced ingredients.\n2. **Foreign Cinema**: This iconic spot is a must-visit for breakfast or brunch. They screen classic films while you dine on their patio or inside.\n3. **Pork Store Cafe**: A casual, no-frills spot serving up tasty breakfast and lunch dishes, including their famous pork sandwiches.\n\n**Lunch and Dinner:**\n\n1. **The Pork Store**: Yes, another mention for this spot! They have a separate dinner menu featuring creative, farm-to-table dishes.\n2. **Nopalito**: Delicious, organic Mexican cuisine with a focus on sustainable and locally sourced ingredients.\n3. **The Alembic**: A gastropub serving up creative, farm-to-table dishes and an impressive selection of craft beers.\n\n**Cafes:**\n\n1. **Coffee to the People**: A popular spot for coffee and pastries, with a cozy atmosphere and outdoor seating.\n2. **The Haight Street Coffee Shop**: A local favorite, this cafe serves up great coffee and has a relaxed, neighborhood vibe.\n3. **Ritual Coffee Roasters**: A well-known coffee roaster with a cafe in Haight-Ashbury, offering expertly crafted coffee drinks.\n\n**Other Recommendations:**\n\n1. **Amoeba Music**: A legendary record store with an enormous selection of new and used vinyl, CDs, and DVDs.\n2. **The Red Victorian Bed \u0026 Breakfast**: Even if you're not staying here, it's worth stopping by to admire the beautiful Victorian architecture and explore the surrounding gardens.\n3. **Golden Gate Park**: Just a few blocks from Haight-Ashbury, this massive urban park offers plenty of walking trails, gardens, and attractions like the de Young Museum and the California Academy of Sciences.\n\nThese are just a few of the many great spots in Haight-Ashbury. Take some time to explore the neighborhood, and you'll discover even more hidden gems!\nuser: That's great, thanks for the recommendations! I'll definitely check out some of those places during my stay. Since I'm attending a wedding, I'm also thinking of getting a nice gift for the couple. Do you have any ideas for a unique or San Francisco-specific gift that they might appreciate?\nassistant: What a thoughtful gesture! A unique and San Francisco-specific gift will surely make your present stand out. Here are some ideas:\n\n1. **Personalized Cable Car Bell**: A classic San Francisco symbol, a personalized cable car bell with the couple's names or initials will make a lovely gift. You can find vendors selling these at Fisherman's Wharf or online.\n2. **Wine Country Gift Basket**: San Francisco is surrounded by world-class wine regions like Napa and Sonoma. Put together a gift basket filled with local wines, artisanal cheeses, and gourmet goodies.\n3. **Golden Gate Bridge Print or Painting**: A beautiful piece of art featuring the iconic Golden Gate Bridge will remind the couple of their special day in San Francisco. You can find local artists selling their work at galleries or online.\n4. **San Francisco-themed Home Decor**: A unique piece of home decor, such as a vintage-style SF map, a cable car-inspired vase, or a Giants- or 49ers-themed item, will bring a touch of San Francisco charm to their new home.\n5. **Experience Gift**: Give the gift of a unique San Francisco experience, like a sunset sail on the Bay, a guided tour of Alcatraz, or a cooking class featuring SF's famous cuisine.\n6. **Local Artisanal Food Basket**: San Francisco is famous for its food scene. Put together a gift basket filled with artisanal goodies like sourdough bread, Ghirardelli chocolate, or Cowgirl Creamery cheese.\n7. **Customized SF-themed Photo Album**: Create a beautiful photo album or frame with pictures of the couple's special moments in San Francisco. You can use a service like Shutterfly or Snapfish to make it extra special.\n8. **San Francisco-made Jewelry**: A unique piece of jewelry designed and made in San Francisco, such as a cable car charm or a Golden Gate Bridge-inspired necklace, will make a lovely gift.\n\nRemember, the most important thing is to choose a gift that comes from the heart and shows your appreciation for the couple's special day.\nuser: That's a great list of gift ideas. I think I'll go with the wine country gift basket, as the couple both love wine and it's a unique gift that they can enjoy together. Can you give me some recommendations for wine shops or vendors in San Francisco that can help me put together a gift basket?\nassistant: A wine country gift basket is a thoughtful and indulgent gift for the happy couple. San Francisco has plenty of excellent wine shops and vendors that can help you create a bespoke gift basket. Here are some recommendations:\n\n1. **The Wine Thief**: With two locations in San Francisco, The Wine Thief offers a wide selection of wines from Napa, Sonoma, and other California regions. They have a gift basket service that can help you create a custom basket with wine, cheese, and other gourmet goodies.\n2. **K\u0026L Wine Merchants**: This San Francisco institution has been in business for over 40 years and offers an incredible selection of wines from around the world. They have a gift department that can help you put together a custom wine basket, and they also offer wine and food pairing services.\n3. **Bi-Rite Wine \u0026 Spirits**: This popular wine shop in the Mission District offers a curated selection of wines, craft beers, and artisanal spirits. They have a gift basket service that can help you create a custom basket with wine, cheese, and other local specialties.\n4. **Wine.com**: While not a physical storefront, Wine.com is a great online resource that offers a wide selection of wines from California and around the world. They have a gift basket service that allows you to create a custom basket with wine, gourmet food, and other wine-related accessories.\n5. **The SF Wine School**: This wine school and shop in the SoMa neighborhood offers a unique gift basket service that pairs wine with artisanal cheeses, charcuterie, and chocolates. They also offer wine and food pairing classes, which could be a fun experience for the couple.\n\nWhen visiting these shops, be sure to ask about their gift basket services and let them know your budget and preferences. They'll be happy to help you create a custom basket that fits your needs.\n\nAdditionally, consider adding some gourmet goodies to complement the wine, such as:\n\n* Artisanal cheeses from Cowgirl Creamery or Mt. Tamalpais\n* Cured meats from Bi-Rite or Fatted Calf\n* Chocolates from Ghirardelli or Recchiuti\n* Fresh fruit or nuts from the Ferry Building Marketplace\n* Wine-infused foods like wine-soaked cheeses or wine-glazed nuts\n\nRemember to include a personalized note or card with the gift basket to make it an extra-special gesture.",
+              "created_at": "2023-05-21T18:59:00Z",
+              "summary_state": "pending",
+              "embedding_state": "complete"
+            },
+            "turns": [
+              {
+                "id": "turn-000026-000005",
+                "conversation_id": "session-000026",
+                "sequence": 4,
+                "role": "user",
+                "content": "I'll definitely check out those options. Can you also help me with transportation from the airport to my Airbnb in the city? I don't plan on renting a car.",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              },
+              {
+                "id": "turn-000026-000006",
+                "conversation_id": "session-000026",
+                "sequence": 5,
+                "role": "assistant",
+                "content": "San Francisco has a well-connected airport and a comprehensive public transportation system, making it easy to get to your Airbnb without a car. Here are some options to consider:\n\n1. **BART (Bay Area Rapid Transit)**: This is a convenient and affordable way to get to the city from SFO Airport. Take the BART train from the airport to the Civic Center Station, which is in the heart of San Francisco. From there, you can take a short taxi or ride-hail ride (Uber/Lyft) to your Airbnb. The trip takes around 30-40 minutes, and the fare is approximately $9.65.\n2. **SuperShuttle**: This is a shared-ride van service that can take you from the airport to your Airbnb. You can book online in advance, and the fare is around $17-20 per person, depending on the location. The trip takes around 30-40 minutes, depending on traffic.\n3. **Taxis**: You can find taxi stands at the airport, and the fare to the city is around $40-50, depending on traffic. This option is more expensive than BART or SuperShuttle, but can be convenient if you have a lot of luggage.\n4. **Ride-hailing (Uber/Lyft)**: You can use ride-hailing services to get from the airport to your Airbnb. The fare will depend on the time of day, traffic, and the type of vehicle you choose. Expect to pay around $30-40, depending on the circumstances.\n5. **Private car services**: If you prefer a more luxurious and hassle-free experience, you can book a private car service to take you from the airport to your Airbnb. This option is more expensive, with fares starting at around $60-70.\n\nOnce you arrive at your Airbnb, you can use public transportation, walk, or take ride-hailing services to get around the city. San Francisco has a comprehensive network of buses, trains, and cable cars, making it easy to navigate without a car.\n\nRemember to check with your Airbnb host for any specific transportation recommendations or tips for getting to their location. They might have some insider knowledge to make your trip smoother!",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              },
+              {
+                "id": "turn-000026-000007",
+                "conversation_id": "session-000026",
+                "sequence": 6,
+                "role": "user",
+                "content": "I'll definitely look into those options. Since I'm staying in Haight-Ashbury, I'll probably take BART and then a short taxi ride to my Airbnb. Do you know if there are any good restaurants or cafes in Haight-Ashbury that I should check out during my stay?",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              },
+              {
+                "id": "turn-000026-000008",
+                "conversation_id": "session-000026",
+                "sequence": 7,
+                "role": "assistant",
+                "content": "Haight-Ashbury is a fantastic neighborhood with a rich history and a vibrant atmosphere. You'll find plenty of great restaurants, cafes, and shops to explore. Here are some recommendations:\n\n**Breakfast and Brunch Spots:**\n\n1. **Zoe's Cafe**: A Haight-Ashbury institution, Zoe's serves delicious breakfast and brunch dishes with a focus on organic and locally sourced ingredients.\n2. **Foreign Cinema**: This iconic spot is a must-visit for breakfast or brunch. They screen classic films while you dine on their patio or inside.\n3. **Pork Store Cafe**: A casual, no-frills spot serving up tasty breakfast and lunch dishes, including their famous pork sandwiches.\n\n**Lunch and Dinner:**\n\n1. **The Pork Store**: Yes, another mention for this spot! They have a separate dinner menu featuring creative, farm-to-table dishes.\n2. **Nopalito**: Delicious, organic Mexican cuisine with a focus on sustainable and locally sourced ingredients.\n3. **The Alembic**: A gastropub serving up creative, farm-to-table dishes and an impressive selection of craft beers.\n\n**Cafes:**\n\n1. **Coffee to the People**: A popular spot for coffee and pastries, with a cozy atmosphere and outdoor seating.\n2. **The Haight Street Coffee Shop**: A local favorite, this cafe serves up great coffee and has a relaxed, neighborhood vibe.\n3. **Ritual Coffee Roasters**: A well-known coffee roaster with a cafe in Haight-Ashbury, offering expertly crafted coffee drinks.\n\n**Other Recommendations:**\n\n1. **Amoeba Music**: A legendary record store with an enormous selection of new and used vinyl, CDs, and DVDs.\n2. **The Red Victorian Bed \u0026 Breakfast**: Even if you're not staying here, it's worth stopping by to admire the beautiful Victorian architecture and explore the surrounding gardens.\n3. **Golden Gate Park**: Just a few blocks from Haight-Ashbury, this massive urban park offers plenty of walking trails, gardens, and attractions like the de Young Museum and the California Academy of Sciences.\n\nThese are just a few of the many great spots in Haight-Ashbury. Take some time to explore the neighborhood, and you'll discover even more hidden gems!",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              },
+              {
+                "id": "turn-000026-000009",
+                "conversation_id": "session-000026",
+                "sequence": 8,
+                "role": "user",
+                "content": "That's great, thanks for the recommendations! I'll definitely check out some of those places during my stay. Since I'm attending a wedding, I'm also thinking of getting a nice gift for the couple. Do you have any ideas for a unique or San Francisco-specific gift that they might appreciate?",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              },
+              {
+                "id": "turn-000026-000010",
+                "conversation_id": "session-000026",
+                "sequence": 9,
+                "role": "assistant",
+                "content": "What a thoughtful gesture! A unique and San Francisco-specific gift will surely make your present stand out. Here are some ideas:\n\n1. **Personalized Cable Car Bell**: A classic San Francisco symbol, a personalized cable car bell with the couple's names or initials will make a lovely gift. You can find vendors selling these at Fisherman's Wharf or online.\n2. **Wine Country Gift Basket**: San Francisco is surrounded by world-class wine regions like Napa and Sonoma. Put together a gift basket filled with local wines, artisanal cheeses, and gourmet goodies.\n3. **Golden Gate Bridge Print or Painting**: A beautiful piece of art featuring the iconic Golden Gate Bridge will remind the couple of their special day in San Francisco. You can find local artists selling their work at galleries or online.\n4. **San Francisco-themed Home Decor**: A unique piece of home decor, such as a vintage-style SF map, a cable car-inspired vase, or a Giants- or 49ers-themed item, will bring a touch of San Francisco charm to their new home.\n5. **Experience Gift**: Give the gift of a unique San Francisco experience, like a sunset sail on the Bay, a guided tour of Alcatraz, or a cooking class featuring SF's famous cuisine.\n6. **Local Artisanal Food Basket**: San Francisco is famous for its food scene. Put together a gift basket filled with artisanal goodies like sourdough bread, Ghirardelli chocolate, or Cowgirl Creamery cheese.\n7. **Customized SF-themed Photo Album**: Create a beautiful photo album or frame with pictures of the couple's special moments in San Francisco. You can use a service like Shutterfly or Snapfish to make it extra special.\n8. **San Francisco-made Jewelry**: A unique piece of jewelry designed and made in San Francisco, such as a cable car charm or a Golden Gate Bridge-inspired necklace, will make a lovely gift.\n\nRemember, the most important thing is to choose a gift that comes from the heart and shows your appreciation for the couple's special day.",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              },
+              {
+                "id": "turn-000026-000011",
+                "conversation_id": "session-000026",
+                "sequence": 10,
+                "role": "user",
+                "content": "That's a great list of gift ideas. I think I'll go with the wine country gift basket, as the couple both love wine and it's a unique gift that they can enjoy together. Can you give me some recommendations for wine shops or vendors in San Francisco that can help me put together a gift basket?",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              },
+              {
+                "id": "turn-000026-000012",
+                "conversation_id": "session-000026",
+                "sequence": 11,
+                "role": "assistant",
+                "content": "A wine country gift basket is a thoughtful and indulgent gift for the happy couple. San Francisco has plenty of excellent wine shops and vendors that can help you create a bespoke gift basket. Here are some recommendations:\n\n1. **The Wine Thief**: With two locations in San Francisco, The Wine Thief offers a wide selection of wines from Napa, Sonoma, and other California regions. They have a gift basket service that can help you create a custom basket with wine, cheese, and other gourmet goodies.\n2. **K\u0026L Wine Merchants**: This San Francisco institution has been in business for over 40 years and offers an incredible selection of wines from around the world. They have a gift department that can help you put together a custom wine basket, and they also offer wine and food pairing services.\n3. **Bi-Rite Wine \u0026 Spirits**: This popular wine shop in the Mission District offers a curated selection of wines, craft beers, and artisanal spirits. They have a gift basket service that can help you create a custom basket with wine, cheese, and other local specialties.\n4. **Wine.com**: While not a physical storefront, Wine.com is a great online resource that offers a wide selection of wines from California and around the world. They have a gift basket service that allows you to create a custom basket with wine, gourmet food, and other wine-related accessories.\n5. **The SF Wine School**: This wine school and shop in the SoMa neighborhood offers a unique gift basket service that pairs wine with artisanal cheeses, charcuterie, and chocolates. They also offer wine and food pairing classes, which could be a fun experience for the couple.\n\nWhen visiting these shops, be sure to ask about their gift basket services and let them know your budget and preferences. They'll be happy to help you create a custom basket that fits your needs.\n\nAdditionally, consider adding some gourmet goodies to complement the wine, such as:\n\n* Artisanal cheeses from Cowgirl Creamery or Mt. Tamalpais\n* Cured meats from Bi-Rite or Fatted Calf\n* Chocolates from Ghirardelli or Recchiuti\n* Fresh fruit or nuts from the Ferry Building Marketplace\n* Wine-infused foods like wine-soaked cheeses or wine-glazed nuts\n\nRemember to include a personalized note or card with the gift basket to make it an extra-special gesture.",
+                "created_at": "2023-05-21T18:59:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 18:59"
+                }
+              }
+            ],
+            "note": "These turns are the authoritative source for the fragment."
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "index": 5,
+          "id": "call_da3ea674133b4fcebe094cdb",
+          "name": "memory_read",
+          "arguments": {
+            "fragment_handle": "fragment-476ba6a031140be2812898f4"
+          },
+          "result": {
+            "fragment": {
+              "id": "fragment-476ba6a031140be2812898f4",
+              "conversation_id": "session-000035",
+              "start_sequence": 0,
+              "end_sequence": 7,
+              "text": "user: I'm planning a trip to San Francisco for next month and I was wondering if you could recommend some good restaurants in the Haight-Ashbury neighborhood. By the way, I've been to SF before, exactly two months ago, for my best friend's wedding - it was a 5-day trip and I had an amazing time.\nassistant: San Francisco is an amazing city! I'm happy to help you with restaurant recommendations in the Haight-Ashbury neighborhood.\n\nBefore we dive into that, congratulations to your best friend on their recent wedding! It's great to hear you had an amazing time on your previous trip.\n\nNow, about those Haight-Ashbury restaurants... This iconic neighborhood is known for its rich history, vintage shops, and delicious eats. Here are some popular spots to consider:\n\n1. **Zuni Cafe**: A San Francisco institution since 1979, Zuni Cafe is a must-visit for their famous brick oven roasted chicken, house-made bread, and delicious Mediterranean-inspired dishes.\n2. **The Pork Store Cafe**: A casual, no-frills spot serving up tasty breakfast and brunch options, including their famous \"Pork Store Sandwich\" with scrambled eggs, bacon, and cheddar on sourdough.\n3. **Nopalito**: For a taste of Mexico in the Haight, head to Nopalito for organic, farm-to-table dishes like tacos, burritos, and grilled meats.\n4. **The Alembic**: This gastropub offers creative, farm-to-table American cuisine, along with an impressive selection of craft cocktails and beers.\n5. **Magnolia Gastropub**: Another popular spot for craft beer enthusiasts, Magnolia serves up tasty pub fare, including burgers, sandwiches, and salads.\n6. **The Pork Store BBQ**: If you're in the mood for BBQ, this casual spot offers a variety of meats smoked in-house, including ribs, brisket, and sausages.\n7. **Cafe Cole**: A cozy, family-owned cafe serving up delicious coffee, sandwiches, salads, and baked goods.\n\nThese are just a few of the many great options in the Haight-Ashbury neighborhood. You can't go wrong with any of these choices, but feel free to explore and discover more hidden gems during your visit!\n\nDo you have any specific cuisine preferences or dietary restrictions I can help with?\nuser: I'm actually looking for a place to grab breakfast, so The Pork Store Cafe sounds great. Do you know if they serve breakfast all day or is it only until a certain time?\nassistant: The Pork Store Cafe is an excellent spot for breakfast, and they're known for their generous portions and delicious dishes.\n\nAccording to their website and online reviews, The Pork Store Cafe serves breakfast all day, every day! You can enjoy their breakfast menu items at any time during their operating hours, which are:\n\n* Monday to Friday: 8:00 AM - 3:00 PM\n* Saturday and Sunday: 8:00 AM - 4:00 PM\n\nSo, whether you're an early riser or a late sleeper, you can satisfy your breakfast cravings at The Pork Store Cafe anytime during their business hours.\n\nSome popular breakfast items on their menu include the famous \"Pork Store Sandwich\" (which I mentioned earlier), omelets, pancakes, waffles, and breakfast burritos. They also offer a variety of coffee drinks, juices, and teas to start your day off right.\n\nEnjoy your breakfast at The Pork Store Cafe, and I hope you have a fantastic time exploring the Haight-Ashbury neighborhood!\nuser: That's great, thanks for the info! By the way, I remember I wore a new navy blue suit to my friend's wedding, which I had bought specifically for the occasion from a local tailor in my hometown. Do you think I could find a similar style in San Francisco, maybe in the Haight-Ashbury area or nearby?\nassistant: Your new navy blue suit sounds sharp! I'm happy to help you with your question, but I have to clarify that I'm a large language model, I don't have real-time access to specific tailor shops or their inventory in San Francisco.\n\nHowever, I can suggest a few options to help you find a similar style in the Haight-Ashbury area or nearby:\n\n1. **Local Tailors in Haight-Ashbury**: You can try searching online for \"tailors in Haight-Ashbury\" or \"custom tailors in San Francisco\" to find shops in the area. Some popular review sites like Yelp or Google Maps can help you discover local tailors with good reputations.\n2. **Union Square or Downtown SF**: If you're willing to venture out of the Haight-Ashbury area, you might find more options in Union Square or Downtown San Francisco. These areas tend to have a higher concentration of department stores, menswear shops, and tailors.\n3. **Vintage or Thrift Stores**: If you're looking for a unique, one-of-a-kind find, you might consider exploring vintage or thrift stores in the Haight-Ashbury area. You might stumble upon a classic navy blue suit that fits your style.\n4. **Ask Locals or Hotel Staff**: Don't hesitate to ask locals, hotel staff, or your accommodation's concierge for recommendations on tailors or menswear shops in the area. They might have insider knowledge or suggestions that can help you find what you're looking for.\n\nRemember to check reviews, prices, and services offered by each tailor or shop before making a decision. You might also consider visiting a few places to compare styles, fabrics, and prices before making a purchase.\n\nGood luck in your search, and I hope you find a navy blue suit that fits your style!\nuser: I didn't think of checking out vintage or thrift stores. That's a great idea! I'll definitely keep that in mind. By the way, speaking of road trips, I took a short 3-day road trip to the nearby mountains with my family a week after returning from San Francisco. We drove for about 4 hours to reach the campsite, where we pitched our tent and spent the evening roasting marshmallows and telling ghost stories. Do you have any recommendations for camping gear or tips for a comfortable camping experience?\nassistant: I'm glad you liked the vintage/thrift store idea! Now, let's talk about camping!\n\nI'm happy to help with camping gear recommendations and tips, but I have to clarify that I'm a large language model, I don't have personal experiences or preferences. However, I can provide you with some general tips and suggestions that might be helpful:\n\n**Camping Gear:**\n\n1. **Tent:** Look for a waterproof, sturdy, and spacious tent that can accommodate your family comfortably. Consider a tent with a rain fly, good ventilation, and easy setup.\n2. **Sleeping Bag and Pad:** Invest in a good-quality sleeping bag and pad for a comfortable night's sleep. Consider the temperature rating and insulation type (down or synthetic) based on your camping location and climate.\n3. **Backpack:** Choose a comfortable, durable backpack with multiple compartments and pockets to keep your gear organized.\n4. **Cooking Gear:** Bring a portable stove, fuel, and cooking pot to prepare meals. Don't forget utensils, plates, and cups.\n5. **Lighting:** Pack a reliable flashlight, lantern, or headlamp for nighttime activities.\n\n**Tips for a Comfortable Camping Experience:**\n\n1. **Choose a Good Campsite:** Select a campsite with level ground, shade, and proximity to amenities (if available).\n2. **Pack Layers:** Bring clothing and gear for varying weather conditions, including rain, wind, and cold temperatures.\n3. **Plan Meals:** Prepare meals in advance, and consider bringing a cooler for perishable items.\n4. **Stay Hydrated:** Bring enough water and stay hydrated throughout your trip.\n5. **Be Prepared:** Pack a first-aid kit, sunscreen, insect repellent, and a map/compass or GPS device.\n6. **Respect Nature:** Follow Leave No Trace principles to minimize your impact on the environment.\n7. **Enjoy the Experience:** Take time to relax, enjoy nature, and spend quality time with your family!\n\nRemember to check the weather forecast and campsite regulations before your trip. It's also a good idea to test your gear beforehand to ensure everything is in working order.\n\nI hope these tips and suggestions help you plan a comfortable and enjoyable camping trip!",
+              "created_at": "2023-05-21T17:13:00Z",
+              "summary_state": "pending",
+              "embedding_state": "complete"
+            },
+            "turns": [
+              {
+                "id": "turn-000035-000001",
+                "conversation_id": "session-000035",
+                "sequence": 0,
+                "role": "user",
+                "content": "I'm planning a trip to San Francisco for next month and I was wondering if you could recommend some good restaurants in the Haight-Ashbury neighborhood. By the way, I've been to SF before, exactly two months ago, for my best friend's wedding - it was a 5-day trip and I had an amazing time.",
+                "created_at": "2023-05-21T17:13:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 17:13"
+                }
+              },
+              {
+                "id": "turn-000035-000002",
+                "conversation_id": "session-000035",
+                "sequence": 1,
+                "role": "assistant",
+                "content": "San Francisco is an amazing city! I'm happy to help you with restaurant recommendations in the Haight-Ashbury neighborhood.\n\nBefore we dive into that, congratulations to your best friend on their recent wedding! It's great to hear you had an amazing time on your previous trip.\n\nNow, about those Haight-Ashbury restaurants... This iconic neighborhood is known for its rich history, vintage shops, and delicious eats. Here are some popular spots to consider:\n\n1. **Zuni Cafe**: A San Francisco institution since 1979, Zuni Cafe is a must-visit for their famous brick oven roasted chicken, house-made bread, and delicious Mediterranean-inspired dishes.\n2. **The Pork Store Cafe**: A casual, no-frills spot serving up tasty breakfast and brunch options, including their famous \"Pork Store Sandwich\" with scrambled eggs, bacon, and cheddar on sourdough.\n3. **Nopalito**: For a taste of Mexico in the Haight, head to Nopalito for organic, farm-to-table dishes like tacos, burritos, and grilled meats.\n4. **The Alembic**: This gastropub offers creative, farm-to-table American cuisine, along with an impressive selection of craft cocktails and beers.\n5. **Magnolia Gastropub**: Another popular spot for craft beer enthusiasts, Magnolia serves up tasty pub fare, including burgers, sandwiches, and salads.\n6. **The Pork Store BBQ**: If you're in the mood for BBQ, this casual spot offers a variety of meats smoked in-house, including ribs, brisket, and sausages.\n7. **Cafe Cole**: A cozy, family-owned cafe serving up delicious coffee, sandwiches, salads, and baked goods.\n\nThese are just a few of the many great options in the Haight-Ashbury neighborhood. You can't go wrong with any of these choices, but feel free to explore and discover more hidden gems during your visit!\n\nDo you have any specific cuisine preferences or dietary restrictions I can help with?",
+                "created_at": "2023-05-21T17:13:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 17:13"
+                }
+              },
+              {
+                "id": "turn-000035-000003",
+                "conversation_id": "session-000035",
+                "sequence": 2,
+                "role": "user",
+                "content": "I'm actually looking for a place to grab breakfast, so The Pork Store Cafe sounds great. Do you know if they serve breakfast all day or is it only until a certain time?",
+                "created_at": "2023-05-21T17:13:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 17:13"
+                }
+              },
+              {
+                "id": "turn-000035-000004",
+                "conversation_id": "session-000035",
+                "sequence": 3,
+                "role": "assistant",
+                "content": "The Pork Store Cafe is an excellent spot for breakfast, and they're known for their generous portions and delicious dishes.\n\nAccording to their website and online reviews, The Pork Store Cafe serves breakfast all day, every day! You can enjoy their breakfast menu items at any time during their operating hours, which are:\n\n* Monday to Friday: 8:00 AM - 3:00 PM\n* Saturday and Sunday: 8:00 AM - 4:00 PM\n\nSo, whether you're an early riser or a late sleeper, you can satisfy your breakfast cravings at The Pork Store Cafe anytime during their business hours.\n\nSome popular breakfast items on their menu include the famous \"Pork Store Sandwich\" (which I mentioned earlier), omelets, pancakes, waffles, and breakfast burritos. They also offer a variety of coffee drinks, juices, and teas to start your day off right.\n\nEnjoy your breakfast at The Pork Store Cafe, and I hope you have a fantastic time exploring the Haight-Ashbury neighborhood!",
+                "created_at": "2023-05-21T17:13:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 17:13"
+                }
+              },
+              {
+                "id": "turn-000035-000005",
+                "conversation_id": "session-000035",
+                "sequence": 4,
+                "role": "user",
+                "content": "That's great, thanks for the info! By the way, I remember I wore a new navy blue suit to my friend's wedding, which I had bought specifically for the occasion from a local tailor in my hometown. Do you think I could find a similar style in San Francisco, maybe in the Haight-Ashbury area or nearby?",
+                "created_at": "2023-05-21T17:13:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 17:13"
+                }
+              },
+              {
+                "id": "turn-000035-000006",
+                "conversation_id": "session-000035",
+                "sequence": 5,
+                "role": "assistant",
+                "content": "Your new navy blue suit sounds sharp! I'm happy to help you with your question, but I have to clarify that I'm a large language model, I don't have real-time access to specific tailor shops or their inventory in San Francisco.\n\nHowever, I can suggest a few options to help you find a similar style in the Haight-Ashbury area or nearby:\n\n1. **Local Tailors in Haight-Ashbury**: You can try searching online for \"tailors in Haight-Ashbury\" or \"custom tailors in San Francisco\" to find shops in the area. Some popular review sites like Yelp or Google Maps can help you discover local tailors with good reputations.\n2. **Union Square or Downtown SF**: If you're willing to venture out of the Haight-Ashbury area, you might find more options in Union Square or Downtown San Francisco. These areas tend to have a higher concentration of department stores, menswear shops, and tailors.\n3. **Vintage or Thrift Stores**: If you're looking for a unique, one-of-a-kind find, you might consider exploring vintage or thrift stores in the Haight-Ashbury area. You might stumble upon a classic navy blue suit that fits your style.\n4. **Ask Locals or Hotel Staff**: Don't hesitate to ask locals, hotel staff, or your accommodation's concierge for recommendations on tailors or menswear shops in the area. They might have insider knowledge or suggestions that can help you find what you're looking for.\n\nRemember to check reviews, prices, and services offered by each tailor or shop before making a decision. You might also consider visiting a few places to compare styles, fabrics, and prices before making a purchase.\n\nGood luck in your search, and I hope you find a navy blue suit that fits your style!",
+                "created_at": "2023-05-21T17:13:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 17:13"
+                }
+              },
+              {
+                "id": "turn-000035-000007",
+                "conversation_id": "session-000035",
+                "sequence": 6,
+                "role": "user",
+                "content": "I didn't think of checking out vintage or thrift stores. That's a great idea! I'll definitely keep that in mind. By the way, speaking of road trips, I took a short 3-day road trip to the nearby mountains with my family a week after returning from San Francisco. We drove for about 4 hours to reach the campsite, where we pitched our tent and spent the evening roasting marshmallows and telling ghost stories. Do you have any recommendations for camping gear or tips for a comfortable camping experience?",
+                "created_at": "2023-05-21T17:13:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 17:13"
+                }
+              },
+              {
+                "id": "turn-000035-000008",
+                "conversation_id": "session-000035",
+                "sequence": 7,
+                "role": "assistant",
+                "content": "I'm glad you liked the vintage/thrift store idea! Now, let's talk about camping!\n\nI'm happy to help with camping gear recommendations and tips, but I have to clarify that I'm a large language model, I don't have personal experiences or preferences. However, I can provide you with some general tips and suggestions that might be helpful:\n\n**Camping Gear:**\n\n1. **Tent:** Look for a waterproof, sturdy, and spacious tent that can accommodate your family comfortably. Consider a tent with a rain fly, good ventilation, and easy setup.\n2. **Sleeping Bag and Pad:** Invest in a good-quality sleeping bag and pad for a comfortable night's sleep. Consider the temperature rating and insulation type (down or synthetic) based on your camping location and climate.\n3. **Backpack:** Choose a comfortable, durable backpack with multiple compartments and pockets to keep your gear organized.\n4. **Cooking Gear:** Bring a portable stove, fuel, and cooking pot to prepare meals. Don't forget utensils, plates, and cups.\n5. **Lighting:** Pack a reliable flashlight, lantern, or headlamp for nighttime activities.\n\n**Tips for a Comfortable Camping Experience:**\n\n1. **Choose a Good Campsite:** Select a campsite with level ground, shade, and proximity to amenities (if available).\n2. **Pack Layers:** Bring clothing and gear for varying weather conditions, including rain, wind, and cold temperatures.\n3. **Plan Meals:** Prepare meals in advance, and consider bringing a cooler for perishable items.\n4. **Stay Hydrated:** Bring enough water and stay hydrated throughout your trip.\n5. **Be Prepared:** Pack a first-aid kit, sunscreen, insect repellent, and a map/compass or GPS device.\n6. **Respect Nature:** Follow Leave No Trace principles to minimize your impact on the environment.\n7. **Enjoy the Experience:** Take time to relax, enjoy nature, and spend quality time with your family!\n\nRemember to check the weather forecast and campsite regulations before your trip. It's also a good idea to test your gear beforehand to ensure everything is in working order.\n\nI hope these tips and suggestions help you plan a comfortable and enjoyable camping trip!",
+                "created_at": "2023-05-21T17:13:00Z",
+                "metadata": {
+                  "source": "longmemeval-v1",
+                  "source_session_date": "2023/05/21 (Sun) 17:13"
+                }
+              }
+            ],
+            "note": "These turns are the authoritative source for the fragment."
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "index": 6,
+          "id": "call_86df8299fac744fd920ce336",
+          "name": "memory_search",
+          "arguments": {
+            "query": "booked three months in advance Airbnb wedding Haight-Ashbury"
+          },
+          "result": {
+            "results": [
+              {
+                "fragment_handle": "fragment-4a5fa18899f795fcc397b6d0",
+                "conversation_id": "session-000026",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… t experience with Airbnb in the past, like when I stayed in Haight-Ashbury for my best friend's wedding and had to book three months in advance. assistant: San Francisco is an amazing city! I'd be happy to help you find a great neighborhood to stay in. First, I have to say that Haight-Ashbury is a fantastic choice, especially if you're looking for a vibrant …",
+                "summary_available": true,
+                "lexical_score": 0.9055555555555556,
+                "semantic_score": 0.7177422968844281,
+                "combined_score": 0.8022582632864355
+              },
+              {
+                "fragment_handle": "fragment-476ba6a031140be2812898f4",
+                "conversation_id": "session-000035",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… uld recommend some good restaurants in the Haight-Ashbury neighborhood. By the way, I've been to SF before, exactly two months ago, for my best friend's wedding - it was a 5-day trip and I had an amazing time. assistant: San Francisco is an amazing city! I'm happy to help you with restaurant recommendations in the Haight-Ashbury neighborhood. Before we dive …",
+                "summary_available": true,
+                "lexical_score": 0.7083333333333333,
+                "semantic_score": 0.601410835747925,
+                "combined_score": 0.6495259596613587
+              },
+              {
+                "fragment_handle": "fragment-7d1cee25278fc8aaa941c8e9",
+                "conversation_id": "session-000010",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ons and clarify any concerns. 4. **Book early**: Popular beach houses tend to fill up quickly, so book your rental well in advance to secure the best options. 5. **Be cautious of scams**: Always book through a reputable website or app, and be wary of unusually low prices or requests for wire transfers. I hope this helps you find the perfect beach house renta …",
+                "summary_available": true,
+                "lexical_score": 0.5472222222222222,
+                "semantic_score": 0.42440234388083975,
+                "combined_score": 0.4796712891344619
+              },
+              {
+                "fragment_handle": "fragment-5036bbec21f4905270740af4",
+                "conversation_id": "session-000008",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "user: I'm considering pursuing an MBA to further my marketing career. Can you give me some general information about the admission process and what the average GMAT scores are for part-time programs? assistant: Pursuing an MBA can be a great way to advance your marketing career. Here's an overview of the admission process and GMAT score ranges for part-time …",
+                "summary_available": true,
+                "lexical_score": 0.4611111111111111,
+                "semantic_score": 0,
+                "combined_score": 0.4611111111111111
+              },
+              {
+                "fragment_handle": "fragment-9297220a912e0579065cc4f5",
+                "conversation_id": "session-000046",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "user: I'm planning a family trip to Hawaii in June and I'm trying to finalize our accommodation options. I've been looking at hotels in Waikiki, but I was wondering if you could recommend any good travel websites or resources to help me find the best deals? By the way, I recently got back from a solo trip to New York City in early March, and I had a great ex …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.4367791743535804,
+                "combined_score": 0.4367791743535804
+              },
+              {
+                "fragment_handle": "fragment-c60272e316b8eed666218391",
+                "conversation_id": "session-000011",
+                "start_sequence": 0,
+                "end_sequence": 2,
+                "summary": "assistant: *This chat conversation is shared from [**TypingMind.com**](https://typingmind.com)* user: Hello assistant: Hello! How can I assist you today?",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.42395473356808255,
+                "combined_score": 0.42395473356808255
+              },
+              {
+                "fragment_handle": "fragment-ee98e391c31141e1be3be94c",
+                "conversation_id": "session-000029",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… hotography exhibitions and events. Do you know of any upcoming events or exhibitions that are happening in the next few months? assistant: I'm glad you're excited about street photography! I don't have real-time access to current events or exhibitions, but I can suggest some ways for you to find out about upcoming street photography events and exhibitions: 1 …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.3838842208974869,
+                "combined_score": 0.3838842208974869
+              },
+              {
+                "fragment_handle": "fragment-bb8fe22b2feb7de36dfe663e",
+                "conversation_id": "session-000026",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… like the de Young Museum and the California Academy of Sciences. These are just a few of the many great spots in Haight-Ashbury. Take some time to explore the neighborhood, and you'll discover even more hidden gems! user: That's great, thanks for the recommendations! I'll definitely check out some of those places during my stay. Since I'm attending a wedding …",
+                "summary_available": true,
+                "lexical_score": 0.7166666666666667,
+                "semantic_score": 0.7081279292134676,
+                "combined_score": 0.7119703610674072
+              },
+              {
+                "fragment_handle": "fragment-7e36c23a9bc67bc0a2376acc",
+                "conversation_id": "session-000040",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… to reassess and make changes. That being said, here are some general guidelines to consider: 1. **Reorganize every 3-6 months**: If you're someone who likes to keep their space organized and clutter-free, you might want to reorganize your bookshelf or other areas every 3-6 months to maintain a sense of order and tidiness. 2. **Redecorate every 1-2 years**: …",
+                "summary_available": true,
+                "lexical_score": 0.3416666666666667,
+                "semantic_score": 0,
+                "combined_score": 0.3416666666666667
+              },
+              {
+                "fragment_handle": "fragment-fb0589b7b1f8340f4979a354",
+                "conversation_id": "session-000035",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "user: That's great, thanks for the info! By the way, I remember I wore a new navy blue suit to my friend's wedding, which I had bought specifically for the occasion from a local tailor in my hometown. Do you think I could find a similar style in San Francisco, maybe in the Haight-Ashbury area or nearby? assistant: Your new navy blue suit sounds sharp! I'm ha …",
+                "summary_available": true,
+                "lexical_score": 0.5972222222222222,
+                "semantic_score": 0.5289548015726486,
+                "combined_score": 0.5596751408649567
+              }
+            ],
+            "source_required": true,
+            "note": "Summaries and scores are navigational only; call memory_read for authoritative source turns before relying on details."
+          },
+          "elapsed_ms": 1194
+        },
+        {
+          "index": 7,
+          "id": "call_a663e3cd5ac2449698613ee3",
+          "name": "memory_search",
+          "arguments": {
+            "query": "San Francisco wedding trip exactly two months ago booked"
+          },
+          "result": {
+            "results": [
+              {
+                "fragment_handle": "fragment-476ba6a031140be2812898f4",
+                "conversation_id": "session-000035",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "user: I'm planning a trip to San Francisco for next month and I was wondering if you could recommend some good restaurants in the Haight-Ashbury neighborhood. By the way, I've been to SF before, exactly two months ago, for my best friend's wedding - it was a 5-day trip and I had an amazing time. assistant: San Francisco is an amazing city! I'm happy to help …",
+                "summary_available": true,
+                "lexical_score": 0.9055555555555556,
+                "semantic_score": 0.4740500240672968,
+                "combined_score": 0.6682275132370132
+              },
+              {
+                "fragment_handle": "fragment-5c42dccf5a834ea19089e57e",
+                "conversation_id": "session-000038",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… its, and maybe some energy bars as well. I've also been doing a good job of packing snacks lately, like on my flight to San Francisco two weeks ago when I got stuck with a delayed flight and was stuck in the airport for hours. Having those snacks on hand was a lifesaver! What about packing clothes? Do you have any tips on how to pack light and efficiently fo …",
+                "summary_available": true,
+                "lexical_score": 0.5972222222222222,
+                "semantic_score": 0,
+                "combined_score": 0.5972222222222222
+              },
+              {
+                "fragment_handle": "fragment-bb8fe22b2feb7de36dfe663e",
+                "conversation_id": "session-000026",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… I'm attending a wedding, I'm also thinking of getting a nice gift for the couple. Do you have any ideas for a unique or San Francisco-specific gift that they might appreciate? assistant: What a thoughtful gesture! A unique and San Francisco-specific gift will surely make your present stand out. Here are some ideas: 1. **Personalized Cable Car Bell**: A class …",
+                "summary_available": true,
+                "lexical_score": 0.5888888888888889,
+                "semantic_score": 0.5458700073379016,
+                "combined_score": 0.5652285040358459
+              },
+              {
+                "fragment_handle": "fragment-c60272e316b8eed666218391",
+                "conversation_id": "session-000011",
+                "start_sequence": 0,
+                "end_sequence": 2,
+                "summary": "assistant: *This chat conversation is shared from [**TypingMind.com**](https://typingmind.com)* user: Hello assistant: Hello! How can I assist you today?",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.41852194635014917,
+                "combined_score": 0.41852194635014917
+              },
+              {
+                "fragment_handle": "fragment-ee98e391c31141e1be3be94c",
+                "conversation_id": "session-000029",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… hotography exhibitions and events. Do you know of any upcoming events or exhibitions that are happening in the next few months? assistant: I'm glad you're excited about street photography! I don't have real-time access to current events or exhibitions, but I can suggest some ways for you to find out about upcoming street photography events and exhibitions: 1 …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.3830020605902653,
+                "combined_score": 0.3830020605902653
+              },
+              {
+                "fragment_handle": "fragment-7d1cee25278fc8aaa941c8e9",
+                "conversation_id": "session-000010",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ck out those websites and apps. By the way, do you have any suggestions on how to keep my baby occupied during the road trip to the beach house? He's six months old now and gets restless if he's not entertained. assistant: Road trips with a baby can be challenging, but with some planning and creativity, you can keep your little one occupied and happy during …",
+                "summary_available": true,
+                "lexical_score": 0.3416666666666667,
+                "semantic_score": 0.3593969240862768,
+                "combined_score": 0.35141830824745224
+              },
+              {
+                "fragment_handle": "fragment-39605a564c6be49bf7339d32",
+                "conversation_id": "session-000025",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… ific format, such as including or excluding dashes, spaces, or special characters. Make sure you're entering the number exactly as it appears on your driver's license. 2. **Typo or OCR error**: It's possible that there's a small typo or OCR (Optical Character Recognition) error in the website's system that's causing the issue. Try re-entering the driver's li …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.3467990286761252,
+                "combined_score": 0.3467990286761252
+              },
+              {
+                "fragment_handle": "fragment-9297220a912e0579065cc4f5",
+                "conversation_id": "session-000046",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "user: I'm planning a family trip to Hawaii in June and I'm trying to finalize our accommodation options. I've been looking at hotels in Waikiki, but I was wondering if you could recommend any good travel websites or resources to help me find the best deals? By the way, I recently got back from a solo trip to New York City in early March, and I had a great ex …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.33377742030817814,
+                "combined_score": 0.33377742030817814
+              },
+              {
+                "fragment_handle": "fragment-7e36c23a9bc67bc0a2376acc",
+                "conversation_id": "session-000040",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… your bedroom's style and provides a comfortable sleeping experience. user: I actually just got a new duvet cover about two weeks ago, and I love the subtle floral pattern it has. It's really brightened up my bedroom and made it feel more calm and serene. assistant: That's great to hear! A new duvet cover can completely transform the look and feel of your be …",
+                "summary_available": true,
+                "lexical_score": 0.3333333333333333,
+                "semantic_score": 0,
+                "combined_score": 0.3333333333333333
+              },
+              {
+                "fragment_handle": "fragment-6de164aecfc0e60b6e7126e9",
+                "conversation_id": "session-000033",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… efficiently pack my new camera bag, the Lowepro ProTactic 450 AW. By the way, I recently ordered a new Manfrotto BeFree tripod online on February 1st, and I'm excited to try it out with my new camera lens, the Canon EF 24-70mm f/2.8L II USM. assistant: Congratulations on your new gear! I'd be happy to help you with tips on packing your Lowepro ProTactic 450 …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.3319908341511497,
+                "combined_score": 0.3319908341511497
+              }
+            ],
+            "source_required": true,
+            "note": "Summaries and scores are navigational only; call memory_read for authoritative source turns before relying on details."
+          },
+          "elapsed_ms": 1607
+        },
+        {
+          "index": 8,
+          "id": "call_e625703ce08c4589931cf60e",
+          "name": "memory_search",
+          "arguments": {
+            "query": "booking date Airbnb reservation how many months in advance"
+          },
+          "result": {
+            "results": [
+              {
+                "fragment_handle": "fragment-7d1cee25278fc8aaa941c8e9",
+                "conversation_id": "session-000010",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ur summer vacation! user: I'll definitely check out those websites and apps. By the way, do you have any suggestions on how to keep my baby occupied during the road trip to the beach house? He's six months old now and gets restless if he's not entertained. assistant: Road trips with a baby can be challenging, but with some planning and creativity, you can ke …",
+                "summary_available": true,
+                "lexical_score": 0.6749999999999999,
+                "semantic_score": 0.4904180296395472,
+                "combined_score": 0.573479916301751
+              },
+              {
+                "fragment_handle": "fragment-5036bbec21f4905270740af4",
+                "conversation_id": "session-000008",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… advice, and industry insights. 2. **Job Opportunities:** Leverage the Ross alumni network to explore job opportunities, internships, and career advancement. 3. **Industry Events:** Attend marketing conferences, seminars, and workshops, hosted by Ross and its alumni network, to stay updated on industry trends and best practices. By taking advantage of these e …",
+                "summary_available": true,
+                "lexical_score": 0.5722222222222222,
+                "semantic_score": 0,
+                "combined_score": 0.5722222222222222
+              },
+              {
+                "fragment_handle": "fragment-4a5fa18899f795fcc397b6d0",
+                "conversation_id": "session-000026",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… t quieter than other areas, but still has plenty of amenities and is within walking distance to Fisherman's Wharf. When booking your Airbnb, be sure to check the neighborhood, proximity to public transportation, and reviews from previous guests to ensure you find the perfect spot for your stay. Remember to book in advance, especially during peak season (June …",
+                "summary_available": true,
+                "lexical_score": 0.7166666666666667,
+                "semantic_score": 0.4344085927237323,
+                "combined_score": 0.5614247259980528
+              },
+              {
+                "fragment_handle": "fragment-74541fe4cd52b248b2224a85",
+                "conversation_id": "session-000032",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… edIn) * Post date and time * Content theme and topic * Keyword or hashtag * Visual assets (images, videos, graphics) * Links or attachments (if applicable) **4. Schedule Your Posts**: Use social media scheduling tools like: * Hootsuite * Buffer * Sprout Social * Facebook's built-in scheduler * Twitter's TweetDeck to schedule your posts in advance. This will …",
+                "summary_available": true,
+                "lexical_score": 0.49444444444444446,
+                "semantic_score": 0,
+                "combined_score": 0.49444444444444446
+              },
+              {
+                "fragment_handle": "fragment-5bce1fea36a295be0dbf8939",
+                "conversation_id": "session-000042",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… djustments to stay within your budget, here are some general tips that might be helpful: 1. **Set a budget**: Determine how much you can afford to spend on gifts and stick to it. 2. **Make a list**: Plan out your gifts in advance and prioritize your spending. 3. **Consider DIY gifts**: Think about making your own gifts, like baked goods, photo albums, or han …",
+                "summary_available": true,
+                "lexical_score": 0.47777777777777775,
+                "semantic_score": 0,
+                "combined_score": 0.47777777777777775
+              },
+              {
+                "fragment_handle": "fragment-f0475b44590ba6df0fec744d",
+                "conversation_id": "session-000027",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… l injections into the targeted muscle areas. The procedure takes around 10-15 minutes, and the effects can last for 3-4 months. * Side effects are generally mild and temporary, such as bruising, swelling, or mild headache. **Other Non-Invasive Facial Treatments:** * **Dermal Fillers:** Hyaluronic acid-based fillers like Juvederm, Restylane, or Belotero can b …",
+                "summary_available": true,
+                "lexical_score": 0.47777777777777775,
+                "semantic_score": 0,
+                "combined_score": 0.47777777777777775
+              },
+              {
+                "fragment_handle": "fragment-c60272e316b8eed666218391",
+                "conversation_id": "session-000011",
+                "start_sequence": 0,
+                "end_sequence": 2,
+                "summary": "assistant: *This chat conversation is shared from [**TypingMind.com**](https://typingmind.com)* user: Hello assistant: Hello! How can I assist you today?",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.4749680752157695,
+                "combined_score": 0.4749680752157695
+              },
+              {
+                "fragment_handle": "fragment-37f24e7670db0f88ad4d906c",
+                "conversation_id": "session-000012",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… howcase, \"Tech Noir,\" featuring interactive installations, including light sculptures, on April 28-30. Please note that dates and details are subject to change, so I recommend verifying the information with the respective studios, organizations, or artists before attending any events. Additionally, you can follow these local artists and studios on social med …",
+                "summary_available": true,
+                "lexical_score": 0.46944444444444444,
+                "semantic_score": 0,
+                "combined_score": 0.46944444444444444
+              },
+              {
+                "fragment_handle": "fragment-ddba8ff35b4344be637ab007",
+                "conversation_id": "session-000040",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… to reassess and make changes. That being said, here are some general guidelines to consider: 1. **Reorganize every 3-6 months**: If you're someone who likes to keep their space organized and clutter-free, you might want to reorganize your bookshelf or other areas every 3-6 months to maintain a sense of order and tidiness. 2. **Redecorate every 1-2 years**: …",
+                "summary_available": true,
+                "lexical_score": 0.46944444444444444,
+                "semantic_score": 0,
+                "combined_score": 0.46944444444444444
+              },
+              {
+                "fragment_handle": "fragment-ee98e391c31141e1be3be94c",
+                "conversation_id": "session-000029",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… like \"Exhibitions,\" \"Events,\" or \"Calendar.\" 2. Sign up for newsletters: Many museums offer newsletters that provide updates on new exhibitions, events, and programs. You can usually find a sign-up form on their website. 3. Follow museums on social media: Museums often post about their exhibitions and events on social media platforms like Facebook, Twitter, …",
+                "summary_available": true,
+                "lexical_score": 0.5972222222222222,
+                "semantic_score": 0.3421576537898261,
+                "combined_score": 0.45693670958440435
+              }
+            ],
+            "source_required": true,
+            "note": "Summaries and scores are navigational only; call memory_read for authoritative source turns before relying on details."
+          },
+          "elapsed_ms": 1545
+        },
+        {
+          "index": 9,
+          "id": "call_4c43030194104b14a38e4f4a",
+          "name": "memory_search",
+          "arguments": {
+            "query": "best friend's wedding San Francisco trip dates when was the wedding"
+          },
+          "result": {
+            "results": [
+              {
+                "fragment_handle": "fragment-4a5fa18899f795fcc397b6d0",
+                "conversation_id": "session-000026",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "user: I'm planning a trip to San Francisco and was wondering if you could recommend some good neighborhoods to stay in. By the way, I've had a great experience with Airbnb in the past, like when I stayed in Haight-Ashbury for my best friend's wedding and had to book three months in advance. assistant: San Francisco is an amazing city! I'd be happy to help yo …",
+                "summary_available": true,
+                "lexical_score": 0.9227272727272727,
+                "semantic_score": 0.5268839048708469,
+                "combined_score": 0.7050134204062386
+              },
+              {
+                "fragment_handle": "fragment-5c42dccf5a834ea19089e57e",
+                "conversation_id": "session-000038",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… ific snack preferences or dietary restrictions I can help with? user: That's a great list! I think I'll definitely pack some nuts and dried fruits, and maybe some energy bars as well. I've also been doing a good job of packing snacks lately, like on my flight to San Francisco two weeks ago when I got stuck with a delayed flight and was stuck in the airport f …",
+                "summary_available": true,
+                "lexical_score": 0.6909090909090909,
+                "semantic_score": 0,
+                "combined_score": 0.6909090909090909
+              },
+              {
+                "fragment_handle": "fragment-476ba6a031140be2812898f4",
+                "conversation_id": "session-000035",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… good restaurants in the Haight-Ashbury neighborhood. By the way, I've been to SF before, exactly two months ago, for my best friend's wedding - it was a 5-day trip and I had an amazing time. assistant: San Francisco is an amazing city! I'm happy to help you with restaurant recommendations in the Haight-Ashbury neighborhood. Before we dive into that, congratu …",
+                "summary_available": true,
+                "lexical_score": 0.8454545454545455,
+                "semantic_score": 0.4971096734295565,
+                "combined_score": 0.6538648658408015
+              },
+              {
+                "fragment_handle": "fragment-d95c8f69e33f29bc71cfc03c",
+                "conversation_id": "session-000013",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… acebook groups or online forums where people share recommendations for family-friendly restaurants and cafes. You can also check out Instagram accounts or blogs that focus on food and travel in the area. 3. **Ask locals**: When you arrive at the beach house, ask the owners or neighbors for recommendations. They might have some insider knowledge on the best s …",
+                "summary_available": true,
+                "lexical_score": 0.5727272727272726,
+                "semantic_score": 0,
+                "combined_score": 0.5727272727272726
+              },
+              {
+                "fragment_handle": "fragment-9297220a912e0579065cc4f5",
+                "conversation_id": "session-000046",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… sold rooms, which can be a great way to score a discount. 10. **Travel forums and communities**: Websites like **Reddit's r/travel** and **TripAdvisor forums** can provide valuable insights and tips from fellow travelers who have visited Waikiki. To increase your chances of finding the best deals, consider the following: * Be flexible with your travel dates, …",
+                "summary_available": true,
+                "lexical_score": 0.6909090909090909,
+                "semantic_score": 0.34518211635292334,
+                "combined_score": 0.5007592549031987
+              },
+              {
+                "fragment_handle": "fragment-7d1cee25278fc8aaa941c8e9",
+                "conversation_id": "session-000010",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… s to handle any messes or spills. Remember, every baby is different, so try out a few of these ideas and see what works best for your little one. With some creativity and planning, you can create a fun and enjoyable road trip experience for your baby! user: I'll definitely try out some of these ideas. By the way, I was thinking of inviting my sister to join …",
+                "summary_available": true,
+                "lexical_score": 0.5863636363636363,
+                "semantic_score": 0.4158327858630759,
+                "combined_score": 0.4925716685883281
+              },
+              {
+                "fragment_handle": "fragment-c60272e316b8eed666218391",
+                "conversation_id": "session-000011",
+                "start_sequence": 0,
+                "end_sequence": 2,
+                "summary": "assistant: *This chat conversation is shared from [**TypingMind.com**](https://typingmind.com)* user: Hello assistant: Hello! How can I assist you today?",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.4895133235350329,
+                "combined_score": 0.4895133235350329
+              },
+              {
+                "fragment_handle": "fragment-ee98e391c31141e1be3be94c",
+                "conversation_id": "session-000029",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ums, though! 1. Check the museum's website: Most museums have a website that lists their current and upcoming exhibitions, as well as events and programs. You can usually find this information under sections like \"Exhibitions,\" \"Events,\" or \"Calendar.\" 2. Sign up for newsletters: Many museums offer newsletters that provide updates on new exhibitions, events, …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.3755747405022259,
+                "combined_score": 0.3755747405022259
+              },
+              {
+                "fragment_handle": "fragment-ae9920171f77aa3975dc69cd",
+                "conversation_id": "session-000025",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ddress book section. 3. **Update your contacts' email addresses**: Go through your contacts and update their email addresses to your new email address. You can do this manually or use a bulk update feature if available. Some additional tips: * Take your time and work through your subscriptions and contacts gradually to avoid missing any important updates. * …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.34287318252273663,
+                "combined_score": 0.34287318252273663
+              },
+              {
+                "fragment_handle": "fragment-d2dcc05f520c40aa37a40047",
+                "conversation_id": "session-000038",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "user: I'm planning a trip to Seattle next month and I'm trying to pack smart. Can you recommend any must-have travel accessories that I shouldn't forget? By the way, speaking of packing smart, having snacks on hand was a lifesaver on my flight to San Francisco today - I got stuck with a delayed flight and was stuck in the airport for hours. assistant: Seattl …",
+                "summary_available": true,
+                "lexical_score": 0.6840909090909091,
+                "semantic_score": 0,
+                "combined_score": 0.6840909090909091
+              }
+            ],
+            "source_required": true,
+            "note": "Summaries and scores are navigational only; call memory_read for authoritative source turns before relying on details."
+          },
+          "elapsed_ms": 1858
+        },
+        {
+          "index": 10,
+          "id": "call_21e78ec8ad9c41f5a7f8e232",
+          "name": "memory_search",
+          "arguments": {
+            "query": "Airbnb reservation booked date December February"
+          },
+          "result": {
+            "results": [
+              {
+                "fragment_handle": "fragment-c60272e316b8eed666218391",
+                "conversation_id": "session-000011",
+                "start_sequence": 0,
+                "end_sequence": 2,
+                "summary": "assistant: *This chat conversation is shared from [**TypingMind.com**](https://typingmind.com)* user: Hello assistant: Hello! How can I assist you today?",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.45392439655242345,
+                "combined_score": 0.45392439655242345
+              },
+              {
+                "fragment_handle": "fragment-9297220a912e0579065cc4f5",
+                "conversation_id": "session-000046",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ted Waikiki. To increase your chances of finding the best deals, consider the following: * Be flexible with your travel dates, as prices may vary depending on the day of the week and time of year. * Look for hotels that offer free breakfast, as this can save you around $20-30 per person per day. * Check if the hotel has any package deals or promotions that i …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.36744953957318244,
+                "combined_score": 0.36744953957318244
+              },
+              {
+                "fragment_handle": "fragment-39605a564c6be49bf7339d32",
+                "conversation_id": "session-000025",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… -entering the driver's license number slowly and carefully to ensure you haven't made a mistake. 3. **System delay or update**: Since you updated your driver's license on February 10th, it's possible that the website's system hasn't yet been updated to reflect the new information. You can try contacting the website's customer support to see if there's a dela …",
+                "summary_available": true,
+                "lexical_score": 0.3833333333333333,
+                "semantic_score": 0.3382152217432157,
+                "combined_score": 0.3585183719587687
+              },
+              {
+                "fragment_handle": "fragment-ee98e391c31141e1be3be94c",
+                "conversation_id": "session-000029",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… raphy\" exhibition at the Photography Museum last weekend, I spent about 2 hours there on March 14th, but this is not in February. assistant: I'm happy to help you with that! However, I'm a large language model, I don't have real-time access to current exhibitions or events. I can provide you with some general tips on how to find out about exhibitions and eve …",
+                "summary_available": true,
+                "lexical_score": 0.3208333333333333,
+                "semantic_score": 0.33552722227467796,
+                "combined_score": 0.3289149722510729
+              },
+              {
+                "fragment_handle": "fragment-7d1cee25278fc8aaa941c8e9",
+                "conversation_id": "session-000010",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ion Rentals by Owner)**: One of the most popular vacation rental websites, with over 2 million listings worldwide. 2. **Airbnb**: While not exclusively focused on beach houses, Airbnb has a vast selection of beachfront properties and apartments. 3. **HomeAway**: Similar to VRBO, HomeAway offers a wide range of vacation rentals, including beach houses, condos …",
+                "summary_available": true,
+                "lexical_score": 0.16666666666666666,
+                "semantic_score": 0.44216085314800463,
+                "combined_score": 0.31818846923140254
+              },
+              {
+                "fragment_handle": "fragment-bb8fe22b2feb7de36dfe663e",
+                "conversation_id": "session-000026",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "user: I'll definitely check out those options. Can you also help me with transportation from the airport to my Airbnb in the city? I don't plan on renting a car. assistant: San Francisco has a well-connected airport and a comprehensive public transportation system, making it easy to get to your Airbnb without a car. Here are some options to consider: 1. **BA …",
+                "summary_available": true,
+                "lexical_score": 0.19166666666666665,
+                "semantic_score": 0.41160656362544734,
+                "combined_score": 0.31263360999399603
+              },
+              {
+                "fragment_handle": "fragment-fb0589b7b1f8340f4979a354",
+                "conversation_id": "session-000035",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… that might be helpful: **Camping Gear:** 1. **Tent:** Look for a waterproof, sturdy, and spacious tent that can accommodate your family comfortably. Consider a tent with a rain fly, good ventilation, and easy setup. 2. **Sleeping Bag and Pad:** Invest in a good-quality sleeping bag and pad for a comfortable night's sleep. Consider the temperature rating and …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.31014516026916905,
+                "combined_score": 0.31014516026916905
+              },
+              {
+                "fragment_handle": "fragment-ab2e7157cac336371b16c848",
+                "conversation_id": "session-000009",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… into the above categories. **Share Your Data** Please provide me with the following information for each transaction: * Date * Category * Description (e.g., \"Dinner at restaurant\" or \"Groceries at supermarket\") * Amount You can share this information in a format that's comfortable for you, such as: * A list of transactions with the above details * A screensh …",
+                "summary_available": true,
+                "lexical_score": 0.17916666666666667,
+                "semantic_score": 0,
+                "combined_score": 0.17916666666666667
+              },
+              {
+                "fragment_handle": "fragment-ae9920171f77aa3975dc69cd",
+                "conversation_id": "session-000025",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "user: I'm trying to update my online accounts and I'm having trouble changing my name on a particular website. It's asking for my driver's license information, and I just changed my name on it on February 10th, so I want to make sure I enter everything correctly. Can you walk me through the process of updating my name on this website? assistant: I'd be happy …",
+                "summary_available": true,
+                "lexical_score": 0.3833333333333333,
+                "semantic_score": 0.31491512690602286,
+                "combined_score": 0.3457033197983126
+              },
+              {
+                "fragment_handle": "fragment-74541fe4cd52b248b2224a85",
+                "conversation_id": "session-000032",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… Trello, or Asana to create a calendar that outlines: * Post type (e.g., Facebook, Twitter, Instagram, LinkedIn) * Post date and time * Content theme and topic * Keyword or hashtag * Visual assets (images, videos, graphics) * Links or attachments (if applicable) **4. Schedule Your Posts**: Use social media scheduling tools like: * Hootsuite * Buffer * Sprout …",
+                "summary_available": true,
+                "lexical_score": 0.16666666666666666,
+                "semantic_score": 0,
+                "combined_score": 0.16666666666666666
+              }
+            ],
+            "source_required": true,
+            "note": "Summaries and scores are navigational only; call memory_read for authoritative source turns before relying on details."
+          },
+          "elapsed_ms": 3989
+        },
+        {
+          "index": 11,
+          "id": "call_35defa29884a40648af587bf",
+          "name": "memory_search",
+          "arguments": {
+            "query": "5-day trip San Francisco wedding March"
+          },
+          "result": {
+            "results": [
+              {
+                "fragment_handle": "fragment-d2dcc05f520c40aa37a40047",
+                "conversation_id": "session-000038",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… 't forget? By the way, speaking of packing smart, having snacks on hand was a lifesaver on my flight to San Francisco today - I got stuck with a delayed flight and was stuck in the airport for hours. assistant: Seattle is a great destination! I'm happy to help you pack smart for your trip. Firstly, congratulations on thinking ahead and packing snacks for you …",
+                "summary_available": true,
+                "lexical_score": 0.7464285714285714,
+                "semantic_score": 0,
+                "combined_score": 0.7464285714285714
+              },
+              {
+                "fragment_handle": "fragment-bb8fe22b2feb7de36dfe663e",
+                "conversation_id": "session-000026",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… I'm attending a wedding, I'm also thinking of getting a nice gift for the couple. Do you have any ideas for a unique or San Francisco-specific gift that they might appreciate? assistant: What a thoughtful gesture! A unique and San Francisco-specific gift will surely make your present stand out. Here are some ideas: 1. **Personalized Cable Car Bell**: A class …",
+                "summary_available": true,
+                "lexical_score": 0.8785714285714286,
+                "semantic_score": 0.6077545091680111,
+                "combined_score": 0.729622122899549
+              },
+              {
+                "fragment_handle": "fragment-fb0589b7b1f8340f4979a354",
+                "conversation_id": "session-000035",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… ft stores. That's a great idea! I'll definitely keep that in mind. By the way, speaking of road trips, I took a short 3-day road trip to the nearby mountains with my family a week after returning from San Francisco. We drove for about 4 hours to reach the campsite, where we pitched our tent and spent the evening roasting marshmallows and telling ghost storie …",
+                "summary_available": true,
+                "lexical_score": 0.8785714285714286,
+                "semantic_score": 0.5482379470186031,
+                "combined_score": 0.6968880137173745
+              },
+              {
+                "fragment_handle": "fragment-33dc233c3799e7ff8d452343",
+                "conversation_id": "session-000015",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "user: Could you share some tips and tricks for preparing for a multi-day backpacking trip in the mountains? assistant: As an AI language model, I don't have personal experience or emotions, but I can offer some tips for preparing for a multi-day backpacking trip in the mountains. 1. Plan and research: Plan out your route, check the weather forecast, and rese …",
+                "summary_available": true,
+                "lexical_score": 0.4928571428571428,
+                "semantic_score": 0,
+                "combined_score": 0.4928571428571428
+              },
+              {
+                "fragment_handle": "fragment-9297220a912e0579065cc4f5",
+                "conversation_id": "session-000046",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "user: I'm planning a family trip to Hawaii in June and I'm trying to finalize our accommodation options. I've been looking at hotels in Waikiki, but I was wondering if you could recommend any good travel websites or resources to help me find the best deals? By the way, I recently got back from a solo trip to New York City in early March, and I had a great ex …",
+                "summary_available": true,
+                "lexical_score": 0.6357142857142857,
+                "semantic_score": 0.3643899065656025,
+                "combined_score": 0.48648587718250996
+              },
+              {
+                "fragment_handle": "fragment-c60272e316b8eed666218391",
+                "conversation_id": "session-000011",
+                "start_sequence": 0,
+                "end_sequence": 2,
+                "summary": "assistant: *This chat conversation is shared from [**TypingMind.com**](https://typingmind.com)* user: Hello assistant: Hello! How can I assist you today?",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.4582938059568677,
+                "combined_score": 0.4582938059568677
+              },
+              {
+                "fragment_handle": "fragment-29df6bcd9a58d0f928f5c237",
+                "conversation_id": "session-000012",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… local artist, Rachel Lee, featuring interactive light sculptures that respond to sound and movement. (March 12 - April 15) * Workshop: \"Introduction to Interactive Light Art\" - a 3-day workshop on March 19-21, covering the basics of interactive light art, including sensor integration and programming. 2. **Electro-Mechanical Arts Studio**: * Upcoming Event: \" …",
+                "summary_available": true,
+                "lexical_score": 0.44999999999999996,
+                "semantic_score": 0,
+                "combined_score": 0.44999999999999996
+              },
+              {
+                "fragment_handle": "fragment-7d1cee25278fc8aaa941c8e9",
+                "conversation_id": "session-000010",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… r: I think I'll invite my sister to join us on the beach trip. We've made up since our argument three weeks ago on a Sunday morning, and I think this trip will be a great opportunity for us to spend quality time together. assistant: That's great to hear! It's wonderful that you and your sister have made up and are looking to strengthen your bond. A beach tri …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.4042749709404521,
+                "combined_score": 0.4042749709404521
+              },
+              {
+                "fragment_handle": "fragment-ee98e391c31141e1be3be94c",
+                "conversation_id": "session-000029",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ally enjoyed the \"Street Photography\" exhibition at the Photography Museum last weekend, I spent about 2 hours there on March 14th, but this is not in February. assistant: I'm happy to help you with that! However, I'm a large language model, I don't have real-time access to current exhibitions or events. I can provide you with some general tips on how to fin …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.37559353715418736,
+                "combined_score": 0.37559353715418736
+              },
+              {
+                "fragment_handle": "fragment-6de164aecfc0e60b6e7126e9",
+                "conversation_id": "session-000033",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… and was wondering if you could recommend some tips on how to efficiently pack my new camera bag, the Lowepro ProTactic 450 AW. By the way, I recently ordered a new Manfrotto BeFree tripod online on February 1st, and I'm excited to try it out with my new camera lens, the Canon EF 24-70mm f/2.8L II USM. assistant: Congratulations on your new gear! I'd be happy …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.372625263918739,
+                "combined_score": 0.372625263918739
+              }
+            ],
+            "source_required": true,
+            "note": "Summaries and scores are navigational only; call memory_read for authoritative source turns before relying on details."
+          },
+          "elapsed_ms": 1469
+        },
+        {
+          "index": 12,
+          "id": "call_12a0917904344b2cbcf994d6",
+          "name": "memory_search",
+          "arguments": {
+            "query": "wedding was months ago trip Haight-Ashbury Airbnb stayed"
+          },
+          "result": {
+            "results": [
+              {
+                "fragment_handle": "fragment-4a5fa18899f795fcc397b6d0",
+                "conversation_id": "session-000026",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "user: I'm planning a trip to San Francisco and was wondering if you could recommend some good neighborhoods to stay in. By the way, I've had a great experience with Airbnb in the past, like when I stayed in Haight-Ashbury for my best friend's wedding and had to book three months in advance. assistant: San Francisco is an amazing city! I'd be happy to help yo …",
+                "summary_available": true,
+                "lexical_score": 0.9055555555555556,
+                "semantic_score": 0.6424218856727496,
+                "combined_score": 0.7608320371200123
+              },
+              {
+                "fragment_handle": "fragment-476ba6a031140be2812898f4",
+                "conversation_id": "session-000035",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… ts in the Haight-Ashbury neighborhood. By the way, I've been to SF before, exactly two months ago, for my best friend's wedding - it was a 5-day trip and I had an amazing time. assistant: San Francisco is an amazing city! I'm happy to help you with restaurant recommendations in the Haight-Ashbury neighborhood. Before we dive into that, congratulations to you …",
+                "summary_available": true,
+                "lexical_score": 0.8111111111111111,
+                "semantic_score": 0.5971633626700424,
+                "combined_score": 0.6934398494685234
+              },
+              {
+                "fragment_handle": "fragment-7d1cee25278fc8aaa941c8e9",
+                "conversation_id": "session-000010",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… fun and enjoyable road trip experience for your baby! user: I'll definitely try out some of these ideas. By the way, I was thinking of inviting my sister to join us on the beach trip. We had a bit of a rough patch a few weeks ago, but we've since made up. Do you think it's a good idea to invite her, or should I wait until we're more settled? assistant: Reco …",
+                "summary_available": true,
+                "lexical_score": 0.5638888888888889,
+                "semantic_score": 0.4094510130765043,
+                "combined_score": 0.4789480571920774
+              },
+              {
+                "fragment_handle": "fragment-c60272e316b8eed666218391",
+                "conversation_id": "session-000011",
+                "start_sequence": 0,
+                "end_sequence": 2,
+                "summary": "assistant: *This chat conversation is shared from [**TypingMind.com**](https://typingmind.com)* user: Hello assistant: Hello! How can I assist you today?",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.45186604832147714,
+                "combined_score": 0.45186604832147714
+              },
+              {
+                "fragment_handle": "fragment-5c42dccf5a834ea19089e57e",
+                "conversation_id": "session-000038",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… nics around was a real hassle. I'm definitely going to be more mindful of what I pack for Seattle. Speaking of which, I was thinking of packing some snacks for the trip. Do you have any recommendations for non-perishable snacks that are easy to pack and won't make a mess? assistant: Chicago is an amazing city! Millennium Park is definitely a highlight, and y …",
+                "summary_available": true,
+                "lexical_score": 0.3833333333333333,
+                "semantic_score": 0,
+                "combined_score": 0.3833333333333333
+              },
+              {
+                "fragment_handle": "fragment-ee98e391c31141e1be3be94c",
+                "conversation_id": "session-000029",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… hotography exhibitions and events. Do you know of any upcoming events or exhibitions that are happening in the next few months? assistant: I'm glad you're excited about street photography! I don't have real-time access to current events or exhibitions, but I can suggest some ways for you to find out about upcoming street photography events and exhibitions: 1 …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.3739332066089438,
+                "combined_score": 0.3739332066089438
+              },
+              {
+                "fragment_handle": "fragment-9297220a912e0579065cc4f5",
+                "conversation_id": "session-000046",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… nto hotels that offer rooms with separate living areas, especially since we'll have our kids with us. I remember when I was in New York City in early March, I stayed at a hotel in Midtown that had a small living area, and it was really convenient for me to relax and catch up on some work. assistant: That's a great point! Having a separate living area can be …",
+                "summary_available": true,
+                "lexical_score": 0.35833333333333334,
+                "semantic_score": 0.38084036533095134,
+                "combined_score": 0.3707122009320233
+              },
+              {
+                "fragment_handle": "fragment-ab2e7157cac336371b16c848",
+                "conversation_id": "session-000009",
+                "start_sequence": 0,
+                "end_sequence": 7,
+                "summary": "… g a lot of shopping lately, but I tried to take advantage of sales and discounts. I got an email from H\u0026M about 3 weeks ago that kicked off my shopping spree. assistant: Let's dive into your spending data. Please go ahead and share the details of your transactions, and I'll help you categorize and analyze them. You mentioned you've been doing a lot of shoppi …",
+                "summary_available": true,
+                "lexical_score": 0,
+                "semantic_score": 0.3696806687914971,
+                "combined_score": 0.3696806687914971
+              },
+              {
+                "fragment_handle": "fragment-7e36c23a9bc67bc0a2376acc",
+                "conversation_id": "session-000040",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "user: I was thinking of rearranging my bookshelf in my living room again, but I realized I just did it not too long ago. Do you have any suggestions on how often I should reorganize or redecorate a room? assistant: The eternal struggle of the serial redecorator! It's great that you're enthusiastic about keeping your space fresh and exciting, but it's also im …",
+                "summary_available": true,
+                "lexical_score": 0.35,
+                "semantic_score": 0,
+                "combined_score": 0.35
+              },
+              {
+                "fragment_handle": "fragment-bb8fe22b2feb7de36dfe663e",
+                "conversation_id": "session-000026",
+                "start_sequence": 4,
+                "end_sequence": 11,
+                "summary": "… ansportation recommendations or tips for getting to their location. They might have some insider knowledge to make your trip smoother! user: I'll definitely look into those options. Since I'm staying in Haight-Ashbury, I'll probably take BART and then a short taxi ride to my Airbnb. Do you know if there are any good restaurants or cafes in Haight-Ashbury tha …",
+                "summary_available": true,
+                "lexical_score": 0.6055555555555555,
+                "semantic_score": 0.6255025420691351,
+                "combined_score": 0.6165263981380243
+              }
+            ],
+            "source_required": true,
+            "note": "Summaries and scores are navigational only; call memory_read for authoritative source turns before relying on details."
+          },
+          "elapsed_ms": 1291
+        }
+      ],
+      "elapsed_ms": 73422
+    }
+  ],
+  "tool_call_count": 1,
+  "usage": {
+    "prompt_tokens": 1015,
+    "completion_tokens": 112,
+    "total_tokens": 1127
+  },
+  "started_at": "2026-08-08T18:49:30.9659344Z",
+  "completed_at": "2026-08-08T18:50:51.1982211Z",
+  "elapsed_ms": 80232,
+  "status": "completed"
+}
