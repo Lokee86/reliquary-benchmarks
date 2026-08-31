@@ -81,14 +81,10 @@ ARCHIVE_SEARCH = {
     "type": "function",
     "function": {
         "name": "archive_search",
-        "description": "Search raw historical source material within a Reliquary whose Memory provenance has already been expanded during this task. Use when the retrieved Memory and its source evidence do not contain the required information.",
+        "description": "Search raw historical source material across the currently open Reliquary scopes. Use as a fallback when Memory retrieval does not expose the required source facts, or when exact historical wording is useful.",
         "parameters": {
             "type": "object",
             "properties": {
-                "owner_id": {
-                    "type": "string",
-                    "description": "Reliquary owner ID whose Memory provenance was expanded earlier in this task.",
-                },
                 "query": {
                     "type": "string",
                     "description": "Focused lexical query over historical source fragments, at most 512 UTF-8 bytes.",
@@ -97,10 +93,10 @@ ARCHIVE_SEARCH = {
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 10,
-                    "description": "Maximum matching source fragments returned. Use 5 normally.",
+                    "description": "Maximum matching source fragments returned per owner. Use 5 normally.",
                 },
             },
-            "required": ["owner_id", "query", "limit"],
+            "required": ["query", "limit"],
             "additionalProperties": False,
         },
     },
@@ -131,14 +127,12 @@ ECHO_READ = {
 }
 
 
-def history_tools(compacted=False, provenance=False, archive=False, echo=False):
-    tools = [MEMORY_SEARCH]
+def history_tools(compacted=False, provenance=False, echo=False):
+    tools = [MEMORY_SEARCH, ARCHIVE_SEARCH]
     if compacted:
         tools.append(LIVE_TRANSCRIPT_SEARCH)
     if provenance:
         tools.append(MEMORY_PROVENANCE)
-    if archive:
-        tools.append(ARCHIVE_SEARCH)
     if echo:
         tools.append(ECHO_READ)
     return tools

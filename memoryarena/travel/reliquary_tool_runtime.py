@@ -8,14 +8,12 @@ from reliquary_tool_schemas import history_tools
 class ReliquaryToolAccess:
     compacted: bool = False
     provenance_refs: set = field(default_factory=set)
-    archive_owner_ids: set = field(default_factory=set)
     echo_source_refs: set = field(default_factory=set)
 
     def schemas(self):
         return history_tools(
             compacted=self.compacted,
             provenance=bool(self.provenance_refs),
-            archive=bool(self.archive_owner_ids),
             echo=bool(self.echo_source_refs),
         )
 
@@ -63,22 +61,14 @@ class ReliquaryToolRuntime:
         result = self.adapter.memory_provenance(args["memory_id"])
         if result.get("ownerId") != args["owner_id"]:
             raise ValueError("memory provenance owner does not match requested Reliquary")
-        if result.get("hasEvidence"):
-            self.access.archive_owner_ids.add(args["owner_id"])
         self._add_echo_refs(result.get("echoRefs", []))
         return _json(result)
 
     def _archive_search(self, args):
-        owner_id = args["owner_id"]
-        if owner_id not in self.access.archive_owner_ids:
-            raise ValueError(
-                "archive_search is only available for a Reliquary whose Memory provenance was expanded in this task"
-            )
-        result = self.adapter.archive_search(args["query"], args.get("limit", 5))
-        if result.get("ownerId") != owner_id:
-            raise ValueError("archive search owner does not match requested Reliquary")
+        owner = self.adapter.archive_search(args["query"], args.get("limit", 5))
+        result = {"owners": [owner]}
         self._add_echo_refs(
-            item["echoRef"] for item in result.get("items", []) if item.get("echoRef")
+            item["echoRef"] for item in owner.get("items", []) if item.get("echoRef")
         )
         return _json(result)
 

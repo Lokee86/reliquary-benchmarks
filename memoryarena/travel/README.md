@@ -40,7 +40,7 @@ For each subsequent traveller:
 3. Expose the same model-facing history tool surface and progressive unlock rules as Warlock, implemented directly over Reliquary:
    - `memory_search` is available at session start. Use the configured embedding route, then query owner-local REL and attached-PHY retrieval lanes separately with `ReliquaryRuntimeHost::retrieve_reliquary_memories` and `retrieve_phylactery_memories`, matching Warlock's grouped-by-owner semantics.
    - `memory_provenance` is unavailable initially and unlocks only after `memory_search` returns an eligible REL Memory. It may read only Memories returned by `memory_search` during the current traveller task. PHY Memories do not unlock provenance, matching Warlock.
-   - `archive_search` is unavailable initially and unlocks only for a Reliquary owner after `memory_provenance` expands source evidence for that owner.
+   - `archive_search` is available from the first model round as a raw-evidence fallback and searches all open Reliquaries.
    - `echo_read` is unavailable initially and unlocks only for exact source fragments returned by provenance, archive search, or live transcript search that expose Echo evidence.
    - `live_transcript_search` is exposed only if the current traveller conversation has entered the same compacted state that causes Warlock to expose it; otherwise it remains unavailable.
    - Current-context assembly, retained Echo evidence rendering, token estimation, branch-scoped checkpoint application, and compaction planning must use the shared `warlock-context` crate at `warlock-v2/crates/warlock-context`; the benchmark must not copy or approximate that policy.
