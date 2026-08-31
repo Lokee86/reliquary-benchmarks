@@ -43,11 +43,12 @@ For each subsequent traveller:
    - `archive_search` is unavailable initially and unlocks only for a Reliquary owner after `memory_provenance` expands source evidence for that owner.
    - `echo_read` is unavailable initially and unlocks only for exact source fragments returned by provenance, archive search, or live transcript search that expose Echo evidence.
    - `live_transcript_search` is exposed only if the current traveller conversation has entered the same compacted state that causes Warlock to expose it; otherwise it remains unavailable.
+   - Current-context assembly, retained Echo evidence rendering, token estimation, branch-scoped checkpoint application, and compaction planning must use the shared `warlock-context` crate at `warlock-v2/crates/warlock-context`; the benchmark must not copy or approximate that policy.
    - Tool names, descriptions, JSON schemas, limits, per-task access guards, and progressive unlock behavior should be copied from Warlock's current `chat_tool_definitions.rs` / `chat_tool_runtime.rs`, not approximated by the benchmark adapter.
 4. Do **not** call MemoryArena `memory.wrap_user_prompt()` or otherwise retrieve memory before model inference.
 5. Persist the complete session/tool trace through `ReliquaryRuntimeHost` interaction APIs (`open_session`, message append/completion, Echo events as applicable).
 6. At the traveller boundary, explicitly finalize the current live Episode with `ReliquaryRuntimeHost::finalize_explicit_session`, producing `EpisodeBoundary::Explicit` and ImmediateLive Insomnia work. Wait for the chosen Insomnia/Dream/vector quiescence point before starting the next traveller session. `close_session()` also finalizes any remaining non-empty tail explicitly, but the benchmark should call the explicit trigger deliberately so the boundary is observable and attributable.
-7. Preserve evaluator-visible plan output exactly as MemoryArena expects.
+7. Require the traveller plan to terminate through a strict `submit_travel_plan` tool call. Validate that schema, then deterministically render/serialize it into MemoryArena's evaluator-visible plan structure; do not accept free-form assistant text as the terminal plan.
 
 The model must decide whether historical state is relevant, formulate the query, inspect returned memory, and expand evidence as needed. MemoryArena travel tools are additive domain tools; they must not change or replace the Warlock-equivalent Reliquary history-tool surface.
 
@@ -88,4 +89,10 @@ Also record Reliquary diagnostics separately:
 - Travel-only Python environment: present in upstream clone `.venv`.
 - Task ID 1: frozen locally.
 - Tool smoke test: passed against full database; seeded flight `F3573659` and Rockford restaurant/accommodation searches resolve correctly.
-- Native Reliquary adapter: next implementation step.
+- Benchmark-only Reliquary process bridge: implemented under `reliquary-bridge/`; JSONL stdin/stdout, no ABI/FFI/DLL.
+- Python bridge adapter: implemented as `reliquary_adapter.py`.
+- Native background quiescence status: implemented in `ReliquaryRuntimeHost::background_status()` for Insomnia + REL/PHY vector + Dream backlog.
+- Existing MemoryArena Python agent adapted through `reliquary_travel_agent.py`; upstream TravelPlanner tools/databases and evaluator remain unchanged.
+- Warlock-equivalent dynamic history-tool access is enforced by `reliquary_tool_runtime.py`; there is no pre-inference memory injection.
+- Final plans are forced through strict `submit_travel_plan`, validated, and passed to the published evaluator as structured day objects.
+- `run_reliquary.py` is the task runner. It defaults to `openai/gpt-5-mini` through OpenRouter when `OPENROUTER_API_KEY` is set and uses the supplied Reliquary config for Insomnia/Dream/embedding routes.
