@@ -1,6 +1,6 @@
-# Continuity Benchmarks
+# Reliquary Benchmarks
 
-Independent benchmark records for Continuity, separated from the proprietary Continuity implementation.
+Independent benchmark records and reproducibility artifacts for Reliquary, including archived Continuity benchmark conditions. Proprietary implementation packages are not included.
 
 ## LongMemEval V1 headline
 
@@ -27,6 +27,16 @@ The first full Reliquary v2 agentic LoCoMo condition completed on 2026-08-25. Ox
 
 `locomo/RESULTS.md` records the full scorecard, integrity repairs, harness changes, mechanical failures, and interpretation. This run is an internal diagnostic baseline rather than a publication-clean homogeneous run because several mechanical recovery paths were fixed during execution and only unresolved cases were subsequently rerun.
 
+## BEAM 100k run
+
+Completed on 2026-12-04: **64.8031% official score** across 400 questions, with 400 answers and 400 official rubric judgments across 20 RELs.
+
+- Context agent: Sol 6.1, with Luna 5.6 fallback enabled.
+- Answer and rubric judge: Luna 5.6.
+- Low reasoning; two workers.
+- Official scorer commit: b2da22eac88bb0874c64665f13457eb99835774a.
+
+The [BEAM run record](beam/RESULTS-100K-2026-12-04.md) contains the score breakdown and answer/judge token accounting. The [Reliquary acceptance record](https://github.com/Lokee86/Reliquary/blob/main/docs/acceptance/beam-100k-2026-12-04.md) records the same result.
 ## Storage comparison headline
 
 A 107.15 MiB CVA containing 63,935 turns and 12,073 float16 embeddings occupied **780.75 MiB in SQLite** and **406.79 MiB in PostgreSQL**. SQLite was 7.29x the CVA size; PostgreSQL was 3.80x.
