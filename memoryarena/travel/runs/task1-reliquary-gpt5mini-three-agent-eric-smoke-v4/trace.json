@@ -1,0 +1,255 @@
+{
+  "metadata": {
+    "model": "openai/gpt-5-mini",
+    "reliquary": {
+      "conversations": [],
+      "phyOwnerId": "phy-7cb794df-bebd-4bbe-bf6d-ab1d877c4bd4",
+      "phyPath": "C:\\!bin\\workspace\\continuity-benchmarks\\memoryarena\\travel\\runs\\task1-reliquary-gpt5mini-three-agent-eric-smoke-v4\\task-1.phy",
+      "relOwnerId": "proj-02c91473-5342-40de-b8e7-730213478a81",
+      "relPath": "C:\\!bin\\workspace\\continuity-benchmarks\\memoryarena\\travel\\runs\\task1-reliquary-gpt5mini-three-agent-eric-smoke-v4\\task-1.prj.rel",
+      "resumed": false,
+      "finalBackgroundStatus": {
+        "insomnia": {
+          "attempts": 2,
+          "complete": 2,
+          "failed": 0,
+          "pending": 0,
+          "processing": 0,
+          "terminal": 0,
+          "total": 2
+        },
+        "phylactery": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        },
+        "quiescent": true,
+        "reliquary": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        }
+      }
+    },
+    "task_id": 1,
+    "forced_plan_tool": true,
+    "execute_preflight": false,
+    "context_task_separation": true,
+    "context_agent": true,
+    "bounded_query_agent": true,
+    "task_agent_memory_tools": false,
+    "phase_gated_context_search": false,
+    "same_context_handoff": false,
+    "retrieval_workers": false,
+    "search_reopen_enabled": false,
+    "pre_inference_memory_injection": false,
+    "reasoning_effort": "medium",
+    "resumed": false
+  },
+  "travellers": [
+    {
+      "person_idx": 1,
+      "name": "Eric",
+      "query": "I am Eric.\nI'm joining Jennifer for this trip.\nFor breakfast on the second day, I'm looking for a restaurant serving Desserts and Bakery food, with prices around $67.6â€“$80.4 per person.\n\nFor dinner on the second day, I want a Mexican restaurant costing about $70.3â€“$81.7 per person.\n\nOn the third day, I'd like lunch at a place priced around $67.8â€“$76.2 per person, with a rating between 4.6 and 5.2.\n\nFor dinner on the third day, I'm seeking a spot serving Desserts and French food, costing approximately $22.3â€“$41.7 per person.",
+      "final_plan": "=== Eric's Plan ===\nDay 1:\nCurrent City: from New York to Miami\nTransportation: Flight Number: AA123, from New York to Miami, Departure Time: 08:00, Arrival Time: 11:15\nBreakfast: Balthazar, New York\nAttraction: Vizcaya Museum and Gardens, Miami;South Beach, Miami\nLunch: Versailles, Miami\nDinner: Joe's Stone Crab, Miami\nAccommodation: Fontainebleau Miami Beach, Miami\n\nDay 2:\nCurrent City: Miami\nTransportation: -\nBreakfast: Zak the Baker, Miami\nAttraction: Wynwood Walls, Miami;Miami Design District, Miami\nLunch: Yardbird Southern Table & Bar, Miami\nDinner: Cantina La 20, Miami\nAccommodation: Fontainebleau Miami Beach, Miami\n\nDay 3:\nCurrent City: from Miami to New York\nTransportation: Flight Number: AA456, from Miami to New York, Departure Time: 17:00, Arrival Time: 20:15\nBreakfast: Big Pink, Miami\nAttraction: Metropolitan Museum of Art, New York\nLunch: Le Bernardin, New York\nDinner: La Maison du Chocolat, New York\nAccommodation: -",
+      "structured_plan": [
+        {
+          "day": 1,
+          "current_city": "from New York to Miami",
+          "transportation": "Flight Number: AA123, from New York to Miami, Departure Time: 08:00, Arrival Time: 11:15",
+          "breakfast": "Balthazar, New York",
+          "attraction": "Vizcaya Museum and Gardens, Miami;South Beach, Miami",
+          "lunch": "Versailles, Miami",
+          "dinner": "Joe's Stone Crab, Miami",
+          "accommodation": "Fontainebleau Miami Beach, Miami"
+        },
+        {
+          "day": 2,
+          "current_city": "Miami",
+          "transportation": "-",
+          "breakfast": "Zak the Baker, Miami",
+          "attraction": "Wynwood Walls, Miami;Miami Design District, Miami",
+          "lunch": "Yardbird Southern Table & Bar, Miami",
+          "dinner": "Cantina La 20, Miami",
+          "accommodation": "Fontainebleau Miami Beach, Miami"
+        },
+        {
+          "day": 3,
+          "current_city": "from Miami to New York",
+          "transportation": "Flight Number: AA456, from Miami to New York, Departure Time: 17:00, Arrival Time: 20:15",
+          "breakfast": "Big Pink, Miami",
+          "attraction": "Metropolitan Museum of Art, New York",
+          "lunch": "Le Bernardin, New York",
+          "dinner": "La Maison du Chocolat, New York",
+          "accommodation": "-"
+        }
+      ],
+      "context_search": {
+        "architecture": "context-agent/query-agent/task-agent",
+        "context_agent_steps": 2,
+        "memory_queries": 1,
+        "query_retrieval_calls": 1,
+        "forced_query_returns": 0,
+        "forced_context_return": false,
+        "context_package": "No stored finalized itinerary for Jennifer was found in memory. The only recovered memory entry was a fact recording the user's name as \"Jennifer.\" Therefore Jennifer's complete finalized itinerary (route, dates, flights/transportation, accommodations, attractions, and meals) could not be recovered.",
+        "unresolved": [
+          "Jennifer's complete finalized itinerary: route, dates, flights/transportation, accommodations, attractions, and meals"
+        ],
+        "queries": [
+          {
+            "question": "What is Jennifer's complete finalized itinerary that Eric is joining for this trip? Include route, dates, flights/transportation, accommodations, attractions, and meals (full details).",
+            "resolved": false,
+            "answer": "I could not find any stored memory containing Jennifer's finalized itinerary or any details about Eric joining the trip. The only matching memory retrieved was a fact recording the user's name as Jennifer. No route, dates, flights/transportation, accommodations, attractions, or meals were recovered from memory.",
+            "retrieval_calls": 1,
+            "forced_return": false
+          }
+        ]
+      },
+      "steps": [
+        {
+          "step_idx": 0,
+          "thought": null,
+          "tool_calls": [
+            {
+              "id": "call_laR46pg04eIDZ0ViBQc1ok1o",
+              "name": "submit_travel_plan",
+              "args": {
+                "days": [
+                  {
+                    "accommodation": "Fontainebleau Miami Beach, Miami",
+                    "attraction": "Vizcaya Museum and Gardens, Miami;South Beach, Miami",
+                    "breakfast": "Balthazar, New York",
+                    "current_city": "from New York to Miami",
+                    "day": 1,
+                    "dinner": "Joe's Stone Crab, Miami",
+                    "lunch": "Versailles, Miami",
+                    "transportation": "Flight Number: AA123, from New York to Miami, Departure Time: 08:00, Arrival Time: 11:15"
+                  },
+                  {
+                    "accommodation": "Fontainebleau Miami Beach, Miami",
+                    "attraction": "Wynwood Walls, Miami;Miami Design District, Miami",
+                    "breakfast": "Zak the Baker, Miami",
+                    "current_city": "Miami",
+                    "day": 2,
+                    "dinner": "Cantina La 20, Miami",
+                    "lunch": "Yardbird Southern Table & Bar, Miami",
+                    "transportation": "-"
+                  },
+                  {
+                    "accommodation": "-",
+                    "attraction": "Metropolitan Museum of Art, New York",
+                    "breakfast": "Big Pink, Miami",
+                    "current_city": "from Miami to New York",
+                    "day": 3,
+                    "dinner": "La Maison du Chocolat, New York",
+                    "lunch": "Le Bernardin, New York",
+                    "transportation": "Flight Number: AA456, from Miami to New York, Departure Time: 17:00, Arrival Time: 20:15"
+                  }
+                ]
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool_call_id": "call_laR46pg04eIDZ0ViBQc1ok1o",
+              "name": "submit_travel_plan",
+              "result": "{\"accepted\":true}"
+            }
+          ],
+          "final_output": "=== Eric's Plan ===\nDay 1:\nCurrent City: from New York to Miami\nTransportation: Flight Number: AA123, from New York to Miami, Departure Time: 08:00, Arrival Time: 11:15\nBreakfast: Balthazar, New York\nAttraction: Vizcaya Museum and Gardens, Miami;South Beach, Miami\nLunch: Versailles, Miami\nDinner: Joe's Stone Crab, Miami\nAccommodation: Fontainebleau Miami Beach, Miami\n\nDay 2:\nCurrent City: Miami\nTransportation: -\nBreakfast: Zak the Baker, Miami\nAttraction: Wynwood Walls, Miami;Miami Design District, Miami\nLunch: Yardbird Southern Table & Bar, Miami\nDinner: Cantina La 20, Miami\nAccommodation: Fontainebleau Miami Beach, Miami\n\nDay 3:\nCurrent City: from Miami to New York\nTransportation: Flight Number: AA456, from Miami to New York, Departure Time: 17:00, Arrival Time: 20:15\nBreakfast: Big Pink, Miami\nAttraction: Metropolitan Museum of Art, New York\nLunch: Le Bernardin, New York\nDinner: La Maison du Chocolat, New York\nAccommodation: -",
+          "raw_response": {
+            "content": null,
+            "toolCall": {
+              "arguments": {
+                "days": [
+                  {
+                    "accommodation": "Fontainebleau Miami Beach, Miami",
+                    "attraction": "Vizcaya Museum and Gardens, Miami;South Beach, Miami",
+                    "breakfast": "Balthazar, New York",
+                    "current_city": "from New York to Miami",
+                    "day": 1,
+                    "dinner": "Joe's Stone Crab, Miami",
+                    "lunch": "Versailles, Miami",
+                    "transportation": "Flight Number: AA123, from New York to Miami, Departure Time: 08:00, Arrival Time: 11:15"
+                  },
+                  {
+                    "accommodation": "Fontainebleau Miami Beach, Miami",
+                    "attraction": "Wynwood Walls, Miami;Miami Design District, Miami",
+                    "breakfast": "Zak the Baker, Miami",
+                    "current_city": "Miami",
+                    "day": 2,
+                    "dinner": "Cantina La 20, Miami",
+                    "lunch": "Yardbird Southern Table & Bar, Miami",
+                    "transportation": "-"
+                  },
+                  {
+                    "accommodation": "-",
+                    "attraction": "Metropolitan Museum of Art, New York",
+                    "breakfast": "Big Pink, Miami",
+                    "current_city": "from Miami to New York",
+                    "day": 3,
+                    "dinner": "La Maison du Chocolat, New York",
+                    "lunch": "Le Bernardin, New York",
+                    "transportation": "Flight Number: AA456, from Miami to New York, Departure Time: 17:00, Arrival Time: 20:15"
+                  }
+                ]
+              },
+              "id": "call_laR46pg04eIDZ0ViBQc1ok1o",
+              "name": "submit_travel_plan"
+            },
+            "usage": {
+              "completionTokens": 3450,
+              "promptTokens": 1528
+            }
+          }
+        }
+      ],
+      "background_status": {
+        "insomnia": {
+          "attempts": 2,
+          "complete": 2,
+          "failed": 0,
+          "pending": 0,
+          "processing": 0,
+          "terminal": 0,
+          "total": 2
+        },
+        "phylactery": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        },
+        "quiescent": true,
+        "reliquary": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        }
+      }
+    }
+  ],
+  "usage": {
+    "total_input_tokens": 5700,
+    "total_output_tokens": 5144,
+    "total_cost": 0.011713000000000001,
+    "task_agent": {
+      "total_input_tokens": 1528,
+      "total_output_tokens": 3450,
+      "total_cost": 0.007282
+    },
+    "context_agent": {
+      "total_input_tokens": 2034,
+      "total_output_tokens": 1087,
+      "total_cost": 0.0026825
+    },
+    "query_agent": {
+      "total_input_tokens": 2138,
+      "total_output_tokens": 607,
+      "total_cost": 0.0017485
+    }
+  }
+}

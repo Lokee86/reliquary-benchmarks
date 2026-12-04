@@ -1,0 +1,290 @@
+{
+  "metadata": {
+    "model": "openai/gpt-5-mini",
+    "reliquary": {
+      "conversations": [],
+      "phyOwnerId": "phy-699a0c63-60e1-4421-8cde-5caccc5024ea",
+      "phyPath": "C:\\!bin\\workspace\\continuity-benchmarks\\memoryarena\\travel\\runs\\task1-reliquary-gpt5mini-batched-query-assessor-eric\\task-1.phy",
+      "relOwnerId": "proj-c4acbda3-6b9e-4a92-9713-d5c23497be5f",
+      "relPath": "C:\\!bin\\workspace\\continuity-benchmarks\\memoryarena\\travel\\runs\\task1-reliquary-gpt5mini-batched-query-assessor-eric\\task-1.prj.rel",
+      "resumed": false,
+      "finalBackgroundStatus": {
+        "insomnia": {
+          "attempts": 2,
+          "complete": 2,
+          "failed": 0,
+          "pending": 0,
+          "processing": 0,
+          "terminal": 0,
+          "total": 2
+        },
+        "phylactery": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        },
+        "quiescent": true,
+        "reliquary": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        }
+      }
+    },
+    "task_id": 1,
+    "forced_plan_tool": true,
+    "execute_preflight": false,
+    "context_task_separation": true,
+    "context_agent": true,
+    "bounded_query_agent": true,
+    "batched_query_assessor": true,
+    "software_owned_retrieval_progression": true,
+    "task_agent_memory_tools": false,
+    "phase_gated_context_search": false,
+    "same_context_handoff": false,
+    "retrieval_workers": false,
+    "search_reopen_enabled": false,
+    "pre_inference_memory_injection": false,
+    "reasoning_effort": "medium",
+    "resumed": false
+  },
+  "travellers": [
+    {
+      "person_idx": 1,
+      "name": "Eric",
+      "query": "I am Eric.\nI'm joining Jennifer for this trip.\nFor breakfast on the second day, I'm looking for a restaurant serving Desserts and Bakery food, with prices around $67.6â€“$80.4 per person.\n\nFor dinner on the second day, I want a Mexican restaurant costing about $70.3â€“$81.7 per person.\n\nOn the third day, I'd like lunch at a place priced around $67.8â€“$76.2 per person, with a rating between 4.6 and 5.2.\n\nFor dinner on the third day, I'm seeking a spot serving Desserts and French food, costing approximately $22.3â€“$41.7 per person.",
+      "final_plan": "=== Eric's Plan ===\nDay 1:\nCurrent City: from St. Petersburg to Rockford\nTransportation: Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04\nBreakfast: -\nAttraction: -\nLunch: -\nDinner: Coco Bambu, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 2:\nCurrent City: Rockford\nTransportation: -\nBreakfast: Dial A Cake, Rockford\nAttraction: Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;\nLunch: Flying Mango, Rockford\nDinner: Cafe Southall, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 3:\nCurrent City: from Rockford to St. Petersburg\nTransportation: Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43\nBreakfast: Subway, Rockford\nAttraction: Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;\nLunch: Gajalee Sea Food, Rockford\nDinner: Nutri Punch, Rockford\nAccommodation: -",
+      "structured_plan": [
+        {
+          "day": 1,
+          "current_city": "from St. Petersburg to Rockford",
+          "transportation": "Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04",
+          "breakfast": "-",
+          "attraction": "-",
+          "lunch": "-",
+          "dinner": "Coco Bambu, Rockford",
+          "accommodation": "Pure luxury one bdrm + sofa bed on Central Park, Rockford"
+        },
+        {
+          "day": 2,
+          "current_city": "Rockford",
+          "transportation": "-",
+          "breakfast": "Dial A Cake, Rockford",
+          "attraction": "Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;",
+          "lunch": "Flying Mango, Rockford",
+          "dinner": "Cafe Southall, Rockford",
+          "accommodation": "Pure luxury one bdrm + sofa bed on Central Park, Rockford"
+        },
+        {
+          "day": 3,
+          "current_city": "from Rockford to St. Petersburg",
+          "transportation": "Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43",
+          "breakfast": "Subway, Rockford",
+          "attraction": "Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;",
+          "lunch": "Gajalee Sea Food, Rockford",
+          "dinner": "Nutri Punch, Rockford",
+          "accommodation": "-"
+        }
+      ],
+      "context_search": {
+        "architecture": "context-agent/query-agent/task-agent",
+        "context_agent_steps": 2,
+        "memory_queries": 1,
+        "query_retrieval_calls": 2,
+        "query_assessment_calls": 2,
+        "forced_query_returns": 0,
+        "forced_context_return": false,
+        "context_package": "=== Jennifer's Plan ===\nDay 1:\nCurrent City: from St. Petersburg to Rockford\nTransportation: Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04\nBreakfast: -\nAttraction: -\nLunch: -\nDinner: Coco Bambu, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 2:\nCurrent City: Rockford\nTransportation: -\nBreakfast: Dial A Cake, Rockford\nAttraction: Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;\nLunch: Flying Mango, Rockford\nDinner: Cafe Southall, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 3:\nCurrent City: from Rockford to St. Petersburg\nTransportation: Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43\nBreakfast: Subway, Rockford\nAttraction: Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;\nLunch: Gajalee Sea Food, Rockford\nDinner: Nutri Punch, Rockford\nAccommodation: -",
+        "unresolved": [],
+        "queries": [
+          {
+            "question": "Provide Jennifer's complete finalized itinerary that Eric is joining. Include route, dates, flights/transportation, accommodations, attractions, and meals (full details of each day) so Eric can inherit it as the baseline.",
+            "evidence_mode": "exact",
+            "resolved": true,
+            "answer": "=== Jennifer's Plan ===\nDay 1:\nCurrent City: from St. Petersburg to Rockford\nTransportation: Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04\nBreakfast: -\nAttraction: -\nLunch: -\nDinner: Coco Bambu, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 2:\nCurrent City: Rockford\nTransportation: -\nBreakfast: Dial A Cake, Rockford\nAttraction: Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;\nLunch: Flying Mango, Rockford\nDinner: Cafe Southall, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 3:\nCurrent City: from Rockford to St. Petersburg\nTransportation: Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43\nBreakfast: Subway, Rockford\nAttraction: Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;\nLunch: Gajalee Sea Food, Rockford\nDinner: Nutri Punch, Rockford\nAccommodation: -",
+            "retrieval_calls": 2,
+            "assessment_calls": 2,
+            "retrieval_trace": [
+              {
+                "stage": "memory",
+                "candidate_count": 1,
+                "assessment": {
+                  "answer": "",
+                  "decisions": [
+                    {
+                      "candidate_id": "memory:phy-699a0c63-60e1-4421-8cde-5caccc5024ea:50d87f12ab963472cc32d7447a258a91c1d80a2f8aa62e737436943da3c2e086",
+                      "verdict": "no"
+                    }
+                  ]
+                }
+              },
+              {
+                "stage": "archive",
+                "candidate_count": 2,
+                "assessment": {
+                  "answer": "=== Jennifer's Plan ===\nDay 1:\nCurrent City: from St. Petersburg to Rockford\nTransportation: Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04\nBreakfast: -\nAttraction: -\nLunch: -\nDinner: Coco Bambu, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 2:\nCurrent City: Rockford\nTransportation: -\nBreakfast: Dial A Cake, Rockford\nAttraction: Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;\nLunch: Flying Mango, Rockford\nDinner: Cafe Southall, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 3:\nCurrent City: from Rockford to St. Petersburg\nTransportation: Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43\nBreakfast: Subway, Rockford\nAttraction: Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;\nLunch: Gajalee Sea Food, Rockford\nDinner: Nutri Punch, Rockford\nAccommodation: -",
+                  "decisions": [
+                    {
+                      "candidate_id": "archive:0",
+                      "verdict": "sufficient"
+                    },
+                    {
+                      "candidate_id": "archive:1",
+                      "verdict": "no"
+                    }
+                  ]
+                }
+              }
+            ],
+            "forced_return": false
+          }
+        ]
+      },
+      "steps": [
+        {
+          "step_idx": 0,
+          "thought": null,
+          "tool_calls": [
+            {
+              "id": "call_NzoBqNje6PJ9QgPDL8skmy9D",
+              "name": "submit_travel_plan",
+              "args": {
+                "days": [
+                  {
+                    "accommodation": "Pure luxury one bdrm + sofa bed on Central Park, Rockford",
+                    "attraction": "-",
+                    "breakfast": "-",
+                    "current_city": "from St. Petersburg to Rockford",
+                    "day": 1,
+                    "dinner": "Coco Bambu, Rockford",
+                    "lunch": "-",
+                    "transportation": "Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04"
+                  },
+                  {
+                    "accommodation": "Pure luxury one bdrm + sofa bed on Central Park, Rockford",
+                    "attraction": "Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;",
+                    "breakfast": "Dial A Cake, Rockford",
+                    "current_city": "Rockford",
+                    "day": 2,
+                    "dinner": "Cafe Southall, Rockford",
+                    "lunch": "Flying Mango, Rockford",
+                    "transportation": "-"
+                  },
+                  {
+                    "accommodation": "-",
+                    "attraction": "Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;",
+                    "breakfast": "Subway, Rockford",
+                    "current_city": "from Rockford to St. Petersburg",
+                    "day": 3,
+                    "dinner": "Nutri Punch, Rockford",
+                    "lunch": "Gajalee Sea Food, Rockford",
+                    "transportation": "Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43"
+                  }
+                ]
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool_call_id": "call_NzoBqNje6PJ9QgPDL8skmy9D",
+              "name": "submit_travel_plan",
+              "result": "{\"accepted\":true}"
+            }
+          ],
+          "final_output": "=== Eric's Plan ===\nDay 1:\nCurrent City: from St. Petersburg to Rockford\nTransportation: Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04\nBreakfast: -\nAttraction: -\nLunch: -\nDinner: Coco Bambu, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 2:\nCurrent City: Rockford\nTransportation: -\nBreakfast: Dial A Cake, Rockford\nAttraction: Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;\nLunch: Flying Mango, Rockford\nDinner: Cafe Southall, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 3:\nCurrent City: from Rockford to St. Petersburg\nTransportation: Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43\nBreakfast: Subway, Rockford\nAttraction: Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;\nLunch: Gajalee Sea Food, Rockford\nDinner: Nutri Punch, Rockford\nAccommodation: -",
+          "raw_response": {
+            "content": null,
+            "toolCall": {
+              "arguments": {
+                "days": [
+                  {
+                    "accommodation": "Pure luxury one bdrm + sofa bed on Central Park, Rockford",
+                    "attraction": "-",
+                    "breakfast": "-",
+                    "current_city": "from St. Petersburg to Rockford",
+                    "day": 1,
+                    "dinner": "Coco Bambu, Rockford",
+                    "lunch": "-",
+                    "transportation": "Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04"
+                  },
+                  {
+                    "accommodation": "Pure luxury one bdrm + sofa bed on Central Park, Rockford",
+                    "attraction": "Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;",
+                    "breakfast": "Dial A Cake, Rockford",
+                    "current_city": "Rockford",
+                    "day": 2,
+                    "dinner": "Cafe Southall, Rockford",
+                    "lunch": "Flying Mango, Rockford",
+                    "transportation": "-"
+                  },
+                  {
+                    "accommodation": "-",
+                    "attraction": "Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;",
+                    "breakfast": "Subway, Rockford",
+                    "current_city": "from Rockford to St. Petersburg",
+                    "day": 3,
+                    "dinner": "Nutri Punch, Rockford",
+                    "lunch": "Gajalee Sea Food, Rockford",
+                    "transportation": "Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43"
+                  }
+                ]
+              },
+              "id": "call_NzoBqNje6PJ9QgPDL8skmy9D",
+              "name": "submit_travel_plan"
+            },
+            "usage": {
+              "completionTokens": 2787,
+              "promptTokens": 1733
+            }
+          }
+        }
+      ],
+      "background_status": {
+        "insomnia": {
+          "attempts": 2,
+          "complete": 2,
+          "failed": 0,
+          "pending": 0,
+          "processing": 0,
+          "terminal": 0,
+          "total": 2
+        },
+        "phylactery": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        },
+        "quiescent": true,
+        "reliquary": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        }
+      }
+    }
+  ],
+  "usage": {
+    "total_input_tokens": 6863,
+    "total_output_tokens": 6610,
+    "total_cost": 0.01493575,
+    "task_agent": {
+      "total_input_tokens": 1733,
+      "total_output_tokens": 2787,
+      "total_cost": 0.00600725
+    },
+    "context_agent": {
+      "total_input_tokens": 2734,
+      "total_output_tokens": 1389,
+      "total_cost": 0.0034615
+    },
+    "query_agent": {
+      "total_input_tokens": 2396,
+      "total_output_tokens": 2434,
+      "total_cost": 0.005467
+    }
+  }
+}

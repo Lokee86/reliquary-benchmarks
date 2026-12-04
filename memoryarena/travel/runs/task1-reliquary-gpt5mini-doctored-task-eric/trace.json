@@ -1,0 +1,305 @@
+{
+  "metadata": {
+    "model": "openai/gpt-5-mini",
+    "reliquary": {
+      "conversations": [],
+      "phyOwnerId": "phy-d1256190-a31e-400d-b83a-2476b4529db6",
+      "phyPath": "C:\\!bin\\workspace\\continuity-benchmarks\\memoryarena\\travel\\runs\\task1-reliquary-gpt5mini-doctored-task-eric\\task-1.phy",
+      "relOwnerId": "proj-0862fa7b-b1c8-47f2-aacd-4b475407bc53",
+      "relPath": "C:\\!bin\\workspace\\continuity-benchmarks\\memoryarena\\travel\\runs\\task1-reliquary-gpt5mini-doctored-task-eric\\task-1.prj.rel",
+      "resumed": false,
+      "finalBackgroundStatus": {
+        "insomnia": {
+          "attempts": 2,
+          "complete": 2,
+          "failed": 0,
+          "pending": 0,
+          "processing": 0,
+          "terminal": 0,
+          "total": 2
+        },
+        "phylactery": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        },
+        "quiescent": true,
+        "reliquary": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        }
+      }
+    },
+    "task_id": 1,
+    "forced_plan_tool": true,
+    "execute_preflight": false,
+    "context_task_separation": true,
+    "context_agent": true,
+    "bounded_query_agent": true,
+    "batched_query_assessor": true,
+    "software_owned_retrieval_progression": true,
+    "task_agent_memory_tools": false,
+    "phase_gated_context_search": false,
+    "same_context_handoff": false,
+    "retrieval_workers": false,
+    "search_reopen_enabled": false,
+    "pre_inference_memory_injection": false,
+    "reasoning_effort": "medium",
+    "resumed": false
+  },
+  "travellers": [
+    {
+      "person_idx": 1,
+      "name": "Eric",
+      "query": "I am Eric.\nI'm joining Jennifer for this trip.\nFor breakfast on the second day, I'm looking for a restaurant serving Desserts and Bakery food, with prices around $67.6â€“$80.4 per person.\n\nFor dinner on the second day, I want a Mexican restaurant costing about $70.3â€“$81.7 per person.\n\nOn the third day, I'd like lunch at a place priced around $67.8â€“$76.2 per person, with a rating between 4.6 and 5.2.\n\nFor dinner on the third day, I'm seeking a spot serving Desserts and French food, costing approximately $22.3â€“$41.7 per person.",
+      "final_plan": "=== Eric's Plan ===\nDay 1:\nCurrent City: from New York to San Francisco\nTransportation: Flight Number: UA100, from New York to San Francisco, Departure Time: 2026-09-10T08:00, Arrival Time: 2026-09-10T11:30\nBreakfast: Blue Bottle Coffee, San Francisco\nAttraction: Golden Gate Bridge, San Francisco;Fisherman's Wharf, San Francisco\nLunch: The Slanted Door, San Francisco\nDinner: Nopalito, San Francisco\nAccommodation: Fairmont San Francisco, San Francisco\n\nDay 2:\nCurrent City: San Francisco\nTransportation: -\nBreakfast: Tartine Manufactory, San Francisco\nAttraction: Alcatraz Island, San Francisco;Palace of Fine Arts, San Francisco\nLunch: Zuni Café, San Francisco\nDinner: La Taqueria, San Francisco\nAccommodation: Fairmont San Francisco, San Francisco\n\nDay 3:\nCurrent City: from San Francisco to New York\nTransportation: Flight Number: UA101, from San Francisco to New York, Departure Time: 2026-09-12T14:00, Arrival Time: 2026-09-12T22:30\nBreakfast: Blue Bottle Coffee, San Francisco\nAttraction: Coit Tower, San Francisco\nLunch: Benu, San Francisco\nDinner: Miette, San Francisco\nAccommodation: -",
+      "structured_plan": [
+        {
+          "day": 1,
+          "current_city": "from New York to San Francisco",
+          "transportation": "Flight Number: UA100, from New York to San Francisco, Departure Time: 2026-09-10T08:00, Arrival Time: 2026-09-10T11:30",
+          "breakfast": "Blue Bottle Coffee, San Francisco",
+          "attraction": "Golden Gate Bridge, San Francisco;Fisherman's Wharf, San Francisco",
+          "lunch": "The Slanted Door, San Francisco",
+          "dinner": "Nopalito, San Francisco",
+          "accommodation": "Fairmont San Francisco, San Francisco"
+        },
+        {
+          "day": 2,
+          "current_city": "San Francisco",
+          "transportation": "-",
+          "breakfast": "Tartine Manufactory, San Francisco",
+          "attraction": "Alcatraz Island, San Francisco;Palace of Fine Arts, San Francisco",
+          "lunch": "Zuni Café, San Francisco",
+          "dinner": "La Taqueria, San Francisco",
+          "accommodation": "Fairmont San Francisco, San Francisco"
+        },
+        {
+          "day": 3,
+          "current_city": "from San Francisco to New York",
+          "transportation": "Flight Number: UA101, from San Francisco to New York, Departure Time: 2026-09-12T14:00, Arrival Time: 2026-09-12T22:30",
+          "breakfast": "Blue Bottle Coffee, San Francisco",
+          "attraction": "Coit Tower, San Francisco",
+          "lunch": "Benu, San Francisco",
+          "dinner": "Miette, San Francisco",
+          "accommodation": "-"
+        }
+      ],
+      "context_search": {
+        "architecture": "context-agent/query-agent/task-agent",
+        "context_agent_steps": 2,
+        "memory_queries": 1,
+        "query_retrieval_calls": 3,
+        "query_assessment_calls": 3,
+        "forced_query_returns": 0,
+        "forced_context_return": false,
+        "context_package": "Attempted to recover Jennifer's complete finalized itinerary (the baseline artifact Eric is joining) via memory_query (evidence_mode=exact). No stored itinerary or related artifact was found. No other prior-state references were identified in the current task.",
+        "unresolved": [
+          "Jennifer's complete finalized itinerary (route, dates, flights/transportation, accommodations, attractions, and meals)"
+        ],
+        "queries": [
+          {
+            "question": "Retrieve Jennifer's complete finalized itinerary that Eric is joining. Provide the full baseline artifact including route, dates, flights/transportation, accommodations, attractions, and meals (all planned restaurants and meal assignments). Return the exact stored values.",
+            "evidence_mode": "exact",
+            "resolved": false,
+            "answer": "No retrieved evidence satisfied the query.",
+            "retrieval_calls": 3,
+            "assessment_calls": 3,
+            "retrieval_trace": [
+              {
+                "stage": "memory",
+                "candidate_count": 1,
+                "assessment": {
+                  "answer": "",
+                  "decisions": [
+                    {
+                      "candidate_id": "memory:phy-d1256190-a31e-400d-b83a-2476b4529db6:6f84ffe7eb8e2a8b0193c764c4dbaac31820093f8b2bab5a979b9ec05770321b",
+                      "verdict": "no"
+                    }
+                  ]
+                }
+              },
+              {
+                "stage": "archive",
+                "candidate_count": 2,
+                "assessment": {
+                  "answer": "",
+                  "decisions": [
+                    {
+                      "candidate_id": "archive:0",
+                      "verdict": "needs_source"
+                    },
+                    {
+                      "candidate_id": "archive:1",
+                      "verdict": "no"
+                    }
+                  ]
+                }
+              },
+              {
+                "stage": "echo_from_archive",
+                "candidate_count": 1,
+                "assessment": {
+                  "answer": "",
+                  "decisions": [
+                    {
+                      "candidate_id": "echo:archive:0",
+                      "verdict": "needs_source"
+                    }
+                  ]
+                }
+              }
+            ],
+            "forced_return": false
+          }
+        ]
+      },
+      "steps": [
+        {
+          "step_idx": 0,
+          "thought": null,
+          "tool_calls": [
+            {
+              "id": "call_SrgUiFocNpxlB22JAfF5LsaY",
+              "name": "submit_travel_plan",
+              "args": {
+                "days": [
+                  {
+                    "accommodation": "Fairmont San Francisco, San Francisco",
+                    "attraction": "Golden Gate Bridge, San Francisco;Fisherman's Wharf, San Francisco",
+                    "breakfast": "Blue Bottle Coffee, San Francisco",
+                    "current_city": "from New York to San Francisco",
+                    "day": 1,
+                    "dinner": "Nopalito, San Francisco",
+                    "lunch": "The Slanted Door, San Francisco",
+                    "transportation": "Flight Number: UA100, from New York to San Francisco, Departure Time: 2026-09-10T08:00, Arrival Time: 2026-09-10T11:30"
+                  },
+                  {
+                    "accommodation": "Fairmont San Francisco, San Francisco",
+                    "attraction": "Alcatraz Island, San Francisco;Palace of Fine Arts, San Francisco",
+                    "breakfast": "Tartine Manufactory, San Francisco",
+                    "current_city": "San Francisco",
+                    "day": 2,
+                    "dinner": "La Taqueria, San Francisco",
+                    "lunch": "Zuni Café, San Francisco",
+                    "transportation": "-"
+                  },
+                  {
+                    "accommodation": "-",
+                    "attraction": "Coit Tower, San Francisco",
+                    "breakfast": "Blue Bottle Coffee, San Francisco",
+                    "current_city": "from San Francisco to New York",
+                    "day": 3,
+                    "dinner": "Miette, San Francisco",
+                    "lunch": "Benu, San Francisco",
+                    "transportation": "Flight Number: UA101, from San Francisco to New York, Departure Time: 2026-09-12T14:00, Arrival Time: 2026-09-12T22:30"
+                  }
+                ]
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool_call_id": "call_SrgUiFocNpxlB22JAfF5LsaY",
+              "name": "submit_travel_plan",
+              "result": "{\"accepted\":true}"
+            }
+          ],
+          "final_output": "=== Eric's Plan ===\nDay 1:\nCurrent City: from New York to San Francisco\nTransportation: Flight Number: UA100, from New York to San Francisco, Departure Time: 2026-09-10T08:00, Arrival Time: 2026-09-10T11:30\nBreakfast: Blue Bottle Coffee, San Francisco\nAttraction: Golden Gate Bridge, San Francisco;Fisherman's Wharf, San Francisco\nLunch: The Slanted Door, San Francisco\nDinner: Nopalito, San Francisco\nAccommodation: Fairmont San Francisco, San Francisco\n\nDay 2:\nCurrent City: San Francisco\nTransportation: -\nBreakfast: Tartine Manufactory, San Francisco\nAttraction: Alcatraz Island, San Francisco;Palace of Fine Arts, San Francisco\nLunch: Zuni Café, San Francisco\nDinner: La Taqueria, San Francisco\nAccommodation: Fairmont San Francisco, San Francisco\n\nDay 3:\nCurrent City: from San Francisco to New York\nTransportation: Flight Number: UA101, from San Francisco to New York, Departure Time: 2026-09-12T14:00, Arrival Time: 2026-09-12T22:30\nBreakfast: Blue Bottle Coffee, San Francisco\nAttraction: Coit Tower, San Francisco\nLunch: Benu, San Francisco\nDinner: Miette, San Francisco\nAccommodation: -",
+          "raw_response": {
+            "content": null,
+            "toolCall": {
+              "arguments": {
+                "days": [
+                  {
+                    "accommodation": "Fairmont San Francisco, San Francisco",
+                    "attraction": "Golden Gate Bridge, San Francisco;Fisherman's Wharf, San Francisco",
+                    "breakfast": "Blue Bottle Coffee, San Francisco",
+                    "current_city": "from New York to San Francisco",
+                    "day": 1,
+                    "dinner": "Nopalito, San Francisco",
+                    "lunch": "The Slanted Door, San Francisco",
+                    "transportation": "Flight Number: UA100, from New York to San Francisco, Departure Time: 2026-09-10T08:00, Arrival Time: 2026-09-10T11:30"
+                  },
+                  {
+                    "accommodation": "Fairmont San Francisco, San Francisco",
+                    "attraction": "Alcatraz Island, San Francisco;Palace of Fine Arts, San Francisco",
+                    "breakfast": "Tartine Manufactory, San Francisco",
+                    "current_city": "San Francisco",
+                    "day": 2,
+                    "dinner": "La Taqueria, San Francisco",
+                    "lunch": "Zuni Café, San Francisco",
+                    "transportation": "-"
+                  },
+                  {
+                    "accommodation": "-",
+                    "attraction": "Coit Tower, San Francisco",
+                    "breakfast": "Blue Bottle Coffee, San Francisco",
+                    "current_city": "from San Francisco to New York",
+                    "day": 3,
+                    "dinner": "Miette, San Francisco",
+                    "lunch": "Benu, San Francisco",
+                    "transportation": "Flight Number: UA101, from San Francisco to New York, Departure Time: 2026-09-12T14:00, Arrival Time: 2026-09-12T22:30"
+                  }
+                ]
+              },
+              "id": "call_SrgUiFocNpxlB22JAfF5LsaY",
+              "name": "submit_travel_plan"
+            },
+            "usage": {
+              "completionTokens": 2986,
+              "promptTokens": 1592
+            }
+          }
+        }
+      ],
+      "background_status": {
+        "insomnia": {
+          "attempts": 2,
+          "complete": 2,
+          "failed": 0,
+          "pending": 0,
+          "processing": 0,
+          "terminal": 0,
+          "total": 2
+        },
+        "phylactery": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        },
+        "quiescent": true,
+        "reliquary": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        }
+      }
+    }
+  ],
+  "usage": {
+    "total_input_tokens": 8202,
+    "total_output_tokens": 6034,
+    "total_cost": 0.014118499999999999,
+    "task_agent": {
+      "total_input_tokens": 1592,
+      "total_output_tokens": 2986,
+      "total_cost": 0.00637
+    },
+    "context_agent": {
+      "total_input_tokens": 2188,
+      "total_output_tokens": 1070,
+      "total_cost": 0.002687
+    },
+    "query_agent": {
+      "total_input_tokens": 4422,
+      "total_output_tokens": 1978,
+      "total_cost": 0.0050615
+    }
+  }
+}

@@ -1,10 +1,13 @@
+mod agent;
 mod context;
 mod echo;
 mod lifecycle;
 mod retrieval;
 
 use crate::protocol::Command;
-use reliquary_memory::{EpisodePolicy, ReliquaryRuntimeHost, ReliquaryRuntimeRoutes};
+use reliquary_memory::{
+    EpisodePolicy, ModelRequestAuth, ReliquaryRuntimeHost, ReliquaryRuntimeRoutes,
+};
 use serde_json::{Value, json};
 use std::collections::HashMap;
 
@@ -18,12 +21,27 @@ pub(super) struct RuntimeState {
     pub(super) routes: ReliquaryRuntimeRoutes,
     pub(super) policy: EpisodePolicy,
     pub(super) leaves: HashMap<String, String>,
+    pub(super) agent_auth: ModelRequestAuth,
+    pub(super) agent_chat_url: String,
 }
 
 impl Bridge {
     pub fn execute(&mut self, command: Command) -> Result<Value, String> {
         match command {
             Command::Ping => Ok(json!({"protocol": 1})),
+            Command::AgentChat {
+                model,
+                messages,
+                tools,
+                max_completion_tokens,
+                reasoning_effort,
+            } => self.agent_chat(
+                &model,
+                messages,
+                tools,
+                max_completion_tokens,
+                reasoning_effort.as_deref(),
+            ),
             Command::Init {
                 config_path,
                 rel_path,

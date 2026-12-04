@@ -7,15 +7,27 @@ from reliquary_tool_schemas import history_tools
 @dataclass
 class ReliquaryToolAccess:
     compacted: bool = False
+    memory_search_enabled: bool = True
+    archive_unlocked: bool = False
+    archive_search_enabled: bool = True
     provenance_refs: set = field(default_factory=set)
     echo_source_refs: set = field(default_factory=set)
 
     def schemas(self):
         return history_tools(
             compacted=self.compacted,
+            memory_search=self.memory_search_enabled,
             provenance=bool(self.provenance_refs),
+            archive=self.archive_unlocked,
+            archive_search=self.archive_search_enabled,
             echo=bool(self.echo_source_refs),
         )
+
+    def saturate(self, tool_name):
+        if tool_name == "memory_search":
+            self.memory_search_enabled = False
+        elif tool_name == "archive_search":
+            self.archive_search_enabled = False
 
 
 class ReliquaryToolRuntime:
@@ -41,16 +53,22 @@ class ReliquaryToolRuntime:
             return json.dumps({"error": str(error)}, ensure_ascii=False)
 
     def _memory_search(self, args):
-        result = self.adapter.memory_search(
-            args["query"], limit=args.get("limit", 5), depth=args.get("depth", 3)
-        )
-        for owner in result.get("owners", []):
-            if owner.get("scope") == "user":
-                continue
-            owner_id = owner.get("ownerId")
-            for item in owner.get("items", []):
-                self.access.provenance_refs.add((owner_id, item["memoryId"]))
-        return _json(result)
+        queries = args.get("queries") or []
+        if not 1 <= len(queries) <= 4:
+            raise ValueError("memory_search requires between 1 and 4 queries")
+        results = []
+        for query in queries:
+            result = self.adapter.memory_search(
+                query, limit=args.get("limit", 5), depth=args.get("depth", 3)
+            )
+            results.append({"query": query, "owners": result.get("owners", [])})
+            for owner in result.get("owners", []):
+                if owner.get("scope") == "user":
+                    continue
+                owner_id = owner.get("ownerId")
+                for item in owner.get("items", []):
+                    self.access.provenance_refs.add((owner_id, item["memoryId"]))
+        return _json({"results": results})
 
     def _memory_provenance(self, args):
         requested = (args["owner_id"], args["memory_id"])
@@ -61,6 +79,7 @@ class ReliquaryToolRuntime:
         result = self.adapter.memory_provenance(args["memory_id"])
         if result.get("ownerId") != args["owner_id"]:
             raise ValueError("memory provenance owner does not match requested Reliquary")
+        self.access.archive_unlocked = True
         self._add_echo_refs(result.get("echoRefs", []))
         return _json(result)
 

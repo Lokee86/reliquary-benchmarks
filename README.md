@@ -14,6 +14,19 @@ Independent benchmark records for Continuity, separated from the proprietary Con
 
 The earlier direct-reader condition remains preserved separately. It retrieved at least one correct source memory in **499/500 — 99.8%** of cases and scored **448/500 — 89.6%** end-to-end. Its retrieval diagnostics must not be attributed to the later 92.0% condition.
 
+## LoCoMo baseline
+
+The first full Reliquary v2 agentic LoCoMo condition completed on 2026-08-25. Ox Alpha was the final reader; `memory_recall` delegated to DeepSeek V4 Flash, which iteratively used ordinary Reliquary Archive search/read. Insomnia, Dream, Ego, extracted Memories, benchmark-specific reranking, and retrieval tuning were excluded.
+
+- **1,964 / 1,986** questions completed mechanically (**98.89%**).
+- Deterministic QA on completed rows: **63.24%**; end-to-end with 22 mechanical failures as zero: **62.54%**.
+- Semantic J-score on completed rows: **76.12%**; end-to-end with mechanical failures as zero: **75.28%**.
+- Standard 1,540-question non-adversarial subset: **58.50% deterministic token-F1 end-to-end** and **74.94% semantic J-score end-to-end**.
+- Exact-turn evidence recall: **93.48%**, versus **72.45%** for the frozen one-shot 1,024/F32 baseline.
+- Complete evidence rate: **89.97%**, versus **67.47%** one-shot.
+
+`locomo/RESULTS.md` records the full scorecard, integrity repairs, harness changes, mechanical failures, and interpretation. This run is an internal diagnostic baseline rather than a publication-clean homogeneous run because several mechanical recovery paths were fixed during execution and only unresolved cases were subsequently rerun.
+
 ## Storage comparison headline
 
 A 107.15 MiB CVA containing 63,935 turns and 12,073 float16 embeddings occupied **780.75 MiB in SQLite** and **406.79 MiB in PostgreSQL**. SQLite was 7.29x the CVA size; PostgreSQL was 3.80x.

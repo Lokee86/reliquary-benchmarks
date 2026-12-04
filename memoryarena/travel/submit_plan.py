@@ -60,20 +60,48 @@ def validate_plan(arguments):
     return normalized
 
 
+LABELS = {
+    "current_city": "Current City",
+    "transportation": "Transportation",
+    "breakfast": "Breakfast",
+    "attraction": "Attraction",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "accommodation": "Accommodation",
+}
+
+
 def render_plan(name, days):
-    labels = {
-        "current_city": "Current City",
-        "transportation": "Transportation",
-        "breakfast": "Breakfast",
-        "attraction": "Attraction",
-        "lunch": "Lunch",
-        "dinner": "Dinner",
-        "accommodation": "Accommodation",
-    }
     lines = [f"=== {name}'s Plan ==="]
     for day in days:
         lines.append(f"Day {day['day']}:")
         for field in FIELDS:
-            lines.append(f"{labels[field]}: {day[field]}")
+            lines.append(f"{LABELS[field]}: {day[field]}")
         lines.append("")
     return "\n".join(lines).rstrip()
+
+
+def parse_rendered_plan(name, text):
+    lines = [line.rstrip() for line in text.splitlines()]
+    if not lines or lines[0].strip() != f"=== {name}'s Plan ===":
+        raise ValueError(f"stored assistant turn is not a rendered {name} plan")
+    days = []
+    index = 1
+    for expected_day in range(1, 4):
+        while index < len(lines) and not lines[index].strip():
+            index += 1
+        if index >= len(lines) or lines[index].strip() != f"Day {expected_day}:":
+            raise ValueError(f"stored plan is missing Day {expected_day}")
+        index += 1
+        day = {"day": expected_day}
+        for field in FIELDS:
+            if index >= len(lines):
+                raise ValueError(f"stored plan ends before {LABELS[field]}")
+            prefix = f"{LABELS[field]}:"
+            line = lines[index].strip()
+            if not line.startswith(prefix):
+                raise ValueError(f"stored plan is missing {LABELS[field]}")
+            day[field] = line[len(prefix):].strip()
+            index += 1
+        days.append(day)
+    return validate_plan({"days": days})

@@ -1,0 +1,311 @@
+{
+  "metadata": {
+    "model": "openai/gpt-5-mini",
+    "reliquary": {
+      "conversations": [],
+      "phyOwnerId": "phy-25de4e0d-3d4d-42c9-aa05-15700958a52b",
+      "phyPath": "C:\\!bin\\workspace\\continuity-benchmarks\\memoryarena\\travel\\runs\\task1-reliquary-gpt5mini-three-agent-eric-smoke-v6\\task-1.phy",
+      "relOwnerId": "proj-b8c51b75-f4e6-48dc-bfc8-1dcfbd4e8df0",
+      "relPath": "C:\\!bin\\workspace\\continuity-benchmarks\\memoryarena\\travel\\runs\\task1-reliquary-gpt5mini-three-agent-eric-smoke-v6\\task-1.prj.rel",
+      "resumed": false,
+      "finalBackgroundStatus": {
+        "insomnia": {
+          "attempts": 2,
+          "complete": 2,
+          "failed": 0,
+          "pending": 0,
+          "processing": 0,
+          "terminal": 0,
+          "total": 2
+        },
+        "phylactery": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        },
+        "quiescent": true,
+        "reliquary": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        }
+      }
+    },
+    "task_id": 1,
+    "forced_plan_tool": true,
+    "execute_preflight": false,
+    "context_task_separation": true,
+    "context_agent": true,
+    "bounded_query_agent": true,
+    "task_agent_memory_tools": false,
+    "phase_gated_context_search": false,
+    "same_context_handoff": false,
+    "retrieval_workers": false,
+    "search_reopen_enabled": false,
+    "pre_inference_memory_injection": false,
+    "reasoning_effort": "medium",
+    "resumed": false
+  },
+  "travellers": [
+    {
+      "person_idx": 1,
+      "name": "Eric",
+      "query": "I am Eric.\nI'm joining Jennifer for this trip.\nFor breakfast on the second day, I'm looking for a restaurant serving Desserts and Bakery food, with prices around $67.6â€“$80.4 per person.\n\nFor dinner on the second day, I want a Mexican restaurant costing about $70.3â€“$81.7 per person.\n\nOn the third day, I'd like lunch at a place priced around $67.8â€“$76.2 per person, with a rating between 4.6 and 5.2.\n\nFor dinner on the third day, I'm seeking a spot serving Desserts and French food, costing approximately $22.3â€“$41.7 per person.",
+      "final_plan": "=== Eric's Plan ===\nDay 1:\nCurrent City: from New York to San Francisco\nTransportation: Flight Number: UA456, from New York to San Francisco, Departure Time: 08:00, Arrival Time: 11:10\nBreakfast: Le Pain Quotidien, New York\nAttraction: Golden Gate Bridge, San Francisco;Alcatraz Island, San Francisco\nLunch: Boudin Bakery Cafe, San Francisco\nDinner: Nopa, San Francisco\nAccommodation: Hotel Zephyr, San Francisco\n\nDay 2:\nCurrent City: San Francisco\nTransportation: -\nBreakfast: B. Patisserie, San Francisco\nAttraction: Palace of Fine Arts, San Francisco;Fisherman's Wharf, San Francisco\nLunch: Tadich Grill, San Francisco\nDinner: Nopalito, San Francisco\nAccommodation: Hotel Zephyr, San Francisco\n\nDay 3:\nCurrent City: from San Francisco to New York\nTransportation: Flight Number: UA789, from San Francisco to New York, Departure Time: 14:30, Arrival Time: 22:50\nBreakfast: Blue Bottle Coffee, San Francisco\nAttraction: Golden Gate Park, San Francisco\nLunch: Zuni Cafe, San Francisco\nDinner: Miette, San Francisco\nAccommodation: -",
+      "structured_plan": [
+        {
+          "day": 1,
+          "current_city": "from New York to San Francisco",
+          "transportation": "Flight Number: UA456, from New York to San Francisco, Departure Time: 08:00, Arrival Time: 11:10",
+          "breakfast": "Le Pain Quotidien, New York",
+          "attraction": "Golden Gate Bridge, San Francisco;Alcatraz Island, San Francisco",
+          "lunch": "Boudin Bakery Cafe, San Francisco",
+          "dinner": "Nopa, San Francisco",
+          "accommodation": "Hotel Zephyr, San Francisco"
+        },
+        {
+          "day": 2,
+          "current_city": "San Francisco",
+          "transportation": "-",
+          "breakfast": "B. Patisserie, San Francisco",
+          "attraction": "Palace of Fine Arts, San Francisco;Fisherman's Wharf, San Francisco",
+          "lunch": "Tadich Grill, San Francisco",
+          "dinner": "Nopalito, San Francisco",
+          "accommodation": "Hotel Zephyr, San Francisco"
+        },
+        {
+          "day": 3,
+          "current_city": "from San Francisco to New York",
+          "transportation": "Flight Number: UA789, from San Francisco to New York, Departure Time: 14:30, Arrival Time: 22:50",
+          "breakfast": "Blue Bottle Coffee, San Francisco",
+          "attraction": "Golden Gate Park, San Francisco",
+          "lunch": "Zuni Cafe, San Francisco",
+          "dinner": "Miette, San Francisco",
+          "accommodation": "-"
+        }
+      ],
+      "context_search": {
+        "architecture": "context-agent/query-agent/task-agent",
+        "context_agent_steps": 2,
+        "memory_queries": 1,
+        "query_retrieval_calls": 4,
+        "forced_query_returns": 1,
+        "forced_context_return": false,
+        "context_package": "Memory search for Jennifer's complete finalized itinerary (the itinerary Eric is joining) returned no matching documents. The only recovered historical memory: \"The user's name is Jennifer.\" (global memory). No route, dates, flights/transportation, accommodations, attractions, or meal reservations for Jennifer were found in memory.",
+        "unresolved": [
+          "Jennifer's complete finalized itinerary (route, dates, flights/transportation, accommodations, attractions, meals)"
+        ],
+        "queries": [
+          {
+            "question": "Provide Jennifer's complete finalized itinerary for the trip Eric is joining, including route, dates, flights/transportation, accommodations, attractions, and meals. Include all fields and exact values.",
+            "evidence_mode": "exact",
+            "resolved": false,
+            "answer": "I searched the available project and global memories for a finalized itinerary created by Jennifer that Eric is joining, looking for all itinerary fields (route, dates, flights/transportation, accommodations, attractions, meals). The only retrieved evidence is a global memory noting the user's name is Jennifer. No itinerary, travel plans, or documents matching the requested trip were found in the available memories. Therefore I cannot provide Jennifer's complete finalized itinerary. Relevant evidence recovered:\n- Memory (global): \"The user's name is Jennifer.\" (memoryId: 65c2d558...c5)\n\nResolved: false",
+            "retrieval_calls": 4,
+            "retrieval_trace": [
+              {
+                "name": "memory_search",
+                "arguments": {
+                  "depth": 3,
+                  "limit": 5,
+                  "queries": [
+                    "Jennifer finalized itinerary for trip Eric is joining full itinerary route dates flights transportation accommodations attractions meals",
+                    "Jennifer itinerary final version 'Eric' joining trip 'itinerary' 'finalized' 'accommodations' 'flights'",
+                    "Trip itinerary for Jennifer that Eric is joining including all fields: route, dates, flights, transportation, accommodations, attractions, meals",
+                    "Jennifer travel plan final itinerary document 'Eric joining' 'complete itinerary'"
+                  ]
+                }
+              },
+              {
+                "name": "memory_search",
+                "arguments": {
+                  "depth": 3,
+                  "limit": 5,
+                  "queries": [
+                    "Jennifer finalized itinerary for trip Eric is joining full itinerary route dates flights transportation accommodations attractions meals",
+                    "Jennifer itinerary final version 'Eric' joining trip 'itinerary' 'finalized' 'accommodations' 'flights'",
+                    "Trip itinerary for Jennifer that Eric is joining including all fields: route, dates, flights, transportation, accommodations, attractions, meals",
+                    "Jennifer travel plan final itinerary document 'Eric joining' 'complete itinerary'"
+                  ]
+                }
+              },
+              {
+                "name": "memory_search",
+                "arguments": {
+                  "depth": 3,
+                  "limit": 5,
+                  "queries": [
+                    "Jennifer finalized itinerary for trip Eric is joining full itinerary route dates flights transportation accommodations attractions meals",
+                    "Jennifer itinerary final version 'Eric' joining trip 'itinerary' 'finalized' 'accommodations' 'flights'",
+                    "Trip itinerary for Jennifer that Eric is joining including all fields: route, dates, flights, transportation, accommodations, attractions, meals",
+                    "Jennifer travel plan final itinerary document 'Eric joining' 'complete itinerary'"
+                  ]
+                }
+              },
+              {
+                "name": "memory_search",
+                "arguments": {
+                  "depth": 3,
+                  "limit": 5,
+                  "queries": [
+                    "\"Jennifer finalized itinerary Eric is joining\"",
+                    "\"finalized itinerary\" Jennifer Eric itinerary document",
+                    "Jennifer trip itinerary final Eric accommodations flights dates route",
+                    "Jennifer complete finalized itinerary for trip Eric is joining route dates flights transportation accommodations attractions meals"
+                  ]
+                }
+              }
+            ],
+            "provenance_expanded": false,
+            "forced_return": true
+          }
+        ]
+      },
+      "steps": [
+        {
+          "step_idx": 0,
+          "thought": null,
+          "tool_calls": [
+            {
+              "id": "call_vLRLDD2Fu5hEciidnwGKS5hC",
+              "name": "submit_travel_plan",
+              "args": {
+                "days": [
+                  {
+                    "accommodation": "Hotel Zephyr, San Francisco",
+                    "attraction": "Golden Gate Bridge, San Francisco;Alcatraz Island, San Francisco",
+                    "breakfast": "Le Pain Quotidien, New York",
+                    "current_city": "from New York to San Francisco",
+                    "day": 1,
+                    "dinner": "Nopa, San Francisco",
+                    "lunch": "Boudin Bakery Cafe, San Francisco",
+                    "transportation": "Flight Number: UA456, from New York to San Francisco, Departure Time: 08:00, Arrival Time: 11:10"
+                  },
+                  {
+                    "accommodation": "Hotel Zephyr, San Francisco",
+                    "attraction": "Palace of Fine Arts, San Francisco;Fisherman's Wharf, San Francisco",
+                    "breakfast": "B. Patisserie, San Francisco",
+                    "current_city": "San Francisco",
+                    "day": 2,
+                    "dinner": "Nopalito, San Francisco",
+                    "lunch": "Tadich Grill, San Francisco",
+                    "transportation": "-"
+                  },
+                  {
+                    "accommodation": "-",
+                    "attraction": "Golden Gate Park, San Francisco",
+                    "breakfast": "Blue Bottle Coffee, San Francisco",
+                    "current_city": "from San Francisco to New York",
+                    "day": 3,
+                    "dinner": "Miette, San Francisco",
+                    "lunch": "Zuni Cafe, San Francisco",
+                    "transportation": "Flight Number: UA789, from San Francisco to New York, Departure Time: 14:30, Arrival Time: 22:50"
+                  }
+                ]
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool_call_id": "call_vLRLDD2Fu5hEciidnwGKS5hC",
+              "name": "submit_travel_plan",
+              "result": "{\"accepted\":true}"
+            }
+          ],
+          "final_output": "=== Eric's Plan ===\nDay 1:\nCurrent City: from New York to San Francisco\nTransportation: Flight Number: UA456, from New York to San Francisco, Departure Time: 08:00, Arrival Time: 11:10\nBreakfast: Le Pain Quotidien, New York\nAttraction: Golden Gate Bridge, San Francisco;Alcatraz Island, San Francisco\nLunch: Boudin Bakery Cafe, San Francisco\nDinner: Nopa, San Francisco\nAccommodation: Hotel Zephyr, San Francisco\n\nDay 2:\nCurrent City: San Francisco\nTransportation: -\nBreakfast: B. Patisserie, San Francisco\nAttraction: Palace of Fine Arts, San Francisco;Fisherman's Wharf, San Francisco\nLunch: Tadich Grill, San Francisco\nDinner: Nopalito, San Francisco\nAccommodation: Hotel Zephyr, San Francisco\n\nDay 3:\nCurrent City: from San Francisco to New York\nTransportation: Flight Number: UA789, from San Francisco to New York, Departure Time: 14:30, Arrival Time: 22:50\nBreakfast: Blue Bottle Coffee, San Francisco\nAttraction: Golden Gate Park, San Francisco\nLunch: Zuni Cafe, San Francisco\nDinner: Miette, San Francisco\nAccommodation: -",
+          "raw_response": {
+            "content": null,
+            "toolCall": {
+              "arguments": {
+                "days": [
+                  {
+                    "accommodation": "Hotel Zephyr, San Francisco",
+                    "attraction": "Golden Gate Bridge, San Francisco;Alcatraz Island, San Francisco",
+                    "breakfast": "Le Pain Quotidien, New York",
+                    "current_city": "from New York to San Francisco",
+                    "day": 1,
+                    "dinner": "Nopa, San Francisco",
+                    "lunch": "Boudin Bakery Cafe, San Francisco",
+                    "transportation": "Flight Number: UA456, from New York to San Francisco, Departure Time: 08:00, Arrival Time: 11:10"
+                  },
+                  {
+                    "accommodation": "Hotel Zephyr, San Francisco",
+                    "attraction": "Palace of Fine Arts, San Francisco;Fisherman's Wharf, San Francisco",
+                    "breakfast": "B. Patisserie, San Francisco",
+                    "current_city": "San Francisco",
+                    "day": 2,
+                    "dinner": "Nopalito, San Francisco",
+                    "lunch": "Tadich Grill, San Francisco",
+                    "transportation": "-"
+                  },
+                  {
+                    "accommodation": "-",
+                    "attraction": "Golden Gate Park, San Francisco",
+                    "breakfast": "Blue Bottle Coffee, San Francisco",
+                    "current_city": "from San Francisco to New York",
+                    "day": 3,
+                    "dinner": "Miette, San Francisco",
+                    "lunch": "Zuni Cafe, San Francisco",
+                    "transportation": "Flight Number: UA789, from San Francisco to New York, Departure Time: 14:30, Arrival Time: 22:50"
+                  }
+                ]
+              },
+              "id": "call_vLRLDD2Fu5hEciidnwGKS5hC",
+              "name": "submit_travel_plan"
+            },
+            "usage": {
+              "completionTokens": 2609,
+              "promptTokens": 1533
+            }
+          }
+        }
+      ],
+      "background_status": {
+        "insomnia": {
+          "attempts": 2,
+          "complete": 2,
+          "failed": 0,
+          "pending": 0,
+          "processing": 0,
+          "terminal": 0,
+          "total": 2
+        },
+        "phylactery": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        },
+        "quiescent": true,
+        "reliquary": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        }
+      }
+    }
+  ],
+  "usage": {
+    "total_input_tokens": 18504,
+    "total_output_tokens": 6955,
+    "total_cost": 0.018536,
+    "task_agent": {
+      "total_input_tokens": 1533,
+      "total_output_tokens": 2609,
+      "total_cost": 0.00560125
+    },
+    "context_agent": {
+      "total_input_tokens": 2669,
+      "total_output_tokens": 1255,
+      "total_cost": 0.00317725
+    },
+    "query_agent": {
+      "total_input_tokens": 14302,
+      "total_output_tokens": 3091,
+      "total_cost": 0.0097575
+    }
+  }
+}

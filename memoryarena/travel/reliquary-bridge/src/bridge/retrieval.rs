@@ -5,6 +5,7 @@ use reliquary_memory::{
     MemoryRetrievalConfig,
 };
 use serde_json::json;
+use std::collections::HashMap;
 
 const DEFAULT_MEMORY_SEARCH_RESULTS: usize = 5;
 const MAX_MEMORY_SEARCH_RESULTS: usize = 10;
@@ -109,10 +110,45 @@ impl Bridge {
             .owner_id()
             .map_err(|error| error.to_string())?
             .ok_or_else(|| "Reliquary has no owner identity".to_string())?;
-        let hits = state
+        let summaries = state
             .host
-            .search_archive(query, limit)
+            .conversation_summaries()
             .map_err(|error| error.to_string())?;
+        let mut unique = HashMap::new();
+        for summary in summaries {
+            for leaf in summary.leaf_node_ids {
+                let hits = state
+                    .host
+                    .search_conversation_branch(&summary.conversation_id, &leaf, query, limit)
+                    .map_err(|error| error.to_string())?;
+                for hit in hits {
+                    let key = (
+                        hit.fragment.conversation_id.clone(),
+                        hit.fragment.start_node_id.clone(),
+                        hit.fragment.end_node_id.clone(),
+                    );
+                    unique.entry(key).or_insert(hit);
+                }
+            }
+        }
+        let mut hits = unique.into_values().collect::<Vec<_>>();
+        hits.sort_by(|left, right| {
+            right
+                .score
+                .total_cmp(&left.score)
+                .then_with(|| {
+                    left.fragment
+                        .conversation_id
+                        .cmp(&right.fragment.conversation_id)
+                })
+                .then_with(|| {
+                    left.fragment
+                        .start_node_id
+                        .cmp(&right.fragment.start_node_id)
+                })
+                .then_with(|| left.fragment.end_node_id.cmp(&right.fragment.end_node_id))
+        });
+        hits.truncate(limit);
         Ok(json!({
             "ownerId": owner_id,
             "items": hits.into_iter().map(|hit| source_hit(

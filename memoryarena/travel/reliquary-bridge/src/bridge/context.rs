@@ -1,7 +1,9 @@
 use super::*;
 use crate::context_ops::{checkpoint_for_view, context_view};
 use serde_json::json;
-use warlock_context::{ContextRole, DEFAULT_COMPACTION_TRIGGER_PERCENT};
+use warlock_context::{
+    ContextMessage, ContextRole, ContextTokenCounter, DEFAULT_COMPACTION_TRIGGER_PERCENT,
+};
 
 impl Bridge {
     pub(super) fn transcript(&self, session_id: &str) -> Result<Value, String> {
@@ -62,18 +64,33 @@ impl Bridge {
             .ok_or_else(|| "session has no durable leaf".to_string())?;
         let view = context_view(&state.host, session_id, leaf)?;
         let checkpoint = checkpoint_for_view(&state.host, session_id, &view)?;
+        let counter = BridgeTokenCounter;
+        let budget = warlock_context::compaction_budget(context_limit, trigger)
+            .map_err(|error| error.to_string())?;
+        let current_tokens = warlock_context::request_messages(&view, checkpoint.as_ref())
+            .iter()
+            .fold(0_u64, |sum, message| {
+                sum.saturating_add(counter.count_message(message))
+            });
+        let current_tokens = if resume_pending {
+            current_tokens.max(budget.trigger_tokens)
+        } else {
+            current_tokens
+        };
         let plan = warlock_context::plan_session_compaction(
             &view,
             checkpoint.as_ref(),
-            resume_pending,
-            Some(context_limit),
-            trigger,
-        );
+            current_tokens,
+            budget,
+            &counter,
+        )
+        .map_err(|error| error.to_string())?;
         Ok(match plan {
             Some(plan) => json!({
                 "needed": true,
                 "throughMessageId": plan.through_message_id,
                 "instructions": plan.instructions,
+                "summaryTokenLimit": plan.summary_token_limit,
                 "messages": plan.messages.into_iter().map(context_message).collect::<Vec<_>>()
             }),
             None => json!({"needed": false}),
@@ -96,7 +113,8 @@ impl Bridge {
             context_view(&state.host, session_id, leaf)?
         };
         let checkpoint = checkpoint_for_view(&state.host, session_id, &view)?;
-        let summary = warlock_context::normalize_summary(summary, context_limit)?;
+        let summary =
+            warlock_context::normalize_summary(summary, context_limit, &BridgeTokenCounter)?;
         let record = state
             .host
             .put_conversation_compaction(
@@ -123,4 +141,16 @@ fn context_message(message: warlock_context::ContextMessage) -> Value {
         },
         "content": message.content,
     })
+}
+
+struct BridgeTokenCounter;
+
+impl ContextTokenCounter for BridgeTokenCounter {
+    fn count_text(&self, text: &str) -> u64 {
+        u64::try_from(text.len()).unwrap_or(u64::MAX)
+    }
+
+    fn count_message(&self, message: &ContextMessage) -> u64 {
+        self.count_text(&message.content).saturating_add(8)
+    }
 }

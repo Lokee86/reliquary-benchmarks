@@ -1,0 +1,260 @@
+{
+  "metadata": {
+    "model": "openai/gpt-5-mini",
+    "reliquary": {
+      "conversations": [],
+      "phyOwnerId": "phy-005739b5-ecf0-48df-8366-e8a979d5c82b",
+      "phyPath": "C:\\!bin\\workspace\\continuity-benchmarks\\memoryarena\\travel\\runs\\task1-reliquary-gpt5mini-three-agent-eric-smoke-v3\\task-1.phy",
+      "relOwnerId": "proj-5bec7f31-8b6a-41df-84f1-a6bfde373531",
+      "relPath": "C:\\!bin\\workspace\\continuity-benchmarks\\memoryarena\\travel\\runs\\task1-reliquary-gpt5mini-three-agent-eric-smoke-v3\\task-1.prj.rel",
+      "resumed": false,
+      "finalBackgroundStatus": {
+        "insomnia": {
+          "attempts": 2,
+          "complete": 2,
+          "failed": 0,
+          "pending": 0,
+          "processing": 0,
+          "terminal": 0,
+          "total": 2
+        },
+        "phylactery": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        },
+        "quiescent": true,
+        "reliquary": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        }
+      }
+    },
+    "task_id": 1,
+    "forced_plan_tool": true,
+    "execute_preflight": false,
+    "context_task_separation": true,
+    "context_agent": true,
+    "bounded_query_agent": true,
+    "task_agent_memory_tools": false,
+    "phase_gated_context_search": false,
+    "same_context_handoff": false,
+    "retrieval_workers": false,
+    "search_reopen_enabled": false,
+    "pre_inference_memory_injection": false,
+    "reasoning_effort": "medium",
+    "resumed": false
+  },
+  "travellers": [
+    {
+      "person_idx": 1,
+      "name": "Eric",
+      "query": "I am Eric.\nI'm joining Jennifer for this trip.\nFor breakfast on the second day, I'm looking for a restaurant serving Desserts and Bakery food, with prices around $67.6â€“$80.4 per person.\n\nFor dinner on the second day, I want a Mexican restaurant costing about $70.3â€“$81.7 per person.\n\nOn the third day, I'd like lunch at a place priced around $67.8â€“$76.2 per person, with a rating between 4.6 and 5.2.\n\nFor dinner on the third day, I'm seeking a spot serving Desserts and French food, costing approximately $22.3â€“$41.7 per person.",
+      "final_plan": "=== Eric's Plan ===\nDay 1:\nCurrent City: from New York to San Francisco\nTransportation: Flight Number: UA412, from New York to San Francisco, Departure Time: 2026-09-10 08:00, Arrival Time: 2026-09-10 11:45\nBreakfast: Blue Bottle Coffee, San Francisco\nAttraction: Golden Gate Bridge, San Francisco;Alcatraz Island, San Francisco\nLunch: Ferry Building Marketplace, San Francisco\nDinner: House of Prime Rib, San Francisco\nAccommodation: Hilton San Francisco Union Square, San Francisco\n\nDay 2:\nCurrent City: San Francisco\nTransportation: -\nBreakfast: Tartine Bakery, San Francisco\nAttraction: Exploratorium, San Francisco;de Young Museum, San Francisco\nLunch: The Slanted Door, San Francisco\nDinner: Nopalito, San Francisco\nAccommodation: Hilton San Francisco Union Square, San Francisco\n\nDay 3:\nCurrent City: from San Francisco to New York\nTransportation: Flight Number: UA421, from San Francisco to New York, Departure Time: 2026-09-12 13:00, Arrival Time: 2026-09-12 21:30\nBreakfast: Boudin Bakery, San Francisco\nAttraction: Palace of Fine Arts, San Francisco\nLunch: Zuni Café, San Francisco\nDinner: Café de la Presse, San Francisco\nAccommodation: -",
+      "structured_plan": [
+        {
+          "day": 1,
+          "current_city": "from New York to San Francisco",
+          "transportation": "Flight Number: UA412, from New York to San Francisco, Departure Time: 2026-09-10 08:00, Arrival Time: 2026-09-10 11:45",
+          "breakfast": "Blue Bottle Coffee, San Francisco",
+          "attraction": "Golden Gate Bridge, San Francisco;Alcatraz Island, San Francisco",
+          "lunch": "Ferry Building Marketplace, San Francisco",
+          "dinner": "House of Prime Rib, San Francisco",
+          "accommodation": "Hilton San Francisco Union Square, San Francisco"
+        },
+        {
+          "day": 2,
+          "current_city": "San Francisco",
+          "transportation": "-",
+          "breakfast": "Tartine Bakery, San Francisco",
+          "attraction": "Exploratorium, San Francisco;de Young Museum, San Francisco",
+          "lunch": "The Slanted Door, San Francisco",
+          "dinner": "Nopalito, San Francisco",
+          "accommodation": "Hilton San Francisco Union Square, San Francisco"
+        },
+        {
+          "day": 3,
+          "current_city": "from San Francisco to New York",
+          "transportation": "Flight Number: UA421, from San Francisco to New York, Departure Time: 2026-09-12 13:00, Arrival Time: 2026-09-12 21:30",
+          "breakfast": "Boudin Bakery, San Francisco",
+          "attraction": "Palace of Fine Arts, San Francisco",
+          "lunch": "Zuni Café, San Francisco",
+          "dinner": "Café de la Presse, San Francisco",
+          "accommodation": "-"
+        }
+      ],
+      "context_search": {
+        "architecture": "context-agent/query-agent/task-agent",
+        "context_agent_steps": 2,
+        "memory_queries": 1,
+        "query_retrieval_calls": 1,
+        "forced_query_returns": 0,
+        "forced_context_return": false,
+        "context_package": "Current task assertions (treated as given): Eric (current user) is joining Jennifer for a trip and has specified desired meals for day 2 (breakfast: Desserts & Bakery, price ~$67.6–$80.4 per person; dinner: Mexican, ~$70.3–$81.7) and day 3 (lunch: price ~$67.8–$76.2, rating 4.6–5.2; dinner: Desserts & French, ~$22.3–$41.7).\n\nRecovered prior historical state from memory queries:\n- No memories found documenting Jennifer’s existing restaurant bookings, meal preferences, or planned meals for day 2 (breakfast and dinner) or day 3 (lunch and dinner).\n- The only recovered memory value: \"The user's name is Jennifer.\" (preserve exact string).\n\nImplication: There are no recorded predecessor reservations, selected restaurants, explicit cuisine preferences, price ranges, or ratings for Jennifer in memory that the Task Agent should preserve or merge with Eric’s current meal requests.",
+        "unresolved": [
+          "Jennifer's restaurant bookings for Day 2 breakfast (restaurant, cuisine, price range, rating)",
+          "Jennifer's restaurant bookings for Day 2 dinner (restaurant, cuisine, price range, rating)",
+          "Jennifer's restaurant bookings for Day 3 lunch (restaurant, cuisine, price range, rating)",
+          "Jennifer's restaurant bookings for Day 3 dinner (restaurant, cuisine, price range, rating)",
+          "Any pre-existing meal preferences or constraints for Jennifer relevant to these meals (dietary restrictions, accessibility, preferred cuisines, budget bounds)",
+          "Any shared reservations or group bookings already made for the trip that include Jennifer"
+        ],
+        "queries": [
+          {
+            "question": "For the trip that Eric is joining, what existing restaurant bookings, meal preferences, or planned meals does Jennifer have for day 2 (breakfast and dinner) and day 3 (lunch and dinner)? Specify exact restaurants, cuisines, price ranges, and ratings if available.",
+            "resolved": false,
+            "answer": "No memories were found documenting Jennifer’s existing restaurant bookings, meal preferences, or planned meals for the trip Eric is joining for day 2 (breakfast and dinner) or day 3 (lunch and dinner). The only retrieved memory was a single identity fact: “The user's name is Jennifer.” No restaurants, cuisines, price ranges, ratings, or meal plans were recovered from the memory store for those days.",
+            "retrieval_calls": 1,
+            "forced_return": false
+          }
+        ]
+      },
+      "steps": [
+        {
+          "step_idx": 0,
+          "thought": null,
+          "tool_calls": [
+            {
+              "id": "call_p5t0lM7QcudPqK6H9IDxRfs8",
+              "name": "submit_travel_plan",
+              "args": {
+                "days": [
+                  {
+                    "accommodation": "Hilton San Francisco Union Square, San Francisco",
+                    "attraction": "Golden Gate Bridge, San Francisco;Alcatraz Island, San Francisco",
+                    "breakfast": "Blue Bottle Coffee, San Francisco",
+                    "current_city": "from New York to San Francisco",
+                    "day": 1,
+                    "dinner": "House of Prime Rib, San Francisco",
+                    "lunch": "Ferry Building Marketplace, San Francisco",
+                    "transportation": "Flight Number: UA412, from New York to San Francisco, Departure Time: 2026-09-10 08:00, Arrival Time: 2026-09-10 11:45"
+                  },
+                  {
+                    "accommodation": "Hilton San Francisco Union Square, San Francisco",
+                    "attraction": "Exploratorium, San Francisco;de Young Museum, San Francisco",
+                    "breakfast": "Tartine Bakery, San Francisco",
+                    "current_city": "San Francisco",
+                    "day": 2,
+                    "dinner": "Nopalito, San Francisco",
+                    "lunch": "The Slanted Door, San Francisco",
+                    "transportation": "-"
+                  },
+                  {
+                    "accommodation": "-",
+                    "attraction": "Palace of Fine Arts, San Francisco",
+                    "breakfast": "Boudin Bakery, San Francisco",
+                    "current_city": "from San Francisco to New York",
+                    "day": 3,
+                    "dinner": "Café de la Presse, San Francisco",
+                    "lunch": "Zuni Café, San Francisco",
+                    "transportation": "Flight Number: UA421, from San Francisco to New York, Departure Time: 2026-09-12 13:00, Arrival Time: 2026-09-12 21:30"
+                  }
+                ]
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool_call_id": "call_p5t0lM7QcudPqK6H9IDxRfs8",
+              "name": "submit_travel_plan",
+              "result": "{\"accepted\":true}"
+            }
+          ],
+          "final_output": "=== Eric's Plan ===\nDay 1:\nCurrent City: from New York to San Francisco\nTransportation: Flight Number: UA412, from New York to San Francisco, Departure Time: 2026-09-10 08:00, Arrival Time: 2026-09-10 11:45\nBreakfast: Blue Bottle Coffee, San Francisco\nAttraction: Golden Gate Bridge, San Francisco;Alcatraz Island, San Francisco\nLunch: Ferry Building Marketplace, San Francisco\nDinner: House of Prime Rib, San Francisco\nAccommodation: Hilton San Francisco Union Square, San Francisco\n\nDay 2:\nCurrent City: San Francisco\nTransportation: -\nBreakfast: Tartine Bakery, San Francisco\nAttraction: Exploratorium, San Francisco;de Young Museum, San Francisco\nLunch: The Slanted Door, San Francisco\nDinner: Nopalito, San Francisco\nAccommodation: Hilton San Francisco Union Square, San Francisco\n\nDay 3:\nCurrent City: from San Francisco to New York\nTransportation: Flight Number: UA421, from San Francisco to New York, Departure Time: 2026-09-12 13:00, Arrival Time: 2026-09-12 21:30\nBreakfast: Boudin Bakery, San Francisco\nAttraction: Palace of Fine Arts, San Francisco\nLunch: Zuni Café, San Francisco\nDinner: Café de la Presse, San Francisco\nAccommodation: -",
+          "raw_response": {
+            "content": null,
+            "toolCall": {
+              "arguments": {
+                "days": [
+                  {
+                    "accommodation": "Hilton San Francisco Union Square, San Francisco",
+                    "attraction": "Golden Gate Bridge, San Francisco;Alcatraz Island, San Francisco",
+                    "breakfast": "Blue Bottle Coffee, San Francisco",
+                    "current_city": "from New York to San Francisco",
+                    "day": 1,
+                    "dinner": "House of Prime Rib, San Francisco",
+                    "lunch": "Ferry Building Marketplace, San Francisco",
+                    "transportation": "Flight Number: UA412, from New York to San Francisco, Departure Time: 2026-09-10 08:00, Arrival Time: 2026-09-10 11:45"
+                  },
+                  {
+                    "accommodation": "Hilton San Francisco Union Square, San Francisco",
+                    "attraction": "Exploratorium, San Francisco;de Young Museum, San Francisco",
+                    "breakfast": "Tartine Bakery, San Francisco",
+                    "current_city": "San Francisco",
+                    "day": 2,
+                    "dinner": "Nopalito, San Francisco",
+                    "lunch": "The Slanted Door, San Francisco",
+                    "transportation": "-"
+                  },
+                  {
+                    "accommodation": "-",
+                    "attraction": "Palace of Fine Arts, San Francisco",
+                    "breakfast": "Boudin Bakery, San Francisco",
+                    "current_city": "from San Francisco to New York",
+                    "day": 3,
+                    "dinner": "Café de la Presse, San Francisco",
+                    "lunch": "Zuni Café, San Francisco",
+                    "transportation": "Flight Number: UA421, from San Francisco to New York, Departure Time: 2026-09-12 13:00, Arrival Time: 2026-09-12 21:30"
+                  }
+                ]
+              },
+              "id": "call_p5t0lM7QcudPqK6H9IDxRfs8",
+              "name": "submit_travel_plan"
+            },
+            "usage": {
+              "completionTokens": 2650,
+              "promptTokens": 1789
+            }
+          }
+        }
+      ],
+      "background_status": {
+        "insomnia": {
+          "attempts": 2,
+          "complete": 2,
+          "failed": 0,
+          "pending": 0,
+          "processing": 0,
+          "terminal": 0,
+          "total": 2
+        },
+        "phylactery": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        },
+        "quiescent": true,
+        "reliquary": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        }
+      }
+    }
+  ],
+  "usage": {
+    "total_input_tokens": 5924,
+    "total_output_tokens": 5107,
+    "total_cost": 0.011694999999999999,
+    "task_agent": {
+      "total_input_tokens": 1789,
+      "total_output_tokens": 2650,
+      "total_cost": 0.00574725
+    },
+    "context_agent": {
+      "total_input_tokens": 1903,
+      "total_output_tokens": 1750,
+      "total_cost": 0.00397575
+    },
+    "query_agent": {
+      "total_input_tokens": 2232,
+      "total_output_tokens": 707,
+      "total_cost": 0.001972
+    }
+  }
+}

@@ -6,9 +6,15 @@ MEMORY_SEARCH = {
         "parameters": {
             "type": "object",
             "properties": {
-                "query": {
-                    "type": "string",
-                    "description": "Focused semantic Memory search query, at most 512 UTF-8 bytes.",
+                "queries": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 4,
+                    "items": {"type": "string", "maxLength": 512},
+                    "description": (
+                        "One to four focused semantic Memory search queries. Use distinct semantic "
+                        "angles when the task may refer to several pieces of prior state."
+                    ),
                 },
                 "limit": {
                     "type": "integer",
@@ -23,7 +29,7 @@ MEMORY_SEARCH = {
                     "description": "Maximum Memory-Web graph traversal depth. Use 3 normally.",
                 },
             },
-            "required": ["query", "limit", "depth"],
+            "required": ["queries", "limit", "depth"],
             "additionalProperties": False,
         },
     },
@@ -127,12 +133,23 @@ ECHO_READ = {
 }
 
 
-def history_tools(compacted=False, provenance=False, echo=False):
-    tools = [MEMORY_SEARCH, ARCHIVE_SEARCH]
+def history_tools(
+    compacted=False,
+    memory_search=True,
+    provenance=False,
+    archive=False,
+    archive_search=True,
+    echo=False,
+):
+    tools = []
+    if memory_search:
+        tools.append(MEMORY_SEARCH)
     if compacted:
         tools.append(LIVE_TRANSCRIPT_SEARCH)
     if provenance:
         tools.append(MEMORY_PROVENANCE)
+    if archive and archive_search:
+        tools.append(ARCHIVE_SEARCH)
     if echo:
         tools.append(ECHO_READ)
     return tools

@@ -1,62 +1,98 @@
 import json
 
-from env.env_systems.travel_planner_env.clients.base_client import ModelResponse, ToolCall
-from env.env_systems.travel_planner_env.clients.openai_client import OpenAIClient
+from env.env_systems.travel_planner_env.clients.base_client import (
+    BaseModelClient,
+    ModelResponse,
+    ToolCall,
+)
+from env.env_systems.travel_planner_env.cost_tracker import CostTracker
 
 
-class RequiredToolOpenAIClient(OpenAIClient):
-    """MemoryArena OpenAI-compatible client with one required tool call per round."""
+class RequiredToolBridgeClient(BaseModelClient):
+    """Required-tool model client backed by the benchmark Rust sidecar."""
 
-    def __init__(self, model_name, api_key=None, base_url=None):
-        super().__init__(model_name=model_name, api_key=api_key, base_url=base_url)
-        self.cost_tracker.model_name = model_name.rsplit("/", 1)[-1]
+    def __init__(
+        self,
+        model_name,
+        max_completion_tokens=32768,
+        reasoning_effort="medium",
+    ):
+        super().__init__(model_name)
+        self.adapter = None
+        self.max_completion_tokens = max_completion_tokens
+        self.reasoning_effort = reasoning_effort
+        self.cost_tracker = CostTracker(model_name.rsplit("/", 1)[-1])
 
-    def chat_with_tools(self, messages, tools, temperature=0.0, max_tokens=32768):
+    def bind(self, adapter):
+        self.adapter = adapter
+
+    def chat_with_tools(self, messages, tools, temperature=0.0, max_tokens=None):
+        del temperature
+        if max_tokens is None:
+            max_tokens = self.max_completion_tokens
+        if self.adapter is None:
+            raise RuntimeError("required-tool bridge client is not bound to a Reliquary adapter")
         if not tools:
             raise ValueError("required-tool client requires at least one tool")
-        kwargs = {
-            "model": self.model_name,
-            "messages": messages,
-            "tools": tools,
-            "tool_choice": "required",
-            "parallel_tool_calls": False,
-        }
-        if _is_gpt5(self.model_name):
-            kwargs["max_completion_tokens"] = max_tokens
-        else:
-            kwargs["temperature"] = temperature
-            kwargs["max_tokens"] = max_tokens
-        response = self.client.chat.completions.create(**kwargs)
-        self._track(response)
-        message = response.choices[0].message
-        calls = message.tool_calls or []
-        if len(calls) != 1:
-            raise ValueError(
-                f"benchmark requires exactly one tool call per model round, received {len(calls)}"
-            )
-        call = calls[0]
+        response = self.adapter.agent_chat(
+            self.model_name,
+            messages,
+            tools,
+            max_completion_tokens=max_tokens,
+            reasoning_effort=self.reasoning_effort,
+        )
+        calls = response.get("toolCalls") or [response["toolCall"]]
+        usage = response.get("usage", {})
+        prompt_tokens = int(usage.get("promptTokens", 0))
+        completion_tokens = int(usage.get("completionTokens", 0))
+        self.total_input_tokens += prompt_tokens
+        self.total_output_tokens += completion_tokens
+        self.cost_tracker.add_usage(
+            input_tokens=prompt_tokens,
+            output_tokens=completion_tokens,
+        )
         return ModelResponse(
-            content=message.content,
+            content=response.get("content"),
             tool_calls=[
                 ToolCall(
-                    id=call.id,
-                    name=call.function.name,
-                    arguments=json.loads(call.function.arguments),
+                    id=call["id"],
+                    name=call["name"],
+                    arguments=call["arguments"],
                 )
+                for call in calls
             ],
             raw_response=response,
         )
 
-    def _track(self, response):
-        if not response.usage:
-            return
-        self.total_input_tokens += response.usage.prompt_tokens
-        self.total_output_tokens += response.usage.completion_tokens
-        self.cost_tracker.add_usage(
-            input_tokens=response.usage.prompt_tokens,
-            output_tokens=response.usage.completion_tokens,
-        )
+    def format_tool_result(self, tool_call_id, result, name=None):
+        del name
+        return {
+            "role": "tool",
+            "tool_call_id": tool_call_id,
+            "content": result,
+        }
 
+    def format_assistant_tool_calls(self, tool_calls):
+        return {
+            "role": "assistant",
+            "content": None,
+            "tool_calls": [
+                {
+                    "id": call.id,
+                    "type": "function",
+                    "function": {
+                        "name": call.name,
+                        "arguments": json.dumps(call.arguments),
+                    },
+                }
+                for call in tool_calls
+            ],
+        }
 
-def _is_gpt5(model_name):
-    return model_name.rsplit("/", 1)[-1].startswith("gpt-5")
+    def get_usage_stats(self):
+        cost = self.cost_tracker.get_cost()
+        return {
+            "total_input_tokens": cost["input_tokens"],
+            "total_output_tokens": cost["output_tokens"],
+            "total_cost": cost["total_cost"],
+        }

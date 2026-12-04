@@ -2,7 +2,7 @@ use super::*;
 use crate::views;
 use reliquary_memory::{
     ConfiguredRuntime, Cva, EpisodePolicy, InsomniaWorkerConfig, InteractionRole,
-    InteractionRuntime, Phylactery, ReliquaryRuntimeHost,
+    InteractionRuntime, ModelSwitchboard, Phylactery, ReliquaryConfig, ReliquaryRuntimeHost,
 };
 use serde_json::json;
 use std::collections::HashMap;
@@ -23,16 +23,54 @@ impl Bridge {
         }
         ensure_parent(rel_path)?;
         ensure_parent(phy_path)?;
-        if Path::new(rel_path).exists() || Path::new(phy_path).exists() {
-            return Err("benchmark REL/PHY paths must not already exist".into());
+        let rel_exists = Path::new(rel_path).exists();
+        let phy_exists = Path::new(phy_path).exists();
+        if rel_exists != phy_exists {
+            return Err("benchmark REL/PHY must either both exist or both be absent".into());
         }
+        let config =
+            ReliquaryConfig::open(Path::new(config_path)).map_err(|error| error.to_string())?;
+        let embedding = config.models.embedding.as_ref().ok_or_else(|| {
+            "benchmark agent requires the configured OpenRouter embedding route".to_string()
+        })?;
+        let agent_chat_url = agent_chat_url(
+            embedding
+                .url
+                .as_deref()
+                .ok_or_else(|| "configured embedding route has no URL".to_string())?,
+        )?;
+        let switchboard = ModelSwitchboard::new(config.models.clone(), config.credentials.clone())
+            .map_err(|error| error.to_string())?;
+        let agent_auth = switchboard
+            .embedding_auth()
+            .ok_or_else(|| "configured embedding route has no API-key auth".to_string())?;
         let configured =
             ConfiguredRuntime::open(Path::new(config_path)).map_err(|error| error.to_string())?;
         let routes = configured
             .runtime_routes()
             .map_err(|error| error.to_string())?;
-        let rel = Cva::create_project(rel_path).map_err(|error| error.to_string())?;
-        let phy = Phylactery::create(phy_path).map_err(|error| error.to_string())?;
+        let rel = if rel_exists {
+            Cva::open_project(rel_path).map_err(|error| error.to_string())?
+        } else {
+            Cva::create_project(rel_path).map_err(|error| error.to_string())?
+        };
+        let conversations = rel
+            .conversation_summaries()
+            .into_iter()
+            .map(|summary| {
+                json!({
+                    "conversationId": summary.conversation_id,
+                    "leafNodeIds": summary.leaf_node_ids,
+                    "turnCount": summary.turn_count,
+                    "latestTimestampNs": summary.latest_timestamp_ns,
+                })
+            })
+            .collect::<Vec<_>>();
+        let phy = if phy_exists {
+            Phylactery::open(phy_path).map_err(|error| error.to_string())?
+        } else {
+            Phylactery::create(phy_path).map_err(|error| error.to_string())?
+        };
         let policy = EpisodePolicy::default();
         let host = ReliquaryRuntimeHost::start_with_phylactery(
             InteractionRuntime::new(rel),
@@ -50,12 +88,16 @@ impl Bridge {
             routes,
             policy,
             leaves: HashMap::new(),
+            agent_auth,
+            agent_chat_url,
         });
         Ok(json!({
             "relPath": rel_path,
             "phyPath": phy_path,
             "relOwnerId": rel_owner,
             "phyOwnerId": phy_owner,
+            "resumed": rel_exists,
+            "conversations": conversations,
         }))
     }
 
@@ -161,6 +203,15 @@ pub(super) fn now_ns() -> Result<i64, String> {
         .map_err(|error| error.to_string())?
         .as_nanos();
     i64::try_from(nanos).map_err(|_| "system timestamp exceeds i64 nanoseconds".into())
+}
+
+fn agent_chat_url(embedding_url: &str) -> Result<String, String> {
+    let trimmed = embedding_url.trim().trim_end_matches('/');
+    if trimmed.is_empty() {
+        return Err("configured embedding URL is empty".into());
+    }
+    let base = trimmed.strip_suffix("/embeddings").unwrap_or(trimmed);
+    Ok(format!("{base}/chat/completions"))
 }
 
 fn ensure_parent(path: &str) -> Result<(), String> {

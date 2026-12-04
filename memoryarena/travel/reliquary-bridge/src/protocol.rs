@@ -11,6 +11,13 @@ pub struct Envelope {
 #[serde(tag = "op", rename_all = "snake_case")]
 pub enum Command {
     Ping,
+    AgentChat {
+        model: String,
+        messages: serde_json::Value,
+        tools: serde_json::Value,
+        max_completion_tokens: Option<u32>,
+        reasoning_effort: Option<String>,
+    },
     Init {
         config_path: String,
         rel_path: String,

@@ -18,6 +18,7 @@ class ReliquaryAdapter:
             stdout=subprocess.PIPE,
             stderr=None,
             text=True,
+            encoding="utf-8",
             bufsize=1,
         )
 
@@ -45,7 +46,7 @@ class ReliquaryAdapter:
         response = json.loads(line)
         if response.get("id") != request_id:
             raise ReliquaryBridgeError(
-                f"Reliquary bridge response id mismatch: {response.get('id')} != {request_id}"
+                f"Reliquary bridge response id mismatch: {response.get('id')} != {request_id}; response={response}"
             )
         if not response.get("ok"):
             raise ReliquaryBridgeError(response.get("error", "unknown bridge error"))
@@ -57,6 +58,23 @@ class ReliquaryAdapter:
             config_path=str(config_path),
             rel_path=str(rel_path),
             phy_path=str(phy_path),
+        )
+
+    def agent_chat(
+        self,
+        model,
+        messages,
+        tools,
+        max_completion_tokens=32768,
+        reasoning_effort="medium",
+    ):
+        return self.request(
+            "agent_chat",
+            model=model,
+            messages=messages,
+            tools=tools,
+            max_completion_tokens=max_completion_tokens,
+            reasoning_effort=reasoning_effort,
         )
 
     def open_session(self, session_id, resume_from=None):

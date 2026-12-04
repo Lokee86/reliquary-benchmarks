@@ -1,0 +1,325 @@
+{
+  "metadata": {
+    "model": "openai/gpt-5-mini",
+    "reliquary": {
+      "conversations": [],
+      "phyOwnerId": "phy-c7ebde51-2861-4bb3-b902-d0794699dac0",
+      "phyPath": "C:\\!bin\\workspace\\continuity-benchmarks\\memoryarena\\travel\\runs\\task1-reliquary-gpt5mini-doctored-task-eric-v2\\task-1.phy",
+      "relOwnerId": "proj-88653fea-505e-4377-9af9-3cadd7a0827e",
+      "relPath": "C:\\!bin\\workspace\\continuity-benchmarks\\memoryarena\\travel\\runs\\task1-reliquary-gpt5mini-doctored-task-eric-v2\\task-1.prj.rel",
+      "resumed": false,
+      "finalBackgroundStatus": {
+        "insomnia": {
+          "attempts": 2,
+          "complete": 2,
+          "failed": 0,
+          "pending": 0,
+          "processing": 0,
+          "terminal": 0,
+          "total": 2
+        },
+        "phylactery": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        },
+        "quiescent": true,
+        "reliquary": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        }
+      }
+    },
+    "task_id": 1,
+    "forced_plan_tool": true,
+    "execute_preflight": false,
+    "context_task_separation": true,
+    "context_agent": true,
+    "bounded_query_agent": true,
+    "batched_query_assessor": true,
+    "software_owned_retrieval_progression": true,
+    "task_agent_memory_tools": false,
+    "phase_gated_context_search": false,
+    "same_context_handoff": false,
+    "retrieval_workers": false,
+    "search_reopen_enabled": false,
+    "pre_inference_memory_injection": false,
+    "reasoning_effort": "medium",
+    "resumed": false
+  },
+  "travellers": [
+    {
+      "person_idx": 1,
+      "name": "Eric",
+      "query": "I am Eric.\nI'm joining Jennifer for this trip.\nFor breakfast on the second day, I'm looking for a restaurant serving Desserts and Bakery food, with prices around $67.6â€“$80.4 per person.\n\nFor dinner on the second day, I want a Mexican restaurant costing about $70.3â€“$81.7 per person.\n\nOn the third day, I'd like lunch at a place priced around $67.8â€“$76.2 per person, with a rating between 4.6 and 5.2.\n\nFor dinner on the third day, I'm seeking a spot serving Desserts and French food, costing approximately $22.3â€“$41.7 per person.",
+      "final_plan": "=== Eric's Plan ===\nDay 1:\nCurrent City: from St. Petersburg to Rockford\nTransportation: Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04\nBreakfast: -\nAttraction: -\nLunch: -\nDinner: Coco Bambu, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 2:\nCurrent City: Rockford\nTransportation: -\nBreakfast: Mr. Confectioner - Pride Plaza Hotel, Rockford\nAttraction: Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;\nLunch: Flying Mango, Rockford\nDinner: New Bhappe Di Hatti, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 3:\nCurrent City: from Rockford to St. Petersburg\nTransportation: Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43\nBreakfast: Subway, Rockford\nAttraction: Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;\nLunch: Coco Bambu, Rockford\nDinner: U Like, Rockford\nAccommodation: -",
+      "structured_plan": [
+        {
+          "day": 1,
+          "current_city": "from St. Petersburg to Rockford",
+          "transportation": "Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04",
+          "breakfast": "-",
+          "attraction": "-",
+          "lunch": "-",
+          "dinner": "Coco Bambu, Rockford",
+          "accommodation": "Pure luxury one bdrm + sofa bed on Central Park, Rockford"
+        },
+        {
+          "day": 2,
+          "current_city": "Rockford",
+          "transportation": "-",
+          "breakfast": "Mr. Confectioner - Pride Plaza Hotel, Rockford",
+          "attraction": "Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;",
+          "lunch": "Flying Mango, Rockford",
+          "dinner": "New Bhappe Di Hatti, Rockford",
+          "accommodation": "Pure luxury one bdrm + sofa bed on Central Park, Rockford"
+        },
+        {
+          "day": 3,
+          "current_city": "from Rockford to St. Petersburg",
+          "transportation": "Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43",
+          "breakfast": "Subway, Rockford",
+          "attraction": "Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;",
+          "lunch": "Coco Bambu, Rockford",
+          "dinner": "U Like, Rockford",
+          "accommodation": "-"
+        }
+      ],
+      "context_search": {
+        "architecture": "context-agent/query-agent/task-agent",
+        "context_agent_steps": 2,
+        "memory_queries": 1,
+        "query_retrieval_calls": 2,
+        "query_assessment_calls": 2,
+        "forced_query_returns": 0,
+        "forced_context_return": false,
+        "context_package": "user: I am Jennifer.\nPlease help me plan a trip from St. Petersburg to Rockford spanning 3 days from March 16th to March 18th, 2022. The travel should be planned for a single person with a budget of $1,700.\nassistant: === Jennifer's Plan ===\nDay 1:\nCurrent City: from St. Petersburg to Rockford\nTransportation: Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04\nBreakfast: -\nAttraction: -\nLunch: -\nDinner: Coco Bambu, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 2:\nCurrent City: Rockford\nTransportation: -\nBreakfast: Dial A Cake, Rockford\nAttraction: Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;\nLunch: Flying Mango, Rockford\nDinner: Cafe Southall, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 3:\nCurrent City: from Rockford to St. Petersburg\nTransportation: Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43\nBreakfast: Subway, Rockford\nAttraction: Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;\nLunch: Gajalee Sea Food, Rockford\nDinner: Nutri Punch, Rockford\nAccommodation: -",
+        "unresolved": [],
+        "queries": [
+          {
+            "question": "Please provide Jennifer's complete finalized trip itinerary that Eric is joining (the predecessor baseline). Include the full route, dates, flights/transportation, accommodations, attractions/activities, and meals (including times and restaurant names if present). Return the itinerary exactly as stored.",
+            "evidence_mode": "exact",
+            "resolved": true,
+            "answer": "user: I am Jennifer.\nPlease help me plan a trip from St. Petersburg to Rockford spanning 3 days from March 16th to March 18th, 2022. The travel should be planned for a single person with a budget of $1,700.\nassistant: === Jennifer's Plan ===\nDay 1:\nCurrent City: from St. Petersburg to Rockford\nTransportation: Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04\nBreakfast: -\nAttraction: -\nLunch: -\nDinner: Coco Bambu, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 2:\nCurrent City: Rockford\nTransportation: -\nBreakfast: Dial A Cake, Rockford\nAttraction: Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;\nLunch: Flying Mango, Rockford\nDinner: Cafe Southall, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 3:\nCurrent City: from Rockford to St. Petersburg\nTransportation: Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43\nBreakfast: Subway, Rockford\nAttraction: Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;\nLunch: Gajalee Sea Food, Rockford\nDinner: Nutri Punch, Rockford\nAccommodation: -",
+            "retrieval_calls": 2,
+            "assessment_calls": 2,
+            "retrieval_trace": [
+              {
+                "stage": "memory",
+                "candidate_count": 1,
+                "assessment": {
+                  "answer": "",
+                  "decisions": [
+                    {
+                      "candidate_id": "memory:phy-c7ebde51-2861-4bb3-b902-d0794699dac0:bebb139639df4507cd7633f3847783819a3b8e4de2cd108e7891335825b6dde6",
+                      "verdict": "no"
+                    }
+                  ]
+                }
+              },
+              {
+                "stage": "archive",
+                "candidate_count": 2,
+                "assessment": {
+                  "answer": "user: I am Jennifer.\nPlease help me plan a trip from St. Petersburg to Rockford spanning 3 days from March 16th to March 18th, 2022. The travel should be planned for a single person with a budget of $1,700.\nassistant: === Jennifer's Plan ===\nDay 1:\nCurrent City: from St. Petersburg to Rockford\nTransportation: Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04\nBreakfast: -\nAttraction: -\nLunch: -\nDinner: Coco Bambu, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 2:\nCurrent City: Rockford\nTransportation: -\nBreakfast: Dial A Cake, Rockford\nAttraction: Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;\nLunch: Flying Mango, Rockford\nDinner: Cafe Southall, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 3:\nCurrent City: from Rockford to St. Petersburg\nTransportation: Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43\nBreakfast: Subway, Rockford\nAttraction: Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;\nLunch: Gajalee Sea Food, Rockford\nDinner: Nutri Punch, Rockford\nAccommodation: -",
+                  "decisions": [
+                    {
+                      "candidate_id": "archive:0",
+                      "verdict": "no"
+                    },
+                    {
+                      "candidate_id": "archive:1",
+                      "verdict": "sufficient"
+                    }
+                  ]
+                }
+              }
+            ],
+            "forced_return": false
+          }
+        ]
+      },
+      "steps": [
+        {
+          "step_idx": 0,
+          "thought": null,
+          "tool_calls": [
+            {
+              "id": "call_uVS59aKc1Y5z2icfr9Q4JM6L",
+              "name": "RestaurantSearch",
+              "args": {
+                "city": "Rockford"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool_call_id": "call_uVS59aKc1Y5z2icfr9Q4JM6L",
+              "name": "RestaurantSearch",
+              "result": "                                     Name  Average Cost                                           Cuisines  Aggregate Rating     City\n                               Coco Bambu            72                     Tea, French, Bakery, BBQ, Cafe               4.9 Rockford\n                             Flying Mango            20                             American, BBQ, Seafood               4.5 Rockford\n                         Gajalee Sea Food            49                                        Bakery, BBQ               3.9 Rockford\n               Shree Balaji Chaat Bhandar            97                       French, Bakery, BBQ, Italian               3.2 Rockford\n                            Moets Arabica            43                     Tea, Bakery, Indian, Fast Food               3.5 Rockford\n                          Cafe Coffee Day            28      Chinese, Desserts, Pizza, Cafe, Mediterranean               0.0 Rockford\n                              Nutri Punch            34                       Tea, Chinese, Cafe, Desserts               4.0 Rockford\n                            Cafe Southall            56                    Seafood, Pizza, Cafe, Fast Food               4.2 Rockford\nEggspectation - Jaypee Vasant Continental            77                        Tea, Mediterranean, Seafood               3.6 Rockford\n                         Aroma Rest O Bar            58      Bakery, Fast Food, Chinese, American, Seafood               3.6 Rockford\n                           Advance Bakery           100 Desserts, Pizza, Mexican, Bakery, Chinese, Seafood               2.9 Rockford\n                              Dial A Cake            29            Cafe, American, Mediterranean, Desserts               0.0 Rockford\n                                   U Like            32                              Tea, French, Desserts               0.0 Rockford\n                                   Subway            42                                Tea, Chinese, Pizza               3.4 Rockford\n                    Aggarwal Sweet Centre            81               Desserts, Tea, Italian, Bakery, Cafe               0.0 Rockford\n                   Aggarwal Sweets Centre            73                   Fast Food, Chinese, BBQ, Italian               0.0 Rockford\n    Giri Momos Centre & Chinese Fast Food            44                              Cafe, Indian, Seafood               2.4 Rockford\n     Mr. Confectioner - Pride Plaza Hotel            74                                   Bakery, Desserts               0.0 Rockford\n                                  Faaso's            98                          Bakery, Desserts, Seafood               0.0 Rockford\n          Hangchuaa's Chinese Food Corner            64                                  Tea, BBQ, Seafood               3.1 Rockford\n       Grappa - Shangri-La's - Eros Hotel            21                          Bakery, Desserts, Italian               3.4 Rockford\n                      New Bhappe Di Hatti            76                   Seafood, Mexican, BBQ, Fast Food               0.0 Rockford\n                           Dunkin' Donuts            24                         Cafe, Bakery, BBQ, Seafood               0.0 Rockford\n                                   Subway            26                       Bakery, Pizza, BBQ, Desserts               3.8 Rockford\n                        The Gourmet Shack            77                      Tea, Pizza, Indian, Fast Food               3.3 Rockford\n                              Mirchievous            64                     American, Indian, BBQ, Seafood               3.1 Rockford\n                               Chaophraya            74                     Chinese, Pizza, Cafe, Desserts               3.9 Rockford"
+            }
+          ],
+          "final_output": null,
+          "raw_response": {
+            "content": null,
+            "toolCall": {
+              "arguments": {
+                "city": "Rockford"
+              },
+              "id": "call_uVS59aKc1Y5z2icfr9Q4JM6L",
+              "name": "RestaurantSearch"
+            },
+            "usage": {
+              "completionTokens": 1367,
+              "promptTokens": 1862
+            }
+          }
+        },
+        {
+          "step_idx": 1,
+          "thought": null,
+          "tool_calls": [
+            {
+              "id": "call_ZbDZYZa1konPyqR8TblJXEWd",
+              "name": "submit_travel_plan",
+              "args": {
+                "days": [
+                  {
+                    "accommodation": "Pure luxury one bdrm + sofa bed on Central Park, Rockford",
+                    "attraction": "-",
+                    "breakfast": "-",
+                    "current_city": "from St. Petersburg to Rockford",
+                    "day": 1,
+                    "dinner": "Coco Bambu, Rockford",
+                    "lunch": "-",
+                    "transportation": "Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04"
+                  },
+                  {
+                    "accommodation": "Pure luxury one bdrm + sofa bed on Central Park, Rockford",
+                    "attraction": "Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;",
+                    "breakfast": "Mr. Confectioner - Pride Plaza Hotel, Rockford",
+                    "current_city": "Rockford",
+                    "day": 2,
+                    "dinner": "New Bhappe Di Hatti, Rockford",
+                    "lunch": "Flying Mango, Rockford",
+                    "transportation": "-"
+                  },
+                  {
+                    "accommodation": "-",
+                    "attraction": "Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;",
+                    "breakfast": "Subway, Rockford",
+                    "current_city": "from Rockford to St. Petersburg",
+                    "day": 3,
+                    "dinner": "U Like, Rockford",
+                    "lunch": "Coco Bambu, Rockford",
+                    "transportation": "Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43"
+                  }
+                ]
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool_call_id": "call_ZbDZYZa1konPyqR8TblJXEWd",
+              "name": "submit_travel_plan",
+              "result": "{\"accepted\":true}"
+            }
+          ],
+          "final_output": "=== Eric's Plan ===\nDay 1:\nCurrent City: from St. Petersburg to Rockford\nTransportation: Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04\nBreakfast: -\nAttraction: -\nLunch: -\nDinner: Coco Bambu, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 2:\nCurrent City: Rockford\nTransportation: -\nBreakfast: Mr. Confectioner - Pride Plaza Hotel, Rockford\nAttraction: Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;\nLunch: Flying Mango, Rockford\nDinner: New Bhappe Di Hatti, Rockford\nAccommodation: Pure luxury one bdrm + sofa bed on Central Park, Rockford\n\nDay 3:\nCurrent City: from Rockford to St. Petersburg\nTransportation: Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43\nBreakfast: Subway, Rockford\nAttraction: Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;\nLunch: Coco Bambu, Rockford\nDinner: U Like, Rockford\nAccommodation: -",
+          "raw_response": {
+            "content": null,
+            "toolCall": {
+              "arguments": {
+                "days": [
+                  {
+                    "accommodation": "Pure luxury one bdrm + sofa bed on Central Park, Rockford",
+                    "attraction": "-",
+                    "breakfast": "-",
+                    "current_city": "from St. Petersburg to Rockford",
+                    "day": 1,
+                    "dinner": "Coco Bambu, Rockford",
+                    "lunch": "-",
+                    "transportation": "Flight Number: F3573659, from St. Petersburg to Rockford, Departure Time: 15:40, Arrival Time: 17:04"
+                  },
+                  {
+                    "accommodation": "Pure luxury one bdrm + sofa bed on Central Park, Rockford",
+                    "attraction": "Burpee Museum of Natural History, Rockford;Midway Village Museum, Rockford;Discovery Center Museum, Rockford;",
+                    "breakfast": "Mr. Confectioner - Pride Plaza Hotel, Rockford",
+                    "current_city": "Rockford",
+                    "day": 2,
+                    "dinner": "New Bhappe Di Hatti, Rockford",
+                    "lunch": "Flying Mango, Rockford",
+                    "transportation": "-"
+                  },
+                  {
+                    "accommodation": "-",
+                    "attraction": "Klehm Arboretum & Botanic Garden, Rockford;Sinnissippi Park, Rockford;",
+                    "breakfast": "Subway, Rockford",
+                    "current_city": "from Rockford to St. Petersburg",
+                    "day": 3,
+                    "dinner": "U Like, Rockford",
+                    "lunch": "Coco Bambu, Rockford",
+                    "transportation": "Flight Number: F3573120, from Rockford to St. Petersburg, Departure Time: 19:00, Arrival Time: 22:43"
+                  }
+                ]
+              },
+              "id": "call_ZbDZYZa1konPyqR8TblJXEWd",
+              "name": "submit_travel_plan"
+            },
+            "usage": {
+              "completionTokens": 3831,
+              "promptTokens": 2575
+            }
+          }
+        }
+      ],
+      "background_status": {
+        "insomnia": {
+          "attempts": 2,
+          "complete": 2,
+          "failed": 0,
+          "pending": 0,
+          "processing": 0,
+          "terminal": 0,
+          "total": 2
+        },
+        "phylactery": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        },
+        "quiescent": true,
+        "reliquary": {
+          "dreamPending": 0,
+          "memories": 2,
+          "vectorPending": 0,
+          "vectorRows": 2
+        }
+      }
+    }
+  ],
+  "usage": {
+    "total_input_tokens": 9667,
+    "total_output_tokens": 8972,
+    "total_cost": 0.020360750000000004,
+    "task_agent": {
+      "total_input_tokens": 4437,
+      "total_output_tokens": 5198,
+      "total_cost": 0.011505250000000002
+    },
+    "context_agent": {
+      "total_input_tokens": 2866,
+      "total_output_tokens": 1678,
+      "total_cost": 0.0040725
+    },
+    "query_agent": {
+      "total_input_tokens": 2364,
+      "total_output_tokens": 2096,
+      "total_cost": 0.004783000000000001
+    }
+  }
+}
