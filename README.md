@@ -29,14 +29,15 @@ The first full Reliquary v2 agentic LoCoMo condition completed on 2026-08-25. Ox
 
 ## BEAM 100k run
 
-Completed on 2026-12-04: **64.8031% official score** across 400 questions, with 400 answers and 400 official rubric judgments across 20 RELs.
+The 2026-12-04 run covered 400 questions across 20 RELs. It scored **64.8031%** with the original rubric judge and **65.3613%** in Codex's independent answer review.
 
 - Context agent: Sol 6.1, with Luna 5.6 fallback enabled.
 - Answer and rubric judge: Luna 5.6.
 - Low reasoning; two workers.
 - Official scorer commit: b2da22eac88bb0874c64665f13457eb99835774a.
 
-The [BEAM run record](beam/RESULTS-100K-2026-12-04.md) contains the score breakdown and answer/judge token accounting. The [Reliquary acceptance record](https://github.com/Lokee86/Reliquary/blob/main/docs/acceptance/beam-100k-2026-12-04.md) records the same result.
+The [BEAM run record](beam/RESULTS-100K-2026-12-04.md) contains both score breakdowns, the review findings, and answer and judge token counts. The [Reliquary acceptance record](https://github.com/Lokee86/Reliquary/blob/main/docs/acceptance/beam-100k-2026-12-04.md) records the same result.
+
 ## Space Rocks context retrieval
 
 The 2026-11-28 paired Archive-only and full-tool trial covered three questions. The [published artifact bundle](space-rocks-context-graph-2026-11-28/) contains the questions, matched request records, traces, runner sources, and result files. The generated SQLite fixture and build outputs are excluded. See the [Reliquary acceptance record](https://github.com/Lokee86/Reliquary/blob/main/docs/acceptance/context-retrieval-benchmark-2026-11-28.md) for the matched setup and interpretation.
