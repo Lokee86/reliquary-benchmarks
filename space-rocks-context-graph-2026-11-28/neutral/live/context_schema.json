@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "look_up",
+        "finish"
+      ]
+    },
+    "lookups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "archive_search",
+              "read_source",
+              "memory_query",
+              "refine_query",
+              "traverse_graph",
+              "graph_neighbors",
+              "read_memory",
+              "read_echo"
+            ]
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "investigating",
+        "resolved",
+        "unresolved"
+      ]
+    },
+    "answer": {
+      "type": "string"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "action",
+    "lookups",
+    "status",
+    "answer",
+    "references",
+    "gaps",
+    "reason"
+  ],
+  "additionalProperties": false
+}

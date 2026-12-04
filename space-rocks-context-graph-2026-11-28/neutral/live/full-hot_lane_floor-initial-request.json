@@ -1,0 +1,94 @@
+{
+  "instructions": "Investigate one project-memory question using the available read-only tools. Request each lookup through its tool and value fields. Choose whichever lookup can help. Treat returned excerpts as evidence and consider dates, scope, and source authority when relevant. Answer the question as asked and cite the returned references that support your answer. Start with a lookup. Continue when another lookup could close a specific gap in the answer. Finish once the answer has enough evidence or no productive lead remains. Avoid repeating an equivalent lookup. When looking up, use status investigating with empty answer, references, and gaps. When finishing, use empty lookups, give status resolved or unresolved, and list any remaining gaps. Return only the requested JSON.",
+  "input": {
+    "question": "When a chunked hot lane is under sustained pressure in the current Space Rocks networking plan, what's the lowest allowed update rate, and what should the server do if pressure continues at that floor?",
+    "previous_lookups": [],
+    "available_tools": {
+      "archive_search": "Term search over the full imported Archive, with dated user and assistant excerpts.",
+      "read_source": "Read exact Archive context for a disclosed A or M reference.",
+      "memory_query": "Find current REL Memories using terms. Returns selected Memory text, provenance and Freshness.",
+      "refine_query": "Refine the active Memory query with new terms or an additional criterion.",
+      "traverse_graph": "Follow ordinary recall's one-hop Memory connections from a disclosed M reference.",
+      "graph_neighbors": "Inspect the exact incoming and outgoing Graph relations for a disclosed M reference, including historical neighbors.",
+      "read_memory": "Read a disclosed M reference exactly. Append @revision to inspect a particular revision.",
+      "read_echo": "Read Echo events at an exact, previously disclosed A or M source reference."
+    }
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "look_up",
+          "finish"
+        ]
+      },
+      "lookups": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "enum": [
+                "archive_search",
+                "read_source",
+                "memory_query",
+                "refine_query",
+                "traverse_graph",
+                "graph_neighbors",
+                "read_memory",
+                "read_echo"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tool",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "investigating",
+          "resolved",
+          "unresolved"
+        ]
+      },
+      "answer": {
+        "type": "string"
+      },
+      "references": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "gaps": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "reason": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "action",
+      "lookups",
+      "status",
+      "answer",
+      "references",
+      "gaps",
+      "reason"
+    ],
+    "additionalProperties": false
+  }
+}

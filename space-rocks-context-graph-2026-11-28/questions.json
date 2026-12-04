@@ -1,0 +1,429 @@
+{
+  "cases": [
+    {
+      "id": "packet_budget",
+      "question": "What is the current Space Rocks realtime packet budget for client input, normal and busy server snapshots, and the datagram ceiling? Do 4 KB or 8 KB still count as separate warning thresholds?",
+      "expected": "Client inputs target 32–64 B and warn above 128 B. Normal snapshots target 250–500 B, busy snapshots may be 500–800 B, and sustained snapshots above 800 B warn. Keep realtime gameplay datagrams below roughly 1,100–1,200 B. There is no separate 4 KB or 8 KB tier.",
+      "graph_witness": [
+        {
+          "edge": {
+            "graph_version": 23732,
+            "origin": "Dream",
+            "relation": "Supersedes",
+            "source": {
+              "id": "246150272a2c0b97575fef4c3dcff39bba191bd13ae53215204beb455f80ed0e",
+              "kind": "memory"
+            },
+            "target": {
+              "id": "923467c6b655ceaacd52d9ae4bdd9d964d93d75c1e0e03b40c5f7785a17da011",
+              "kind": "memory"
+            }
+          },
+          "accepted": {
+            "archived": false,
+            "authority": "adoption",
+            "content": "Canonize in Space Rocks documentation: client input targets 32–64 B and warns above 128 B; normal server snapshots target 250–500 B, busy snapshots may reach 500–800 B, sustained snapshots above 800 B warn, and realtime gameplay datagrams stay below roughly 1,100–1,200 B.",
+            "freshness": 100,
+            "freshness_admitted_at": 55724,
+            "id": "246150272a2c0b97575fef4c3dcff39bba191bd13ae53215204beb455f80ed0e",
+            "lifecycle": "knowledge",
+            "revision": 2,
+            "source_conversation": "6a3fe900-d954-83e8-9a64-f3bc92190ece",
+            "source_node": "882901c4-3553-4650-940e-b3f2eca254a1",
+            "source_time_ns": 1782573379330486000,
+            "superseded_by": null,
+            "temporal_status": "future",
+            "title": "Canonize Space Rocks realtime packet budget"
+          },
+          "replaced": {
+            "archived": true,
+            "authority": "direct",
+            "content": "The provisional 4KB gameplay-packet budget is too high and should probably be much lower.",
+            "freshness": 100,
+            "freshness_admitted_at": 55724,
+            "id": "923467c6b655ceaacd52d9ae4bdd9d964d93d75c1e0e03b40c5f7785a17da011",
+            "lifecycle": "archived",
+            "revision": 3,
+            "source_conversation": "6a3f68b8-86a8-83e8-8ea6-00b7f5b145de",
+            "source_node": "1073b9cd-2262-42d4-bcce-8146c0feb324",
+            "source_time_ns": 1782540734310000000,
+            "superseded_by": "246150272a2c0b97575fef4c3dcff39bba191bd13ae53215204beb455f80ed0e",
+            "temporal_status": "current",
+            "title": "Lower provisional packet budget"
+          }
+        },
+        {
+          "edge": {
+            "graph_version": 46407,
+            "origin": "Dream",
+            "relation": "Supersedes",
+            "source": {
+              "id": "337c6897420b8f26e502287459b96169198133c892334387c80737a17b043544",
+              "kind": "memory"
+            },
+            "target": {
+              "id": "3c40b8a1694d1ea8a4aee794c57ff9b220550d3056f221b15daa2018577b4002",
+              "kind": "memory"
+            }
+          },
+          "accepted": {
+            "archived": false,
+            "authority": "correction",
+            "content": "Do not use a separate 4KB or 8KB packet-warning tier; packets that large already exceed the Space Rocks caps.",
+            "freshness": 100,
+            "freshness_admitted_at": 55724,
+            "id": "337c6897420b8f26e502287459b96169198133c892334387c80737a17b043544",
+            "lifecycle": "canonical",
+            "revision": 2,
+            "source_conversation": "6a3fe774-2bf4-83e8-a9c2-2a1ea340211c",
+            "source_node": "5d11d5d9-be36-467f-9232-40c2b199ae7e",
+            "source_time_ns": 1782574025016000000,
+            "superseded_by": null,
+            "temporal_status": "current",
+            "title": "No separate 4KB or 8KB packet warning"
+          },
+          "replaced": {
+            "archived": true,
+            "authority": "adoption",
+            "content": "Change the Phase P1 packet-budget documentation to distinguish current JSON diagnostic alarms at 4KB/8KB from a much lower future optimized realtime packet target.",
+            "freshness": 100,
+            "freshness_admitted_at": null,
+            "id": "3c40b8a1694d1ea8a4aee794c57ff9b220550d3056f221b15daa2018577b4002",
+            "lifecycle": "archived",
+            "revision": 2,
+            "source_conversation": "6a3fe774-2bf4-83e8-a9c2-2a1ea340211c",
+            "source_node": "b4a837c8-d31b-4f0d-8f53-a43695bfc9dc",
+            "source_time_ns": 1782540744848867000,
+            "superseded_by": "337c6897420b8f26e502287459b96169198133c892334387c80737a17b043544",
+            "temporal_status": "future",
+            "title": "Revise Phase P1 packet-budget wording"
+          }
+        }
+      ],
+      "archive_sample": [
+        {
+          "conversation": "6a404bfd-4cd8-83e8-804e-8aa70dbc1563",
+          "node": "1e8d819f-5d1c-4378-8f20-c62f03fff16b",
+          "date": "2026-06-27",
+          "role": "assistant",
+          "snippet": " … packet-budget.md, add the canonical realtime gameplay packet budget:\n  - Client input packets target 32-64 B.\n  - Client input packets warn above 128 B.\n  - Normal server snapshots target 250-500 B.\n  - Busy server snapshots may reach 500-800 B.\n  - Sustained server snapshots above 800 B should warn.\n  - Realtime … "
+        },
+        {
+          "conversation": "6a404bfd-4cd8-83e8-804e-8aa70dbc1563",
+          "node": "6f012cb1-688f-4acc-b71d-e394f7f49276",
+          "date": "2026-06-27",
+          "role": "assistant",
+          "snippet": " … server snapshots may reach 500-800 B.\n  - Sustained server snapshots above 800 B should warn.\n  - Realtime gameplay datagrams must stay below roughly 1,100-1,200 B.\n  - Non-realtime, control, and debug payloads are separate from gameplay packet budgets and must not redefine the realtime budget.\n- Replace wording … "
+        },
+        {
+          "conversation": "6a3fe900-d954-83e8-9a64-f3bc92190ece",
+          "node": "29828599-a187-4ce8-99f3-9588ac19c7e1",
+          "date": "2026-06-27",
+          "role": "assistant",
+          "snippet": " … Files:\n- docs/planning/development-roadmap.md\n- any directly related docs that mention packet size, packet budget, telemetry payloads, realtime datagrams, snapshots, compression, protocol phase work, or 4 KB / 4kb / 4096\n\nSteps:\n- Search docs only for references to:\n  - 4 KB\n  - 4kb\n  - 4096\n  - packet size\n  - packet budget\n  - snapshot budget\n  - realtime … "
+        },
+        {
+          "conversation": "6a40488c-4a0c-83e8-8875-90eb64a77a23",
+          "node": "29828599-a187-4ce8-99f3-9588ac19c7e1",
+          "date": "2026-06-27",
+          "role": "assistant",
+          "snippet": " … Files:\n- docs/planning/development-roadmap.md\n- any directly related docs that mention packet size, packet budget, telemetry payloads, realtime datagrams, snapshots, compression, protocol phase work, or 4 KB / 4kb / 4096\n\nSteps:\n- Search docs only for references to:\n  - 4 KB\n  - 4kb\n  - 4096\n  - packet size\n  - packet budget\n  - snapshot budget\n  - realtime … "
+        },
+        {
+          "conversation": "6a404bfd-4cd8-83e8-804e-8aa70dbc1563",
+          "node": "29828599-a187-4ce8-99f3-9588ac19c7e1",
+          "date": "2026-06-27",
+          "role": "assistant",
+          "snippet": " … Files:\n- docs/planning/development-roadmap.md\n- any directly related docs that mention packet size, packet budget, telemetry payloads, realtime datagrams, snapshots, compression, protocol phase work, or 4 KB / 4kb / 4096\n\nSteps:\n- Search docs only for references to:\n  - 4 KB\n  - 4kb\n  - 4096\n  - packet size\n  - packet budget\n  - snapshot budget\n  - realtime … "
+        },
+        {
+          "conversation": "6a404bfd-4cd8-83e8-804e-8aa70dbc1563",
+          "node": "8205e2d3-311a-41bd-8a23-0e2d60c7518a",
+          "date": "2026-06-27",
+          "role": "assistant",
+          "snippet": " … currently says Phase P1 should:\n\n```text\n- Define an initial gameplay packet budget.\n- Measure outbound gameplay packet byte size.\n- Identify contributor counts for large gameplay packets.\n```\n\nIt also already has the important conceptual split:\n\n```text\n- Gameplay snapshots have a tight budget on the realtime path.\n- Non-realtime, control, and … "
+        },
+        {
+          "conversation": "6a3fe900-d954-83e8-9a64-f3bc92190ece",
+          "node": "882901c4-3553-4650-940e-b3f2eca254a1",
+          "date": "2026-06-27",
+          "role": "assistant",
+          "snippet": " … Budget for 800 B busy snapshots. Never rely on realtime packets above ~1,200 B. Client input should be tiny, ideally under 64 B.**\n\nFor the current phase, I would not set the provisional warning at 4 KB. That is too loose for realtime gameplay. A better ladder … "
+        },
+        {
+          "conversation": "6a40488c-4a0c-83e8-8875-90eb64a77a23",
+          "node": "882901c4-3553-4650-940e-b3f2eca254a1",
+          "date": "2026-06-27",
+          "role": "assistant",
+          "snippet": " … Budget for 800 B busy snapshots. Never rely on realtime packets above ~1,200 B. Client input should be tiny, ideally under 64 B.**\n\nFor the current phase, I would not set the provisional warning at 4 KB. That is too loose for realtime gameplay. A better ladder … "
+        },
+        {
+          "conversation": "6a404bfd-4cd8-83e8-804e-8aa70dbc1563",
+          "node": "882901c4-3553-4650-940e-b3f2eca254a1",
+          "date": "2026-06-27",
+          "role": "assistant",
+          "snippet": " … Budget for 800 B busy snapshots. Never rely on realtime packets above ~1,200 B. Client input should be tiny, ideally under 64 B.**\n\nFor the current phase, I would not set the provisional warning at 4 KB. That is too loose for realtime gameplay. A better ladder … "
+        },
+        {
+          "conversation": "6a3fe900-d954-83e8-9a64-f3bc92190ece",
+          "node": "a984bad5-0bd6-4683-b385-7fd79f7c6bf3",
+          "date": "2026-06-27",
+          "role": "assistant",
+          "snippet": " … Normal snapshots should target 250–500 B.\nSustained snapshots above 800 B should warn.\nNon-realtime control/debug messages may exceed this budget, but must be tracked separately.\n```\n\nFor the current phase, 4 KB is useful only as a **“this is definitely not a realtime gameplay packet”** threshold … "
+        }
+      ]
+    },
+    {
+      "id": "hot_lane_floor",
+      "question": "When a chunked hot lane is under sustained pressure in the current Space Rocks networking plan, what's the lowest allowed update rate, and what should the server do if pressure continues at that floor?",
+      "expected": "Hot lane cadence steps through 60, 30, 20 and 15 Hz. The floor is 15 Hz, replacing the earlier 20 Hz minimum. Send chunks in parallel if pressure persists at 15 Hz.",
+      "graph_witness": [
+        {
+          "edge": {
+            "graph_version": 47356,
+            "origin": "Dream",
+            "relation": "Supersedes",
+            "source": {
+              "id": "44acea68a3bcc99dd2e782acabb7f9c84337839ce00fd8e26da5940f7ac71d8f",
+              "kind": "memory"
+            },
+            "target": {
+              "id": "9050c2b9b10683c6796699b9e12be238c4e01c6fde356950f8527a0c481cbd08",
+              "kind": "memory"
+            }
+          },
+          "accepted": {
+            "archived": false,
+            "authority": "direct",
+            "content": "All chunked hot lanes should adjust cadence under pressure through 60, 30, 20, and 15 Hz. 15 Hz is the minimum; at that floor, additional pressure should cause chunks to be sent in parallel.",
+            "freshness": 100,
+            "freshness_admitted_at": 55724,
+            "id": "44acea68a3bcc99dd2e782acabb7f9c84337839ce00fd8e26da5940f7ac71d8f",
+            "lifecycle": "canonical",
+            "revision": 2,
+            "source_conversation": "6a66295a-4848-83e8-a11b-69682fe918d1",
+            "source_node": "ced3bdf3-e44c-4283-8e4d-f333ad51be3a",
+            "source_time_ns": 1785082332759000000,
+            "superseded_by": null,
+            "temporal_status": "future",
+            "title": "Pressure-based hot-lane cadence"
+          },
+          "replaced": {
+            "archived": true,
+            "authority": "direct",
+            "content": "Keep hot entity updates at least 20 Hz under stress.",
+            "freshness": 100,
+            "freshness_admitted_at": null,
+            "id": "9050c2b9b10683c6796699b9e12be238c4e01c6fde356950f8527a0c481cbd08",
+            "lifecycle": "archived",
+            "revision": 2,
+            "source_conversation": "6a4ad227-7aa0-83e8-abc6-c3c7da74dc15",
+            "source_node": "b977ac80-2760-4613-ab0d-232aece127ad",
+            "source_time_ns": 1783215208628000000,
+            "superseded_by": "44acea68a3bcc99dd2e782acabb7f9c84337839ce00fd8e26da5940f7ac71d8f",
+            "temporal_status": "future",
+            "title": "Minimum hot-update rate"
+          }
+        }
+      ],
+      "archive_sample": [
+        {
+          "conversation": "6a66295a-4848-83e8-a11b-69682fe918d1",
+          "node": "ced3bdf3-e44c-4283-8e4d-f333ad51be3a",
+          "date": "2026-07-26",
+          "role": "user",
+          "snippet": "revert it and let's get the proper fix implemented. Also, all Hot lanes should adjust cadence when chunked 60Hz ---> 30Hz ----> 20Hz ----> 15Hz depending on pressure. 15Hz should be the lowest cadence, if there is extra pressure at that point then chunks should be sent in parallel."
+        },
+        {
+          "conversation": "6a663f1a-71f4-83e8-ade9-eb6734663db6",
+          "node": "6131ecb6-4a54-43e2-82a8-6d29f915ad6e",
+          "date": "2026-07-26",
+          "role": "assistant",
+          "snippet": " … chunks:** 30 Hz\n- **3 chunks:** 20 Hz\n- **4+ chunks:** 15 Hz\n- **15 Hz is the floor.** Additional pressure does not reduce cadence further; all required chunks are queued during the same tick so multiple chunks can remain concurrently in flight.\n\nThis applied independently to the hot lanes for … "
+        },
+        {
+          "conversation": "6a66a910-bbf4-83e8-b29a-54a65ade9e55",
+          "node": "6131ecb6-4a54-43e2-82a8-6d29f915ad6e",
+          "date": "2026-07-26",
+          "role": "assistant",
+          "snippet": " … chunks:** 30 Hz\n- **3 chunks:** 20 Hz\n- **4+ chunks:** 15 Hz\n- **15 Hz is the floor.** Additional pressure does not reduce cadence further; all required chunks are queued during the same tick so multiple chunks can remain concurrently in flight.\n\nThis applied independently to the hot lanes for … "
+        },
+        {
+          "conversation": "6a66e6ab-c668-83e8-b8a8-2d6a87f1b526",
+          "node": "6131ecb6-4a54-43e2-82a8-6d29f915ad6e",
+          "date": "2026-07-26",
+          "role": "assistant",
+          "snippet": " … chunks:** 30 Hz\n- **3 chunks:** 20 Hz\n- **4+ chunks:** 15 Hz\n- **15 Hz is the floor.** Additional pressure does not reduce cadence further; all required chunks are queued during the same tick so multiple chunks can remain concurrently in flight.\n\nThis applied independently to the hot lanes for … "
+        },
+        {
+          "conversation": "6a66295a-4848-83e8-a11b-69682fe918d1",
+          "node": "181e9731-a2d0-4600-a330-3f0d4c8c2083",
+          "date": "2026-07-26",
+          "role": "assistant",
+          "snippet": " … lanes remain one atomic projection group.\n  - Backpressure on one hot lane no longer stalls unrelated lanes.\n- Chunked hot-lane cadence is now consistent across all three families:\n\n```text\n1 chunk    → 60 Hz\n2 chunks   → 30 Hz\n3 chunks   → 20 Hz\n4+ chunks  → 15 Hz\n```\n\nAt the 15 Hz … "
+        },
+        {
+          "conversation": "6a66295a-4848-83e8-a11b-69682fe918d1",
+          "node": "001afd60-a187-4095-8166-89dfe11a2653",
+          "date": "2026-07-26",
+          "role": "assistant",
+          "snippet": "I’ll remove the spawning mitigation first, then change the realtime model rather than patch around it: independent hot-lane cadence/commit state, 60/30/20/15 Hz chunk pressure tiers, and same-tick multi-chunk dispatch at the 15 Hz floor."
+        },
+        {
+          "conversation": "6a534715-44c8-83e8-a518-4200e61dbf3c",
+          "node": "ec02552e-bdc0-4123-a6cc-55d3e28dae3d",
+          "date": "2026-07-12",
+          "role": "assistant",
+          "snippet": "Implemented bullet cadence based on actual packet chunk count:\n\n- **1 chunk:** 60 Hz\n- **2 chunks:** 30 Hz\n- **3+ chunks:** 20 Hz\n- Forced world/lifecycle sends still bypass cadence suppression.\n- Asteroid policy remains unchunked 60 Hz, chunked 30 Hz.\n\nThe allocation stage now defaults bullets to 60 Hz. Final … "
+        },
+        {
+          "conversation": "6a51548d-9dc8-83e8-ba5b-235069aa70a3",
+          "node": "a33550f8-2ecd-4111-a2a5-64e1de26b444",
+          "date": "2026-07-10",
+          "role": "assistant",
+          "snippet": " … Individual datagrams remain hard-capped, but no aggregate hot-lane byte or chunk window exists per tick. Revisit only if normal-gameplay evidence shows bandwidth, write-cadence, or jitter pressure. Do not defer individual chunks across ticks without designing sequence-cohort behavior for unordered delivery.\n\nNo code or … "
+        },
+        {
+          "conversation": "6a4cacbd-e170-83e8-af36-b6cf0d93afc6",
+          "node": "1539be57-77e6-4b64-be83-578d2a7e3c0b",
+          "date": "2026-07-07",
+          "role": "user",
+          "snippet": "Main remaining concern\n\nThe hot-lane packet problem looks fixed, but the server write cadence drops hard under peak stress.\n\nEarlier periods are near 50–55 writes/s. At peak:\n\nmain ramp: 15.1 writes/s\npeak hold: 10.4 writes/s\n\nThat means the bottleneck has moved … "
+        },
+        {
+          "conversation": "6a4cb3c4-613c-83e8-8838-26b7347d3109",
+          "node": "1539be57-77e6-4b64-be83-578d2a7e3c0b",
+          "date": "2026-07-07",
+          "role": "user",
+          "snippet": "Main remaining concern\n\nThe hot-lane packet problem looks fixed, but the server write cadence drops hard under peak stress.\n\nEarlier periods are near 50–55 writes/s. At peak:\n\nmain ramp: 15.1 writes/s\npeak hold: 10.4 writes/s\n\nThat means the bottleneck has moved … "
+        }
+      ]
+    },
+    {
+      "id": "player_data_boundary",
+      "question": "For its first implementation, should Space Rocks player-data run in a separate process or share the game-server process, and what boundary should we preserve?",
+      "expected": "Keep a distinct logical player-data service boundary. Initially run it inside the game-server process, so it can be moved to its own process later if needed.",
+      "graph_witness": [
+        {
+          "edge": {
+            "graph_version": 33871,
+            "origin": "Dream",
+            "relation": "Supersedes",
+            "source": {
+              "id": "07eb4c6d20b253e620acf32aa24152fce8246f640ede9f28cb5606781f0a77f2",
+              "kind": "memory"
+            },
+            "target": {
+              "id": "0e34f0d4f4a22e52ef29a781ee6f377a407d33a90ccba52a4f212fa41abb6043",
+              "kind": "memory"
+            }
+          },
+          "accepted": {
+            "archived": false,
+            "authority": "direct",
+            "content": "Player-data should retain a separate service boundary while piggybacking on the game-server process, so it can become a separate process later if needed.",
+            "freshness": 100,
+            "freshness_admitted_at": 55724,
+            "id": "07eb4c6d20b253e620acf32aa24152fce8246f640ede9f28cb5606781f0a77f2",
+            "lifecycle": "canonical",
+            "revision": 2,
+            "source_conversation": "6a552e92-8514-83e8-b856-9b1e74ac0ef2",
+            "source_node": "37fcb489-46e2-4764-a0a5-eb5495b5867a",
+            "source_time_ns": 1783979566335000000,
+            "superseded_by": null,
+            "temporal_status": "current",
+            "title": "Player-data service boundary"
+          },
+          "replaced": {
+            "archived": true,
+            "authority": "correction",
+            "content": "Implement player-data as a separate service from the outset, not as a deferred separation.",
+            "freshness": 100,
+            "freshness_admitted_at": 55724,
+            "id": "0e34f0d4f4a22e52ef29a781ee6f377a407d33a90ccba52a4f212fa41abb6043",
+            "lifecycle": "archived",
+            "revision": 3,
+            "source_conversation": "6a277144-e820-83e8-a708-a199cb744149",
+            "source_node": "c239be03-e9b4-4ef7-b485-dbc3a6add837",
+            "source_time_ns": 1780970617838000000,
+            "superseded_by": "07eb4c6d20b253e620acf32aa24152fce8246f640ede9f28cb5606781f0a77f2",
+            "temporal_status": "future",
+            "title": "Separate player-data service from the outset"
+          }
+        }
+      ],
+      "archive_sample": [
+        {
+          "conversation": "6a277144-e820-83e8-a708-a199cb744149",
+          "node": "95884988-6dbe-4abb-88b3-4aa8f27733bd",
+          "date": "2026-06-09",
+          "role": "assistant",
+          "snippet": " … Architectural boundary\n   player-data service owns profile/loadout/progression persistence\n\n2. Runtime deployment shape\n   in-process package, sidecar/local service, or Rails/API service\n```\n\nThe boundary is probably right. The separate process is optional and should be earned.\n\n## The better model\n\nInstead of:\n\n```text\nclient → game-server → embedded … "
+        },
+        {
+          "conversation": "6a2861f2-8788-83e8-9686-a22a11c1b046",
+          "node": "d200c445-cb00-4b47-ad06-c44c3fff7000",
+          "date": "2026-06-09",
+          "role": "assistant",
+          "snippet": " … It shares the game-server runtime, but it does not expose storage APIs directly to gameplay code. Gameplay communicates with it through internal player-data commands/events derived from the shared player-data contract.\n\nThe boundary should remain extractable into a separate player-data service later.\n```\n\n## One correction … "
+        },
+        {
+          "conversation": "6a289ef4-55c4-83e8-863a-5b0f0a36dd04",
+          "node": "d200c445-cb00-4b47-ad06-c44c3fff7000",
+          "date": "2026-06-09",
+          "role": "assistant",
+          "snippet": " … It shares the game-server runtime, but it does not expose storage APIs directly to gameplay code. Gameplay communicates with it through internal player-data commands/events derived from the shared player-data contract.\n\nThe boundary should remain extractable into a separate player-data service later.\n```\n\n## One correction … "
+        },
+        {
+          "conversation": "6a552e92-8514-83e8-b856-9b1e74ac0ef2",
+          "node": "9d9e9fe5-f163-40a6-90f8-a216eabf6624",
+          "date": "2026-07-13",
+          "role": "assistant",
+          "snippet": " … remain a separate package/module and ownership boundary despite sharing the game-server process.\n\nThe corrected deployment is:\n\n```text\ngame-server process\n├── game-server HTTP/WebSocket service\n├── player-data service routes\n└── diagnostic-aggregator service routes\n```\n\nAll three remain logically separate services. The game-server process is only their … "
+        },
+        {
+          "conversation": "6a2861f2-8788-83e8-9686-a22a11c1b046",
+          "node": "de921d74-9489-4160-bf94-c919717fef71",
+          "date": "2026-06-09",
+          "role": "assistant",
+          "snippet": " … A totally separate `player-data-server` is architecturally clean, but probably too much process/runtime complexity right now. You can get the same ownership boundary with an internal package and extract it later if it earns that.\n\n## Better V1.1 shape\n\n```text\nservices/game-server/internal/playerdata/\n```\n\nOwns … "
+        },
+        {
+          "conversation": "6a289ef4-55c4-83e8-863a-5b0f0a36dd04",
+          "node": "de921d74-9489-4160-bf94-c919717fef71",
+          "date": "2026-06-09",
+          "role": "assistant",
+          "snippet": " … A totally separate `player-data-server` is architecturally clean, but probably too much process/runtime complexity right now. You can get the same ownership boundary with an internal package and extract it later if it earns that.\n\n## Better V1.1 shape\n\n```text\nservices/game-server/internal/playerdata/\n```\n\nOwns … "
+        },
+        {
+          "conversation": "6a552e92-8514-83e8-b856-9b1e74ac0ef2",
+          "node": "48d7bcc5-4b14-4468-abb1-e8b2a0010770",
+          "date": "2026-07-13",
+          "role": "assistant",
+          "snippet": " … path is an architectural reach-through, not the intended “same executable, separate service boundary” design. I’m documenting it explicitly as a violation and recording the required boundary: game-server must talk to player-data through its service interface even when both are hosted by the same process."
+        },
+        {
+          "conversation": "6a2861f2-8788-83e8-9686-a22a11c1b046",
+          "node": "5034fe1a-6b9e-4bec-adc5-1abc9ca46f67",
+          "date": "2026-06-09",
+          "role": "assistant",
+          "snippet": " … The corrected position:\n\n```text\nplayer-data is a sibling subsystem\nsame process for now\ncommunicates through the existing packet/protocol codec boundary\ncan be extracted later into a separate service with less redesign\n```\n\nThat means the game runtime should not call a player-data storage API directly. It … "
+        },
+        {
+          "conversation": "6a289ef4-55c4-83e8-863a-5b0f0a36dd04",
+          "node": "5034fe1a-6b9e-4bec-adc5-1abc9ca46f67",
+          "date": "2026-06-09",
+          "role": "assistant",
+          "snippet": " … The corrected position:\n\n```text\nplayer-data is a sibling subsystem\nsame process for now\ncommunicates through the existing packet/protocol codec boundary\ncan be extracted later into a separate service with less redesign\n```\n\nThat means the game runtime should not call a player-data storage API directly. It … "
+        },
+        {
+          "conversation": "6a2861f2-8788-83e8-9686-a22a11c1b046",
+          "node": "064d4323-147f-4366-9b5f-3f5f972f9a16",
+          "date": "2026-06-09",
+          "role": "assistant",
+          "snippet": " … service-like even though it is in-process.\n\n## Could it live beside `game-server` later?\n\nYes. The extraction path would be:\n\n```text\nPhase now:\nservices/game-server/internal/playerdata\n\nLater:\nservices/player-data-server\n```\n\nBecause the boundary is already encoded packets, extraction means replacing:\n\n```text\nin-process Handle … "
+        }
+      ]
+    }
+  ]
+}

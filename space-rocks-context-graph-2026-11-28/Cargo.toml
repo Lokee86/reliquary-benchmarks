@@ -1,0 +1,22 @@
+[package]
+name = "space-rocks-context-bench"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+reliquary-application = { path = "../../crates/reliquary-application" }
+reliquary-owner-session = { path = "../../crates/reliquary-owner-session" }
+reliquary-switchboard = { path = "../../crates/reliquary-switchboard" }
+serde_json = "1"
+
+[profile.dev]
+debug = 0
+
+[profile.dev.package.sha2]
+opt-level = 3
+
+[patch.crates-io]
+quinn-proto = { path = "../../vendor/quinn-proto" }
