@@ -25,6 +25,10 @@ LoCoMo is an external benchmark. Its source dataset is not vendored here.
 
 The dataset remains outside this repository. Any public or commercial reuse of LoCoMo material should be reviewed against the upstream license and attribution requirements.
 
+## BEAM
+
+The BEAM run artifacts include the evaluated questions, rubric inputs, and retrieved excerpts from the synthetic 100K histories. They use dataset revision `3205395e897e7318c7b094ef4e6047b9b82dbb03` and shard SHA-256 `c0519be25907005ba873c927c50877471d550873039d96c041554d0075a78ace`. [Mohammadta/BEAM dataset](https://huggingface.co/datasets/Mohammadta/BEAM/tree/3205395e897e7318c7b094ef4e6047b9b82dbb03)
+
 ## Storage comparison engines
 
 The storage benchmark measures PostgreSQL 18 and SQLite as external database engines. No PostgreSQL or SQLite binaries or source code are redistributed in this repository. Their names and measured outputs are included for comparative reporting.

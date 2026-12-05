@@ -27,16 +27,16 @@ The first full Reliquary v2 agentic LoCoMo condition completed on 2026-08-25. Ox
 
 `locomo/RESULTS.md` records the full scorecard, integrity repairs, harness changes, mechanical failures, and interpretation. This run is an internal diagnostic baseline rather than a publication-clean homogeneous run because several mechanical recovery paths were fixed during execution and only unresolved cases were subsequently rerun.
 
-## BEAM 100k run
+## BEAM 100k
 
-The 2026-12-04 run covered 400 questions across 20 RELs. It scored **64.8031%** with the original rubric judge and **65.3613%** in Codex's independent answer review.
+Both full runs covered the same 400 questions across 20 RELs using Sol 6.1 for context and Luna 5.6 for answers and rubric scoring.
 
-- Context agent: Sol 6.1, with Luna 5.6 fallback enabled.
-- Answer and rubric judge: Luna 5.6.
-- Low reasoning; two workers.
-- Official scorer commit: b2da22eac88bb0874c64665f13457eb99835774a.
+| Run | Official BEAM rubric | Independent review | Artifacts |
+| --- | ---: | ---: | --- |
+| [2026-12-05](beam/RESULTS-100K-2026-12-05.md) | **66.7416%** | **66.7344%** | [Answers, grades and traces](beam/artifacts/100k-2026-12-05/) |
+| [2026-12-04](beam/RESULTS-100K-2026-12-04.md) | **64.8031%** | **65.3613%** | [Independent grades](beam/artifacts/100k-2026-12-04/independent-review.json) |
 
-The [BEAM run record](beam/RESULTS-100K-2026-12-04.md) contains both score breakdowns, the review findings, and answer and judge token counts. The [Reliquary acceptance record](https://github.com/Lokee86/Reliquary/blob/main/docs/acceptance/beam-100k-2026-12-04.md) records the same result.
+The December 5 rerun improved abstention and knowledge update on the official rubric. It took longer per answer and recovered fewer expected events than the earlier ordering-only pilot. The run report compares all ten categories and keeps preflight token usage separate. [Reliquary acceptance records](https://github.com/Lokee86/Reliquary/tree/main/docs/acceptance)
 
 ## Space Rocks context retrieval
 
